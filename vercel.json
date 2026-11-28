@@ -20,9 +20,23 @@
     { "source": "/vf8", "destination": "/index.html?filter=vf8#product-grid-section" },
     { "source": "/vf9", "destination": "/index.html?filter=vf9#product-grid-section" },
     { "source": "/vfe34", "destination": "/index.html?filter=vfe34#product-grid-section" },
+    { "source": "/limo", "destination": "/index.html?filter=limo#product-grid-section" },
+    { "source": "/mpv", "destination": "/index.html?filter=mpv#product-grid-section" },
     { "source": "/lux-a", "destination": "/index.html?filter=lux-a#product-grid-section" },
     { "source": "/lux-sa", "destination": "/index.html?filter=lux-sa#product-grid-section" },
-    { "source": "/fadil", "destination": "/index.html?filter=fadil#product-grid-section" }
+    { "source": "/fadil", "destination": "/index.html?filter=fadil#product-grid-section" },
+    { "source": "/dinh-gia-vf3", "destination": "/dinh-gia-vf3.html" },
+    { "source": "/dinh-gia-vf5", "destination": "/dinh-gia-vf5.html" },
+    { "source": "/dinh-gia-vf6", "destination": "/dinh-gia-vf6.html" },
+    { "source": "/dinh-gia-vf7", "destination": "/dinh-gia-vf7.html" },
+    { "source": "/dinh-gia-vf8", "destination": "/dinh-gia-vf8.html" },
+    { "source": "/dinh-gia-vf9", "destination": "/dinh-gia-vf9.html" },
+    { "source": "/dinh-gia-vfe34", "destination": "/dinh-gia-vfe34.html" },
+    { "source": "/dinh-gia-limo", "destination": "/dinh-gia-limo.html" },
+    { "source": "/dinh-gia-mpv", "destination": "/dinh-gia-mpv.html" },
+    { "source": "/dinh-gia-lux-a", "destination": "/dinh-gia-lux-a.html" },
+    { "source": "/dinh-gia-lux-sa", "destination": "/dinh-gia-lux-sa.html" },
+    { "source": "/dinh-gia-fadil", "destination": "/dinh-gia-fadil.html" }
   ],
   "headers": [
     {

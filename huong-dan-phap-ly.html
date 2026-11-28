@@ -197,6 +197,24 @@
         <a href="tel:0888813838" class="btn-nav-hotline">
             Hotline
         </a>
+        <button type="button" class="btn-nav-hamburger" aria-label="Mở menu chọn trang" aria-expanded="false">
+            <svg class="open-menu icon-hamburger" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <g clip-path="url(#clip0_32346_102_mobile)">
+                    <path d="M0 3.60002C0 2.93728 0.537259 2.40002 1.2 2.40002H22.8C23.4627 2.40002 24 2.93728 24 3.60002C24 4.26277 23.4627 4.80002 22.8 4.80002H1.2C0.537258 4.80002 0 4.26277 0 3.60002Z" fill="#0B0B0B"></path>
+                    <path d="M0 12C0 11.3373 0.537259 10.8 1.2 10.8H22.8C23.4627 10.8 24 11.3373 24 12C24 12.6628 23.4627 13.2 22.8 13.2H1.2C0.537258 13.2 0 12.6628 0 12Z" fill="#0B0B0B"></path>
+                    <path d="M0 20.4C0 19.7372 0.537259 19.2 1.2 19.2H22.8C23.4627 19.2 24 19.7372 24 20.4C24 21.0627 23.4627 21.6 22.8 21.6H1.2C0.537258 21.6 0 21.0627 0 20.4Z" fill="#0B0B0B"></path>
+                </g>
+                <defs>
+                    <clipPath id="clip0_32346_102_mobile">
+                        <rect width="24" height="24" fill="white"></rect>
+                    </clipPath>
+                </defs>
+            </svg>
+            <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
     </header>
 
     <!-- 🚀 HERO GUIDE HEADER -->
@@ -316,7 +334,7 @@
                     Auto 28 hỗ trợ tất toán ngân hàng trong 1h, xử lý trọn gói hồ sơ sang tên công chứng và thu mua tận nhà giá cao tại TP.HCM & các tỉnh lân cận.
                 </p>
                 <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                    <a href="./sell.html" class="filter-pill active" style="padding: 12px 28px; text-decoration: none; font-size: 0.9rem; height: auto;">
+                    <a href="./dinh-gia-ban-xe.html" class="filter-pill active" style="padding: 12px 28px; text-decoration: none; font-size: 0.9rem; height: auto;">
                         ⚡ Nhận Định Giá Nhanh Trong 5 Phút
                     </a>
                     <a href="tel:0888813838" class="filter-pill" style="background: #ffffff; color: var(--color-text-primary); padding: 12px 28px; text-decoration: none; font-size: 0.9rem; height: auto;">
@@ -449,35 +467,79 @@
             <div id="checklist-items-container">
                 <div class="check-item-row" onclick="toggleCheckItem(this)">
                     <div class="check-item-checkbox">✓</div>
-                    <span class="check-item-text">1. Cà vẹt xe (Bản gốc - Khớp số khung, số máy thực tế)</span>
+                    <span class="check-item-text">1. Cà vẹt xe (Bản gốc - Trùng khớp 100% số khung, số máy thực tế)</span>
                 </div>
                 <div class="check-item-row" onclick="toggleCheckItem(this)">
                     <div class="check-item-checkbox">✓</div>
-                    <span class="check-item-text">2. Sổ đăng kiểm (Bản gốc - Còn hiệu lực sử dụng)</span>
+                    <span class="check-item-text">2. Sổ đăng kiểm xe (Bản gốc - Còn thời hạn hiệu lực tại thời điểm công chứng)</span>
                 </div>
                 <div class="check-item-row" onclick="toggleCheckItem(this)">
                     <div class="check-item-checkbox">✓</div>
-                    <span class="check-item-text">3. CCCD / CMND / Hộ chiếu (Bản gốc - Còn hạn, nguyên vẹn)</span>
+                    <span class="check-item-text">3. Bảo hiểm TNDS bắt buộc (Bản gốc hoặc chứng nhận điện tử còn hạn)</span>
                 </div>
                 <div class="check-item-row" onclick="toggleCheckItem(this)">
                     <div class="check-item-checkbox">✓</div>
-                    <span class="check-item-text">4. Giấy tờ hôn nhân (Đăng ký kết hôn hoặc Xác nhận độc thân &lt; 6 tháng)</span>
+                    <span class="check-item-text">4. CCCD gắn chip / Hộ chiếu chủ xe (Bản gốc còn hạn, nguyên vẹn)</span>
+                </div>
+                <div class="check-item-row" onclick="toggleCheckItem(this)">
+                    <div class="check-item-checkbox">✓</div>
+                    <span class="check-item-text">5. Giấy tờ tình trạng hôn nhân (Đăng ký kết hôn hoặc Xác nhận độc thân &lt; 6 tháng)</span>
+                </div>
+                <div class="check-item-row" onclick="toggleCheckItem(this)">
+                    <div class="check-item-checkbox">✓</div>
+                    <span class="check-item-text">6. Chữ ký người đồng sở hữu (Cả 2 vợ chồng có mặt hoặc có Hợp đồng ủy quyền hợp lệ)</span>
+                </div>
+                <div class="check-item-row" onclick="toggleCheckItem(this)">
+                    <div class="check-item-checkbox">✓</div>
+                    <span class="check-item-text">7. Hồ sơ giải chấp ngân hàng (Xác nhận xóa thế chấp &amp; nhận lại cà vẹt gốc nếu từng vay)</span>
+                </div>
+                <div class="check-item-row" onclick="toggleCheckItem(this)">
+                    <div class="check-item-checkbox">✓</div>
+                    <span class="check-item-text">8. Hợp đồng thuê pin VinFast (Áp dụng xe điện: Hợp đồng thuê pin hoặc xác nhận Xe mua pin)</span>
                 </div>
             </div>
 
             <div class="clipboard-status-footer">
                 <div id="status-badge-wrapper">
-                    <span class="status-pending-badge" id="status-badge">⏳ Đã chuẩn bị: 0/4 hạng mục</span>
+                    <span class="status-pending-badge" id="status-badge">⏳ Đã chuẩn bị: 0/8 hạng mục</span>
                 </div>
 
                 <div class="clipboard-actions">
-                    <a href="./sell.html" class="btn-action-primary">
+                    <a href="./dinh-gia-ban-xe.html" class="btn-action-primary">
                         🚀 Định Giá & Bán Xe Ngay (Auto 28)
                     </a>
                     <a href="tel:0888813838" class="btn-action-secondary">
                         📞 Hotline Hỗ Trợ: 0888.81.38.38
                     </a>
                 </div>
+            </div>
+        </section>
+
+        <!-- 🔗 TIỆN ÍCH & CẨM NANG LIÊN QUAN (CROSS-LINKING) -->
+        <section style="margin-bottom: 48px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 24px; padding: 28px 24px;">
+            <div style="font-size: 0.85rem; font-weight: 800; color: var(--color-accent-blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+                💡 Dịch Vụ &amp; Cẩm Nang Hỗ Trợ
+            </div>
+            <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--color-text-primary); margin-bottom: 16px;">
+                Khám Phá Thêm Dịch Vụ Tại Auto 28
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <a href="./index.html#product-grid-section" style="display: block; padding: 16px; background: rgba(243, 246, 252, 0.8); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;">
+                    <div style="font-weight: 700; color: var(--color-text-primary); margin-bottom: 4px;">🚗 Kho Xe VinFast Lướt</div>
+                    <div style="font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.4;">Xem 38+ xe sẵn sàng công chứng sang tên giao xe trong ngày.</div>
+                </a>
+                <a href="./huong-dan-mua-xe-dien.html" style="display: block; padding: 16px; background: rgba(243, 246, 252, 0.8); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;">
+                    <div style="font-weight: 700; color: var(--color-text-primary); margin-bottom: 4px;">🔋 Cẩm Nang Xe Điện &amp; Pin</div>
+                    <div style="font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.4;">Kinh nghiệm đo pin SOH thực tế và chuyển nhượng hợp đồng thuê pin.</div>
+                </a>
+                <a href="./tinh-tra-gop.html" style="display: block; padding: 16px; background: rgba(243, 246, 252, 0.8); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;">
+                    <div style="font-weight: 700; color: var(--color-text-primary); margin-bottom: 4px;">📊 Dự Toán Vay Trả Góp</div>
+                    <div style="font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.4;">Tính lãi suất, số tiền trả trước và chi phí hàng tháng ngân hàng.</div>
+                </a>
+                <a href="./dinh-gia-ban-xe.html" style="display: block; padding: 16px; background: rgba(243, 246, 252, 0.8); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;">
+                    <div style="font-weight: 700; color: var(--color-text-primary); margin-bottom: 4px;">💰 Định Giá Thu Mua Tận Nhà</div>
+                    <div style="font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.4;">Định giá nhanh 2 phút, hỗ trợ tất toán ngân hàng trong 1 giờ.</div>
+                </a>
             </div>
         </section>
     </main>
@@ -517,13 +579,18 @@
                 <div class="footer-col">
                     <h3 class="footer-col-title">Xe VinFast Lướt</h3>
                     <ul class="footer-links-list">
-                        <li class="footer-link-item"><a href="./index.html?filter=vf3#product-grid-section">VinFast VF 3 Lướt</a></li>
-                        <li class="footer-link-item"><a href="./index.html?filter=vf5#product-grid-section">VinFast VF 5 Plus</a></li>
-                        <li class="footer-link-item"><a href="./index.html?filter=vf6#product-grid-section">VinFast VF 6 Lướt</a></li>
-                        <li class="footer-link-item"><a href="./index.html?filter=vf7#product-grid-section">VinFast VF 7 Lướt</a></li>
-                        <li class="footer-link-item"><a href="./index.html?filter=vfe34#product-grid-section">VinFast VF e34</a></li>
-                        <li class="footer-link-item"><a href="./index.html?filter=vf8#product-grid-section">VinFast VF 8 Lướt</a></li>
-                        <li class="footer-link-item"><a href="./index.html?filter=vf9#product-grid-section">VinFast VF 9 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vf3#product-grid-section" data-filter-link="vf3">VinFast VF 3 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vf5#product-grid-section" data-filter-link="vf5">VinFast VF 5 Plus</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vf6#product-grid-section" data-filter-link="vf6">VinFast VF 6 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vf7#product-grid-section" data-filter-link="vf7">VinFast VF 7 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vfe34#product-grid-section" data-filter-link="vfe34">VinFast VF e34</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vf8#product-grid-section" data-filter-link="vf8">VinFast VF 8 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=vf9#product-grid-section" data-filter-link="vf9">VinFast VF 9 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=limo#product-grid-section" data-filter-link="limo">VinFast LIMO Green Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=mpv#product-grid-section" data-filter-link="mpv">VinFast MPV 7 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=lux-a#product-grid-section" data-filter-link="lux-a">VinFast Lux A2.0 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=lux-sa#product-grid-section" data-filter-link="lux-sa">VinFast Lux SA2.0 Lướt</a></li>
+                        <li class="footer-link-item"><a href="./index.html?filter=fadil#product-grid-section" data-filter-link="fadil">VinFast Fadil Lướt</a></li>
                     </ul>
                 </div>
 
@@ -531,12 +598,12 @@
                 <div class="footer-col">
                     <h3 class="footer-col-title">Dịch Vụ & Tiêu Chuẩn</h3>
                     <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="./tinh-tra-gop.html">Dự Toán Trả Góp Xe Lướt</a></li>
                         <li class="footer-link-item"><a href="./dinh-gia-ban-xe.html">Định Giá Thu Mua Xe Nhanh</a></li>
-                        <li class="footer-link-item"><a href="./sell.html">Thu Mua Xe Điện VinFast</a></li>
-                        <li class="footer-link-item"><a href="./guide.html">Sổ Tay Hướng Dẫn Sang Tên</a></li>
-                        <li class="footer-link-item"><a href="./huong-dan-mua-xe-dien">Cẩm Nang Mua Xe Điện Lướt</a></li>
+                        <li class="footer-link-item"><a href="./dinh-gia-ban-xe.html">Thu Mua Xe VinFast Giá Cao</a></li>
+                        <li class="footer-link-item"><a href="./huong-dan-phap-ly.html">Sổ Tay Pháp Lý & Sang Tên</a></li>
+                        <li class="footer-link-item"><a href="./huong-dan-mua-xe-dien.html">Cẩm Nang Kiểm Tra Pin SOH</a></li>
                         <li class="footer-link-item"><a href="./index.html#process">Bao Test Hãng 176 Hạng Mục</a></li>
-                        <li class="footer-link-item"><a href="./index.html#hero">Hỗ Trợ Vay Bank 80%</a></li>
                     </ul>
                 </div>
 
@@ -563,6 +630,7 @@
             <div class="footer-bottom-bar">
                 <div>
                     © 2026 <strong>Auto28</strong>. Tất cả quyền được bảo lưu. Hệ thống mua bán xe VinFast lướt chất lượng cao.
+                    <a href="./auto28-studio.html" style="color: rgba(255,255,255,0.25); text-decoration: none; margin-left: 0.5rem; font-size: 0.75rem;" title="Auto 28 Studio Studio Manager">⚙ Admin Studio</a>
                 </div>
                 <div class="footer-geo-badge">
                     📍 Phục vụ TP.HCM • Bình Dương • Đồng Nai • Long An & Toàn Quốc
@@ -590,16 +658,16 @@
 
             const total = allItems.length;
             const count = checkedItems.length;
-            const percent = (count / total) * 100;
+            const percent = total > 0 ? (count / total) * 100 : 0;
 
             if (progressFill) {
                 progressFill.style.width = percent + '%';
             }
 
             if (statusBadge) {
-                if (count === total) {
+                if (count === total && total > 0) {
                     statusBadge.className = 'status-ready-badge';
-                    statusBadge.innerHTML = '🎉 SẴN SÀNG GIAO DỊCH (4/4 Hồ sơ hoàn tất)';
+                    statusBadge.innerHTML = '🎉 SẴN SÀNG GIAO DỊCH (' + total + '/' + total + ' Hồ sơ hoàn tất)';
                 } else {
                     statusBadge.className = 'status-pending-badge';
                     statusBadge.innerHTML = '⏳ Đã chuẩn bị: ' + count + '/' + total + ' hạng mục';

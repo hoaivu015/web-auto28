@@ -161,6 +161,15 @@ app.get('/auto28-studio', (req, res) => res.sendFile(path.join(__dirname, 'auto2
 const carsList = ['vf3', 'vf5', 'vf6', 'vf7', 'vf8', 'vf9', 'vfe34', 'limo', 'mpv', 'lux-a', 'lux-sa', 'fadil'];
 carsList.forEach(car => {
   app.get(`/${car}`, (req, res) => res.send(getShowroomHtml(car)));
+  // Dedicated valuation routes (/dinh-gia-:model -> serve dinh-gia-:model.html)
+  app.get(`/dinh-gia-${car}`, (req, res) => {
+    const filePath = path.join(__dirname, `dinh-gia-${car}.html`);
+    if (fs.existsSync(filePath)) {
+      res.sendFile(filePath);
+    } else {
+      res.send(getSellHtml());
+    }
+  });
 });
 
 // Fallback all other static files with optimized Cache-Control headers

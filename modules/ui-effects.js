@@ -20,10 +20,76 @@
         requestAnimationFrame(step);
     }
 
+    let uiEffectsInitialized = false;
+
     function initUIEffects() {
-        // 💊 Smart Scroll Nav Capsule (Auto-hide on scroll down, reveal on scroll up, auto-hide at footer)
+        if (uiEffectsInitialized) return;
+        uiEffectsInitialized = true;
+
+        // 💊 Smart Scroll Nav Capsule & Mobile Hamburger Menu
         const navCapsule = document.getElementById('nav-capsule');
         if (navCapsule) {
+            let hamburgerBtn = navCapsule.querySelector('.btn-nav-hamburger');
+            if (!hamburgerBtn) {
+                hamburgerBtn = document.createElement('button');
+                hamburgerBtn.type = 'button';
+                hamburgerBtn.className = 'btn-nav-hamburger';
+                hamburgerBtn.setAttribute('aria-label', 'Mở menu chọn trang');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                hamburgerBtn.innerHTML = `
+                    <svg class="open-menu icon-hamburger" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <g clip-path="url(#clip0_32346_102_mobile)">
+                            <path d="M0 3.60002C0 2.93728 0.537259 2.40002 1.2 2.40002H22.8C23.4627 2.40002 24 2.93728 24 3.60002C24 4.26277 23.4627 4.80002 22.8 4.80002H1.2C0.537258 4.80002 0 4.26277 0 3.60002Z" fill="#0B0B0B"></path>
+                            <path d="M0 12C0 11.3373 0.537259 10.8 1.2 10.8H22.8C23.4627 10.8 24 11.3373 24 12C24 12.6628 23.4627 13.2 22.8 13.2H1.2C0.537258 13.2 0 12.6628 0 12Z" fill="#0B0B0B"></path>
+                            <path d="M0 20.4C0 19.7372 0.537259 19.2 1.2 19.2H22.8C23.4627 19.2 24 19.7372 24 20.4C24 21.0627 23.4627 21.6 22.8 21.6H1.2C0.537258 21.6 0 21.0627 0 20.4Z" fill="#0B0B0B"></path>
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_32346_102_mobile">
+                                <rect width="24" height="24" fill="white"></rect>
+                            </clipPath>
+                        </defs>
+                    </svg>
+                    <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                `;
+                navCapsule.appendChild(hamburgerBtn);
+            }
+
+            const closeMobileMenu = () => {
+                if (navCapsule.classList.contains('menu-open')) {
+                    navCapsule.classList.remove('menu-open');
+                    hamburgerBtn.setAttribute('aria-expanded', 'false');
+                    hamburgerBtn.setAttribute('aria-label', 'Mở menu chọn trang');
+                }
+            };
+
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = navCapsule.classList.toggle('menu-open');
+                hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+                hamburgerBtn.setAttribute('aria-label', isOpen ? 'Đóng menu chọn trang' : 'Mở menu chọn trang');
+            });
+
+            navCapsule.querySelectorAll('.nav-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    closeMobileMenu();
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!navCapsule.contains(e.target)) {
+                    closeMobileMenu();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeMobileMenu();
+                }
+            });
+
             let lastScrollY = window.scrollY;
             let isNavHidden = false;
             let navTicking = false;
@@ -36,11 +102,13 @@
 
                         if (isNearFooter) {
                             if (!isNavHidden) {
+                                closeMobileMenu();
                                 navCapsule.classList.add('nav-hidden');
                                 isNavHidden = true;
                             }
                         } else if (currentScrollY > 70 && currentScrollY > lastScrollY + 8) {
                             if (!isNavHidden) {
+                                closeMobileMenu();
                                 navCapsule.classList.add('nav-hidden');
                                 isNavHidden = true;
                             }
@@ -406,4 +474,10 @@
 
     window.animateCounter = animateCounter;
     window.initUIEffects = initUIEffects;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUIEffects, { once: true });
+    } else {
+        initUIEffects();
+    }
 })();
