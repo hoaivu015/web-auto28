@@ -13,13 +13,13 @@
 ## 2. Danh Mục & Bảng Giá Xe VinFast Lướt Tham Khảo (2026)
 - **VinFast VF 3**: Mini e-SUV đô thị từ 240 – 310 triệu VNĐ.
 - **VinFast VF 5 Plus**: SUV hạng A từ 350 – 460 triệu VNĐ (Xe mua pin & xe thuê pin).
-- **VinFast VF 6 (Eco / Plus)**: C-SUV thông minh từ 565 – 630 triệu VNĐ.
-- **VinFast VF 7 (Plus AWD)**: E-SUV thể thao mạnh mẽ từ 740 – 850 triệu VNĐ.
+- **VinFast VF 6 (Eco / Plus)**: B-SUV gia đình thông minh từ 565 – 630 triệu VNĐ.
+- **VinFast VF 7 (Eco / Plus AWD)**: C-SUV thể thao mạnh mẽ từ 740 – 850 triệu VNĐ.
 - **VinFast VF e34**: C-SUV gia đình tiện dụng từ 420 – 480 triệu VNĐ.
 - **VinFast VF 8 (Eco / Plus AWD)**: D-SUV cao cấp 2 cầu từ 590 – 780 triệu VNĐ.
 - **VinFast VF 9 (Plus)**: E-SUV full-size 7 chỗ / 6 chỗ chủ tịch từ 1.15 – 1.45 tỷ VNĐ.
 - **VinFast VF MPV 7**: MPV 7 chỗ đa dụng thế hệ mới từ 670 triệu VNĐ.
-- **VinFast Limo Green**: Dòng xe dịch vụ e-SUV chuyên nghiệp từ 600 – 615 triệu VNĐ.
+- **VinFast LIMO Green**: Dòng xe MPV 7 chỗ điện chuyên nghiệp từ 600 – 650 triệu VNĐ (Xe mua pin chính hãng).
 - **Dòng Xe Xăng**: VinFast Fadil (240 - 280tr), Lux A2.0 (490 - 570tr), Lux SA2.0 (560 - 640tr).
 
 ## 3. Tiêu Chuẩn Kiểm Định 176 Hạng Mục

@@ -11,11 +11,12 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 ## Bảng Giá Tham Khảo Xe VinFast Lướt (Cập Nhật 2026)
 - **VinFast VF 3**: Mini e-SUV đô thị từ 240 – 310 triệu VNĐ.
 - **VinFast VF 5 Plus**: SUV hạng A từ 350 – 460 triệu VNĐ (Xe mua pin & xe thuê pin).
-- **VinFast VF 6 (Eco / Plus)**: C-SUV thông minh từ 565 – 630 triệu VNĐ.
-- **VinFast VF 7 (Plus AWD)**: E-SUV thể thao mạnh mẽ từ 740 – 850 triệu VNĐ.
+- **VinFast VF 6 (Eco / Plus)**: B-SUV gia đình thông minh từ 565 – 630 triệu VNĐ.
+- **VinFast VF 7 (Eco / Plus AWD)**: C-SUV thể thao mạnh mẽ từ 740 – 850 triệu VNĐ.
 - **VinFast VF e34**: C-SUV gia đình tiện dụng từ 420 – 480 triệu VNĐ.
 - **VinFast VF 8 (Eco / Plus AWD)**: D-SUV cao cấp 2 cầu từ 590 – 780 triệu VNĐ.
 - **VinFast VF 9 (Plus)**: E-SUV full-size 7 chỗ / 6 chỗ chủ tịch từ 1.15 – 1.45 tỷ VNĐ.
+- **VinFast LIMO Green**: MPV 7 chỗ điện thế hệ mới từ 600 – 650 triệu VNĐ (Xe mua pin chính hãng).
 - **VinFast VF MPV 7**: MPV 7 chỗ đa dụng thế hệ mới từ 670 triệu VNĐ.
 - **Dòng Xe Xăng**: VinFast Fadil (240 - 280tr), Lux A2.0 (490 - 570tr), Lux SA2.0 (560 - 640tr).
 
@@ -23,7 +24,7 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 1. **Kiểm Định 176 Hạng Mục**: Bao test toàn diện tại bất kỳ đại lý chính hãng VinFast hoặc gara theo chỉ định của khách hàng.
 2. **Cam Kết Pin Xe Điện**: Cam kết dung lượng pin thực tế (SOH > 90%), hỗ trợ thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ hoặc bàn giao xe mua pin đầy đủ chứng từ.
 3. **Bảo Vệ Đổi Trả 7 Ngày**: Trải nghiệm lái thử 7 ngày, hoàn tiền 100% nếu phát hiện sai cam kết chất lượng ban đầu.
-4. **Hỗ Trợ Tài Chính**: Hỗ trợ vay trả góp ngân hàng lên tới 70 - 80% giá trị xe, duyệt hồ sơ nhanh trong ngày.
+4. **Hỗ Trợ Tài Chính**: Hỗ trợ vay trả góp ngân hàng 50% – 60% giá trị xe điện lướt (tối đa 5 năm / 60 tháng, lên đến 70% tùy hồ sơ), duyệt hồ sơ nhanh trong ngày.
 5. **Thu Mua & Định Giá AI Tận Nhà**: Định giá xe nhanh trong 2 phút bằng thuật toán dữ liệu thị trường, giải ngân tất toán ngân hàng trong ngày.
 
 ## Bảng So Sánh Quyền Lợi: Mua Xe Tại Auto 28 vs Thị Trường Ngoài

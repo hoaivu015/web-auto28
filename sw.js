@@ -3,20 +3,21 @@
  * Strategy: Stale-While-Revalidate with Cache Quota Safety & Search Normalization
  */
 
-const CACHE_NAME = 'auto28-v2.7.0-cache';
+const CACHE_NAME = 'auto28-v2.7.5-cache';
 const MAX_IMAGE_CACHE_ITEMS = 30;
 const PRECACHE_ASSETS = [
     '/',
-    '/style.css?v=2.7.0',
-    '/main.js?v=2.7.0',
-    '/cars_data.js?v=2.7.0',
-    '/modules/tracking-pipeline.js?v=2.7.0',
-    '/modules/hero-slideshow.js?v=2.7.0',
-    '/modules/ai-valuation.js?v=2.7.0',
-    '/modules/car-filter.js?v=2.7.0',
-    '/modules/ui-effects.js?v=2.7.0',
-    '/modules/car-modal.js?v=2.7.0',
-    '/assets/logos/logo.jpg'
+    '/style.css?v=2.7.5',
+    '/main.js?v=2.7.5',
+    '/cars_data.js?v=2.7.5',
+    '/modules/tracking-pipeline.js?v=2.7.5',
+    '/modules/hero-slideshow.js?v=2.7.5',
+    '/modules/ai-valuation.js?v=2.7.5',
+    '/modules/car-filter.js?v=2.7.5',
+    '/modules/ui-effects.js?v=2.7.5',
+    '/modules/car-modal.js?v=2.7.5',
+    '/assets/logos/logo.jpg',
+    '/assets/logos/og-banner.jpg'
 ];
 
 // ⚡ Helper: Trim cache to max allowed items (LRU Eviction with while loop)
@@ -67,6 +68,11 @@ self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
 
     const url = new URL(event.request.url);
+
+    // Never intercept First-Party Google Tag Gateway (/metrics) or Server-Side CAPI (/api/)
+    if (url.origin === location.origin && (url.pathname.startsWith('/metrics') || url.pathname.startsWith('/api/'))) {
+        return;
+    }
 
     // Don't intercept analytics or external trackers
     if (url.origin !== location.origin && !url.hostname.includes('cloudinary.com')) {

@@ -64,7 +64,7 @@ registry: .agents/agent_weights.json
 ### Lens 3 - Tối ưu cho AI Search (GEO - Generative Engine Optimization)
 - **Direct Answer Block (TL;DR)**: Khối tóm tắt trực diện 2-3 câu nằm ngay dưới H1 để AI dễ dàng trích xuất (AI Snippets).
 - **Atomic Q&A Structure**: Viết các đoạn FAQ / Giải đáp dưới dạng cặp Câu hỏi - Câu trả lời độc lập về ngữ cảnh.
-- **Entity & Schema Alignment**: Định danh rõ ràng thực thể (Entities) và chuẩn bị cấu trúc dữ liệu mapping cho `HowTo` và `FAQPage` Schema.
+- **Entity & Schema Alignment (2026)**: Định danh rõ ràng thực thể (Entities), dùng `Article` + `BreadcrumbList` cho Google Rich Results, dùng `<ol>` ngữ nghĩa cho quy trình (thay `HowTo` đã khai tử 09/2023), và đồng bộ `FAQPage` JSON-LD **100% verbatim** với visible HTML phục vụ AI extraction (Google đã ngừng FAQ Rich Results ngày 07/05/2026).
 
 ### Lens 4 - Chuẩn Ngôn từ Mua Bán Thực Tế, Ngắn Gọn & Micro-copy (ISO 24495-1 & TCVN)
 - **Văn phong Ngắn gọn & Tự nhiên (Concise & Natural)**: Viết câu chủ động, súc tích (độ dài trung bình $< 15-20$ từ), tự nhiên như cố vấn bán hàng chuyên nghiệp tại showroom. CẤM 100% văn phong robot, sến sẩm hoặc từ sáo rỗng (*"Siêu phẩm"*, *"Đỉnh cao"*, *"Tuyệt phẩm"*, *"Hãy đến với chúng tôi"*).

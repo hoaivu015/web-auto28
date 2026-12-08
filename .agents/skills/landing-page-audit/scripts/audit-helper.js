@@ -17,7 +17,8 @@ function runAudit(workspacePath) {
     }
     const indexHtmlPath = path.join(landingPath, 'index.html');
     const mainJsPath = path.join(landingPath, 'main.js');
-    const leadsJsPath = path.join(landingPath, 'js/leads.js');
+    const trackingJsPath = path.join(landingPath, 'modules/tracking-pipeline.js');
+    const modalJsPath = path.join(landingPath, 'modules/car-modal.js');
 
     const report = {
         score: 100,
@@ -49,13 +50,17 @@ function runAudit(workspacePath) {
 
     const htmlContent = fs.readFileSync(indexHtmlPath, 'utf8');
     let mainJsContent = '';
-    let leadsJsContent = '';
+    let trackingJsContent = '';
+    let modalJsContent = '';
 
     if (fs.existsSync(mainJsPath)) {
         mainJsContent = fs.readFileSync(mainJsPath, 'utf8');
     }
-    if (fs.existsSync(leadsJsPath)) {
-        leadsJsContent = fs.readFileSync(leadsJsPath, 'utf8');
+    if (fs.existsSync(trackingJsPath)) {
+        trackingJsContent = fs.readFileSync(trackingJsPath, 'utf8');
+    }
+    if (fs.existsSync(modalJsPath)) {
+        modalJsContent = fs.readFileSync(modalJsPath, 'utf8');
     }
 
     // ==========================================================================
@@ -127,7 +132,7 @@ function runAudit(workspacePath) {
     // 📊 KIỂM TRA 3: ĐO LƯỜNG CHUYỂN ĐỔI & DATALAYER (25đ)
     // ==========================================================================
     let trackingScore = 25;
-    const trackingCode = mainJsContent + leadsJsContent;
+    const trackingCode = mainJsContent + trackingJsContent + modalJsContent;
 
     // Check DataLayer Push
     if (trackingCode.includes('dataLayer.push')) {
@@ -184,7 +189,7 @@ const targetPath = args.find(a => !a.startsWith('--')) || process.cwd();
 const res = runAudit(targetPath);
 
 // Offload full report to scratch directory to save context tokens
-const scratchDir = path.join(targetPath, '.agent', 'scratch');
+const scratchDir = path.join(targetPath, '.agents', 'scratch');
 if (!fs.existsSync(scratchDir)) {
     fs.mkdirSync(scratchDir, { recursive: true });
 }

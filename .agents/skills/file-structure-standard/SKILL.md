@@ -58,7 +58,7 @@ description: >
 
 | Loại file | Convention | Ví dụ đúng |
 |---|---|---|
-| HTML pages | `kebab-case.html` | `sell.html`, `guide.html`, `dinh-gia.html` |
+| HTML pages | `kebab-case.html` | `index.html`, `vf8.html`, `dinh-gia-ban-xe.html`, `tinh-tra-gop.html` |
 | CSS modules | `kebab-case.css` | `car-grid.css`, `hero-banner.css` |
 | JS modules | `kebab-case.js` | `car-modal.js`, `form-handler.js` |
 | JS data files | `snake_case.js` | `cars_data.js` *(ngoại lệ — đã tồn tại)* |
@@ -74,55 +74,45 @@ description: >
 ### 3.1 — CẤU TRÚC CHUẨN DỰ ÁN AUTO 28
 
 ```
-lading-page/                          ← project root
+lading-page/                          ← project root (Vercel outputDirectory: ".")
 │
-├── index.html                        ← Entry page (homepage)
-├── sell.html                         ← Page: Thu mua xe
-├── guide.html                        ← Page: Hướng dẫn mua xe
-├── server.js                         ← Express server (KHÔNG SỬA khi không được phép)
-├── package.json                      ← Node dependencies
-├── cars_data.js                      ← NGUỒN DỮ LIỆU DUY NHẤT (đừng bao giờ duplicate)
+├── index.html                        ← Entry page (homepage — sinh từ build_landing.js)
+├── vf3.html … fadil.html             ← 12 trang dòng xe SEO tĩnh (sinh từ build_landing.js)
+├── dinh-gia-ban-xe.html              ← Trang thu mua & định giá tổng
+├── dinh-gia-vf3.html … dinh-gia-fadil.html ← 12 trang định giá chuyên biệt từng dòng xe
+├── tinh-tra-gop.html                 ← Công cụ tính trả góp & dự toán lăn bánh
+├── huong-dan-mua-xe-dien.html        ← Cẩm nang mua xe điện lướt VinFast
+├── huong-dan-phap-ly.html            ← Hướng dẫn pháp lý & sang tên
+├── auto28-studio.html                ← Công cụ quản trị nội bộ (noindex, không vào sitemap)
 │
-├── assets/                           ← Static assets (images, fonts, icons)
-│   ├── images/                       ← Ảnh xe, ảnh UI
-│   │   ├── cars/                     ← Ảnh từng dòng xe (kebab-case)
-│   │   │   └── vf8-blue-front.webp
-│   │   └── ui/                       ← Icons, backgrounds, illustrations
-│   └── fonts/                        ← Custom fonts (nếu có)
+├── server.js                         ← Express server PORT 5000 (KHÔNG SỬA khi chưa được phép)
+├── vercel.json                       ← Cấu hình cleanUrls, rewrites (/vf3 -> /vf3.html) & immutable cache
+├── build_landing.js                  ← Script build index.html + 12 trang <slug>.html
+├── build_css.js                      ← Script bundle 14 file CSS trong styles/ -> style.css
+├── healthcheck.js                    ← Environment & Audit Gate 10/10
+├── sw.js                             ← Service Worker PWA (đồng bộ version ?v=X.Y.Z)
+├── package.json                      ← Dependencies, scripts & version chuẩn
+├── cars_data.js                      ← NGUỒN DỮ LIỆU XE DUY NHẤT (CẤM dùng Supabase)
+├── main.js                           ← Entry orchestrator JS
+├── style.css                         ← Master CSS bundle (không sửa trực tiếp, sửa trong styles/)
+├── robots.txt                        ← Cấu hình crawler & AI bots (root level)
+├── sitemap.xml                       ← 29 URL công khai chuẩn canonical (không có auto28-studio)
+├── llms.txt & llms-full.txt          ← Tài liệu GEO/AEO cho AI Search
 │
-├── modules/                          ← JavaScript modules (ES Modules)
-│   ├── car-modal.js                  ← Modal hiển thị xe
-│   ├── car-grid.js                   ← Lưới xe
-│   ├── form-handler.js               ← Xử lý form đăng ký
-│   ├── filters.js                    ← Bộ lọc xe
-│   └── tracking.js                   ← Analytics/DataLayer events
+├── src/components/                   ← HTML partials cho build_landing.js (nav, footer, hero, grid, sell/)
+├── assets/                           ← Static assets (logos, images, icons)
+├── modules/                          ← Vanilla JS modules (kebab-case)
+│   ├── ai-valuation.js               ← Định giá xe & điều hướng clean URL /dinh-gia-<slug>
+│   ├── car-filter.js                 ← Lọc dòng xe, URL sạch /<slug>, trạng thái trống
+│   ├── car-modal.js                  ← Modal chi tiết xe
+│   ├── hero-slideshow.js             ← Slideshow hero
+│   ├── loan-calculator.js            ← Tính trả góp & copy Zalo
+│   ├── tracking-pipeline.js          ← DataLayer / conversion tracking
+│   └── ui-effects.js                 ← Smart Capsule Nav, Call Guard, Scroll Reveal
 │
-├── styles/                           ← CSS modules (nếu tách riêng)
-│   ├── base.css                      ← Reset, typography, CSS variables
-│   ├── components/                   ← CSS cho từng component
-│   │   ├── car-card.css
-│   │   ├── hero-banner.css
-│   │   └── modal.css
-│   └── pages/                        ← CSS đặc thù cho từng page
-│       ├── sell-page.css
-│       └── guide-page.css
-│
-├── public/                           ← Files được serve trực tiếp (robots.txt, sitemap, favicon)
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   └── favicon.ico
-│
-├── docs/                             ← Tài liệu kỹ thuật
-│   └── architecture-guide.md
-│
-├── .agents/                          ← Agent system (Antigravity framework)
-│   ├── AGENTS.md                     ← Rules cho mọi agent
-│   ├── agent_weights.json            ← Trọng số agent
-│   ├── agents/                       ← Agent definitions (.md files)
-│   └── skills/                       ← Skill definitions (thư mục)
-│
-└── scratch/                          ← Temporary files (KHÔNG commit)
-    └── .gitignore                    ← Nên gitignore thư mục này
+├── styles/                           ← 14 CSS modules (tokens, base, nav, hero, cards-vehicle, ...)
+├── .agents/                          ← Agent system v3.1 (AGENTS.md, modules/, agents/, skills/, scratch/)
+└── scratch/                          ← Temporary files (KHÔNG commit, đã có trong .gitignore)
 ```
 
 ### 3.2 — QUY TẮC THƯ MỤC (Directory Rules)
@@ -142,18 +132,24 @@ lading-page/                          ← project root
 
 ## 4. QUY TẮC CỤ THỂ CHO AUTO 28 (Project-Specific Rules)
 
-### 4.1 — Đặt tên file HTML (Pages)
+### 4.1 — Đặt tên file HTML (Pages) & Clean URLs
 ```
-Pattern: {chuc-nang-ngan}.html   (kebab-case, ngắn gọn)
+Pattern: {chuc-nang-ngan}.html   (kebab-case, đặt tại root level)
 
-✅ index.html         ← Trang chủ
-✅ sell.html          ← Thu mua xe (ngắn hơn "thu-mua-xe.html")
-✅ guide.html         ← Hướng dẫn
-✅ dinh-gia.html      ← Định giá (URL thân thiện SEO)
-❌ trang-chu.html     ← KHÔNG (dùng index.html)
-❌ SellPage.html      ← KHÔNG (uppercase)
-❌ sell_page.html     ← KHÔNG (underscore trong URL SEO penalty)
+✅ index.html             ← Trang chủ (Clean URL: /)
+✅ vf3.html … fadil.html  ← 12 trang dòng xe SEO tĩnh (Clean URL: /vf3 … /fadil)
+✅ dinh-gia-ban-xe.html   ← Thu mua & định giá (Clean URL: /dinh-gia-ban-xe)
+✅ dinh-gia-<slug>.html   ← 12 trang định giá theo dòng xe (Clean URL: /dinh-gia-<slug>)
+✅ tinh-tra-gop.html      ← Bảng tính trả góp (Clean URL: /tinh-tra-gop)
+✅ huong-dan-phap-ly.html ← Pháp lý sang tên (Clean URL: /huong-dan-phap-ly)
+✅ huong-dan-mua-xe-dien.html ← Cẩm nang xe điện (Clean URL: /huong-dan-mua-xe-dien)
+❌ trang-chu.html         ← KHÔNG (dùng index.html)
+❌ SellPage.html          ← KHÔNG (uppercase)
+❌ sell_page.html         ← KHÔNG (underscore trong URL SEO penalty)
 ```
+> **Quy tắc đường dẫn (URL vs Asset):**
+> - **Link điều hướng `<a href>`**: Luôn dùng Clean URL (`/vf8`, `/tinh-tra-gop`, `/dinh-gia-ban-xe`), KHÔNG gắn `.html` hoặc `?filter=`.
+> - **CSS / JS assets**: Luôn dùng đường dẫn tương đối (`./style.css?v=X.Y.Z`, `./modules/car-filter.js?v=X.Y.Z`) và tăng `?v=` đồng bộ với `package.json` + `sw.js` sau mỗi lần sửa CSS/JS.
 
 ### 4.2 — Đặt tên file JS (Modules)
 ```
@@ -227,6 +223,8 @@ find /Users/phanvu/Desktop/lading-page -name "*_*" \
 | File | Lý do ngoại lệ |
 |---|---|
 | `cars_data.js` | Snake_case — đã tồn tại, nguồn dữ liệu duy nhất, KHÔNG đổi tên |
+| `build_landing.js`, `build_css.js` | Snake_case — script build đã tồn tại ở root |
+| `src/components/*_*.html` | Snake_case — HTML partials nội bộ dùng bởi `build_landing.js` |
 | `AGENTS.md` | Uppercase — convention của Antigravity agent framework |
 | `SKILL.md` | Uppercase — convention của Antigravity skill system |
 | `SKILLS_MANUAL.md` | Uppercase — convention của framework |

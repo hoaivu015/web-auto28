@@ -391,18 +391,33 @@
         if (confirmBtn) {
             confirmBtn.addEventListener('click', () => {
                 callModal.classList.remove('open');
-                // Push Ads Event only on explicit user click after verification
-                if (window.dataLayer) {
+                const timeOnPage = Math.round((Date.now() - startTime) / 1000);
+                // Push Ads/Pixel Event only on explicit user click after verification
+                if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
+                    window.Auto28Tracking.trackEvent('verified_phone_call', {
+                        time_on_page: timeOnPage
+                    });
+                } else if (window.dataLayer) {
                     window.dataLayer.push({
                         'event': 'verified_phone_call',
-                        'time_on_page': Math.round((Date.now() - startTime) / 1000)
+                        'event_id': 'call_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9),
+                        'time_on_page': timeOnPage
                     });
                 }
             });
         }
 
-        // 2. Global Event Interceptor for tel: links
+        // 2. Global Event Interceptor for tel: links & Zalo click tracking
         document.body.addEventListener('click', (e) => {
+            const zaloLink = e.target.closest('a[href*="zalo.me"]');
+            if (zaloLink) {
+                if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
+                    window.Auto28Tracking.trackEvent('zalo_click', {
+                        link_url: zaloLink.href,
+                        time_on_page: Math.round((Date.now() - startTime) / 1000)
+                    });
+                }
+            }
             const telLink = e.target.closest('a[href^="tel:"]');
             if (telLink) {
                 // If it's already inside the confirmation modal, allow direct browser action

@@ -19,26 +19,34 @@ node .agents/skills/landing-page-audit/scripts/audit-helper.js
 
 AI Agent thực hiện quy trình phân tích Landing Page theo 5 bước tiêu chuẩn quốc tế:
 
-### Bước 1: Quét cấu trúc Semantic HTML5 & SEO Thực Thể (Semantic & Entity Auditing)
-*   [ ] Kiểm tra cặp thẻ `<form>` ngữ nghĩa, nút bấm `<button type="submit">`, và thuộc tính `autocomplete`.
-*   [ ] Xác minh thẻ meta viewport, title, meta description độc bản, và Schema Markup JSON-LD (`AutoDealer`, `Car`, `FAQPage`, `Offer`).
+### Bước 1: Quét cấu trúc Semantic HTML5, Clean URLs & SEO Thực Thể 2026 (Semantic & Entity Auditing)
+*   [ ] Kiểm tra cặp thẻ `<form>` ngữ nghĩa (kể cả modal `#car-lead-form`), nút bấm `<button type="submit">`, thuộc tính `autocomplete`, thẻ `<main>` trên 100% trang và thứ tự Heading chuẩn (`H1 → H2 → H3`, không nhảy cấp `H2 → H4`).
+*   [ ] Xác minh thẻ meta viewport, `<title>` độc bản **≤ 60 ký tự**, `meta description` độc bản **≤ 160 ký tự**, `og:locale="vi_VN"`, `og:image` dùng `og-banner.jpg` (`1024×380`) hoặc ảnh đúng dòng xe, và Schema Markup JSON-LD 2026:
+    *   **Rich Results hoạt động**: `AutoDealer`/`LocalBusiness` (E.164 `+84888813838`, tọa độ Maps `10.843539, 106.776187`, `AggregateRating`, `MerchantReturnPolicy`), `WebSite` (`name: "Auto 28"`, **KHÔNG dùng `SearchAction`** đã khai tử 21/11/2024), `BreadcrumbList` (`@id` độc bản theo từng trang), `Article` (trang cẩm nang).
+    *   **Entity / AI Grounding (Google đã ngừng Rich Results)**: `ItemList`/`Car`/`Offer` (Vehicle Listing retired giữa 2025 → giữ theo **Lựa chọn B**: sinh động từ `cars_data.js`, bỏ `offers`/`price` khi `sale_price === 0`, 0 Microdata `Car` lỗi); `FAQPage` (Google ngừng FAQ Rich Results 07/05/2026 → chỉ giữ khi **khớp 100% verbatim** với visible HTML); **KHÔNG bắt buộc `HowTo`** (retired 09/2023).
+*   [ ] **Clean URLs, Redirects & Sitelinks Integrity**: 100% link điều hướng nội bộ `<a href>` dùng Clean URL (`/`, `/vf3`…`/fadil`, `/dinh-gia-ban-xe`, `/tinh-tra-gop`, `/huong-dan-phap-ly`, `/huong-dan-mua-xe-dien`), KHÔNG có `.html` hay `?filter=`. 12 trang `<slug>.html` xuất tĩnh khớp `vercel.json` rewrite; 6 alias cũ dùng 301 permanent redirect (`permanent: true`).
+*   [ ] **Sitemap & Empty-State Guard**: `sitemap.xml` chỉ chứa 29 URL công khai khớp canonical (KHÔNG chứa `/auto28-studio` `noindex`, không đặt link quản trị ở footer); các trang dòng xe đang có `0` xe (`vf9`, `vfe34`, `mpv`) phải có thẻ trạng thái trống `#cars-empty-state` kèm CTA (tránh Soft 404); số xe H2 tính động từ `cars_data.js`.
+*   [ ] **Cache Busting Parity**: Mọi thay đổi CSS/JS đã tăng phiên bản `?v=X.Y.Z` đồng bộ trong `package.json`, `sw.js`, `build_landing.js` và các trang tĩnh (vì `vercel.json` cache `.css`/`.js` dạng `immutable`, HTML `max-age=0, must-revalidate`).
 *   [ ] Đối chiếu với các quy tắc kiểm thử chi tiết trong [REFERENCE.md](REFERENCE.md).
 
-### Bước 2: Kiểm tra Hiệu năng & Core Web Vitals 2026 (CWV & INP Auditing)
-*   [ ] **LCP < 2.5s**: Tải ảnh Hero nhanh, hỗ trợ `fetchpriority="high"`, định dạng WebP/AVIF (< 250KB) và `loading="lazy"` cho ảnh Below the fold.
-*   [ ] **INP < 200ms**: Phản hồi tương tác tức thì, kiểm tra chống nghẽn Main-thread JS do 3rd-party scripts.
-*   [ ] **CLS < 0.1**: Bố cục ổn định tuyệt đối, dùng aspect-ratio container cho tất cả media.
-*   [ ] **Resource Hints**: Khai báo `<link rel="preconnect">` và `dns-prefetch` giảm độ trễ kết nối.
+### Bước 2: Kiểm tra Hiệu năng & Core Web Vitals 2026 (CWV Field Data, LoAF & Speculation Rules)
+*   [ ] **LCP ≤ 2.5s (target < 2.0s)** trên CrUX 75th Percentile (cả Mobile & Desktop): Tải ảnh Hero nhanh, hỗ trợ `fetchpriority="high"`, định dạng WebP/AVIF (< 250KB) và `loading="lazy"` cho ảnh Below the fold.
+*   [ ] **INP ≤ 200ms (target < 150ms)**: Phản hồi tương tác tức thì, dùng **Long Animation Frames (LoAF) API** để soi tác vụ > 50ms và cô lập 3rd-party pixels qua `requestIdleCallback`.
+*   [ ] **CLS ≤ 0.1 (target < 0.05)**: Bố cục ổn định tuyệt đối, dùng `width`/`height` hoặc `aspect-ratio` cho tất cả media.
+*   [ ] **Resource Hints & Speculation Rules**: Khai báo `<link rel="preconnect">`, `dns-prefetch`, và cân nhắc **Speculation Rules API** (`prefetch`) thay `rel="prefetch"` cũ cho chuyển trang gần tức thời.
 
-### Bước 3: Đánh giá Đo lường Chuyển đổi & Meta CAPI (Hybrid Conversion Tracking)
-*   [ ] Quét mã nguồn JavaScript để xác minh có gọi `window.dataLayer.push()` khi API máy chủ trả về thành công.
-*   [ ] **CAPI Deduplication**: Kiểm tra sự tồn tại của `event_id` duy nhất (duy trì tính khử trùng lặp giữa Browser Pixel và Server CAPI).
-*   [ ] **Anti-Spam & User Feedback**: Kiểm tra cơ chế vô hiệu hóa nút gửi (`submitBtn.disabled = true`) tránh Click Spamming và phản hồi trạng thái `:user-valid` / `:user-invalid` sau khi người dùng tương tác.
+### Bước 3: Đánh giá Đo lường Chuyển đổi, Pixel 2026 & Signal Recovery (Hybrid Conversion Tracking)
+*   [ ] **29-Page Pixel Hygiene**: Đủ đúng 1 GTM (`GTM-PPKRWBPC` quản lý tập trung GA4 + Google Ads, 0 `gtag.js` rời, 0 Double GTM), 1 Meta Dataset/Pixel (`537471081061777`), 1 TikTok Pixel (`D802OM3C77UEKU3Q3HPG` đủ `ttq.load()` + kiểm tra `typeof window.ttq.track === 'function'`), 0 trùng `loadThirdPartyPixels()`.
+*   [ ] **DataLayer, Zero Plaintext PII & Cross-Platform Phone Hashing**: Xác minh `window.dataLayer.push()` chỉ bắn khi gửi thành công với `value` kiểu **Number** và **KHÔNG chứa PII plaintext**. Kiểm tra tách đúng chuẩn SHA-256: **Google Ads Enhanced Conversions & TikTok** băm E.164 **CÓ `+`** (`+84...`), còn **Meta Pixel/CAPI** băm digits-only **KHÔNG `+`** (`84...`).
+*   [ ] **Meta CAPI / Deduplication & Anti-Double-Init**: Xác minh `event_id` (`eventID` browser / `event_id` CAPI) đồng bộ trong cửa sổ 48h; CẤM gọi `fbq('init', id, userData)` 2 lần trên 1 trang (dùng Automatic Advanced Matching + CAPI server-side với `phone_meta_sha256`); kiểm tra lộ trình **Google Tag Gateway (First-Party Mode)** & **Consent Mode v2** (4 tín hiệu).
+*   [ ] **TikTok Events API 2.0 Parity**: Kiểm tra `contents` array (`content_id`, `content_type`, `quantity`, `price`), `event_id` (48h dedup + 5p merge), `ttclid` và `_ttp`.
+*   [ ] **Anti-Spam & User Feedback**: Vô hiệu hóa nút gửi (`submitBtn.disabled = true`) tránh Click Spamming và phản hồi trạng thái `:user-valid` / `:user-invalid`.
 
-### Bước 4: Phân tích Tối ưu hóa SEO AI (Generative Engine Optimization - GEO)
-*   [ ] **Machine Readability**: Đảm bảo nội dung hiển thị chuẩn trên HTML tĩnh / SSR mà không phụ thuộc vào JS Client-Side render phức tạp.
-*   [ ] **Inverted Pyramid**: Thông tin cốt lõi (giá xe, ưu đãi, thông số) nằm ở 200 từ đầu tiên.
-*   [ ] **Trích dẫn AI**: Cấu trúc thông số kỹ thuật qua thẻ `<table>`, quy trình qua `<ul>`/`<ol>` và khối FAQ đàm thoại (Conversational FAQ) hỗ trợ các mô hình AI Search (ChatGPT, Gemini, Perplexity).
+### Bước 4: Phân tích Tối ưu hóa SEO AI (GEO/AEO 2026 — AI Overviews, AI Mode, ChatGPT, Perplexity)
+*   [ ] **Machine Readability & Organic Baseline**: Nội dung cốt lõi hiển thị trực tiếp trên HTML tĩnh / SSR (Google AI Overviews & AI Mode dùng RAG + Query Fan-out từ chỉ mục Googlebot).
+*   [ ] **Answer-First (50-Word Rule) & Verifiable Data**: 2 câu đầu dưới mỗi heading câu hỏi trả lời trực diện bằng câu khẳng định, kèm số liệu thực tế kiểm chứng được (176 hạng mục, SOH pin BMS, bảng giá theo tháng).
+*   [ ] **3-Tier AI Crawlers, `llms.txt` & IndexNow**: `robots.txt` mở cho AI Search Bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`) và Live Fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`); `llms.txt` & `llms-full.txt` đồng bộ với `cars_data.js` (dành cho AI Agents ngoài Google); xác minh **Bing Webmaster Tools / IndexNow** cho Copilot & ChatGPT Search và theo dõi **GSC Generative AI Performance Report**.
+*   [ ] **Trích dẫn AI**: Cấu trúc thông số kỹ thuật qua thẻ `<table>`, quy trình qua `<ul>`/`<ol>` và khối FAQ hội thoại (đồng bộ 100% verbatim với JSON-LD).
 
 ### Bước 5: Kiểm định Mobile UX/UI & WCAG 2.2 Accessibility (Visual & Viewport Auditing)
 *   [ ] Touch target tối thiểu `48x48px` cho tất cả các nút tương tác và liên hệ.

@@ -53,7 +53,6 @@ app.get('/llms-full.txt', (req, res) => {
 const { generateShowroomHtml } = require('./build_landing.js');
 
 const cachedShowroomByModel = {};
-let cachedSellHtml = null;
 
 // Real-time component assembly helper for / and /showroom and model SEO routes with In-Memory Caching (Production Only)
 function getShowroomHtml(modelSlug) {
@@ -72,102 +71,55 @@ function getShowroomHtml(modelSlug) {
   }
 }
 
-// Real-time component assembly helper for /dinh-gia and /sell (Production Only)
-function getSellHtml() {
-  if (process.env.NODE_ENV === 'production' && cachedSellHtml) return cachedSellHtml;
-  try {
-    const navHtml = fs.readFileSync(path.join(__dirname, 'src/components/nav.html'), 'utf8');
-    const heroSellHtml = fs.readFileSync(path.join(__dirname, 'src/components/sell/hero_sell.html'), 'utf8');
-    const valuesHtml = fs.readFileSync(path.join(__dirname, 'src/components/sell/values.html'), 'utf8');
-    const socialProofHtml = fs.readFileSync(path.join(__dirname, 'src/components/social_proof.html'), 'utf8');
-    const processSellHtml = fs.readFileSync(path.join(__dirname, 'src/components/sell/process_sell.html'), 'utf8');
-    const faqSellHtml = fs.readFileSync(path.join(__dirname, 'src/components/sell/faq_sell.html'), 'utf8');
-    const bottomCtaHtml = fs.readFileSync(path.join(__dirname, 'src/components/sell/bottom_cta.html'), 'utf8');
-    const locationMapHtml = fs.readFileSync(path.join(__dirname, 'src/components/location_map.html'), 'utf8');
-    const footerHtml = fs.readFileSync(path.join(__dirname, 'src/components/footer.html'), 'utf8');
-
-    cachedSellHtml = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thu Mua Xe VinFast Lướt Giá Cao Tại TP.HCM & Lân Cận | Auto 28</title>
-    <meta name="description" content="Auto 28 chuyên thu mua xe VinFast lướt tận nhà giá cao nhất tại khu vực TP. Hồ Chí Minh và các tỉnh lân cận (Bình Dương, Đồng Nai, Long An...). Định giá AI nhanh, nhận tiền trong 30 phút.">
-    <link rel="canonical" href="https://www.auto28.com.vn/dinh-gia">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link rel="dns-prefetch" href="https://res.cloudinary.com">
-    <link rel="dns-prefetch" href="https://connect.facebook.net">
-    <link rel="dns-prefetch" href="https://analytics.tiktok.com">
-    <link rel="modulepreload" href="./main.js?v=2.1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=2.5.0">
-    <link rel="icon" type="image/jpeg" href="./assets/logos/logo.jpg">
-</head>
-<body class="neural-expressive-body">
-    <div class="ambient-canvas-base">
-        <div class="ambient-light light-1"></div>
-        <div class="ambient-light light-2"></div>
-        <div class="ambient-light light-3"></div>
-    </div>
-
-    ${navHtml}
-
-    <main>
-        ${heroSellHtml}
-        ${valuesHtml}
-        ${socialProofHtml}
-        ${processSellHtml}
-        ${faqSellHtml}
-        ${bottomCtaHtml}
-        ${locationMapHtml}
-    </main>
-
-    ${footerHtml}
-
-    <script src="./cars_data.js?v=2.1.0" defer></script>
-    <script src="./modules/hero-slideshow.js?v=2.1.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.1.0" defer></script>
-    <script src="./modules/car-filter.js?v=2.1.0" defer></script>
-    <script src="./modules/ui-effects.js?v=2.1.0" defer></script>
-    <script src="./modules/car-modal.js?v=2.1.0" defer></script>
-    <script type="module" src="./main.js?v=2.1.0"></script>
-</body>
-</html>`;
-    return cachedSellHtml;
-  } catch (err) {
-    return fs.readFileSync(path.join(__dirname, 'sell.html'), 'utf8');
-  }
-}
-
-// Pretty URLs mapping
-app.get('/', (req, res) => res.send(getShowroomHtml()));
-app.get('/index.html', (req, res) => res.send(getShowroomHtml()));
-app.get('/showroom', (req, res) => res.send(getShowroomHtml()));
-app.get('/dinh-gia', (req, res) => res.send(getSellHtml()));
-app.get('/dinh-gia-ban-xe', (req, res) => res.send(getSellHtml()));
-app.get('/sell', (req, res) => res.send(getSellHtml()));
-app.get('/huong-dan', (req, res) => res.sendFile(path.join(__dirname, 'huong-dan-phap-ly.html')));
-app.get('/huong-dan-phap-ly', (req, res) => res.sendFile(path.join(__dirname, 'huong-dan-phap-ly.html')));
-app.get('/huong-dan-mua-xe-dien', (req, res) => res.sendFile(path.join(__dirname, 'huong-dan-mua-xe-dien.html')));
-app.get('/tinh-tra-gop', (req, res) => res.sendFile(path.join(__dirname, 'tinh-tra-gop.html')));
-app.get('/tinh-tra-gop.html', (req, res) => res.sendFile(path.join(__dirname, 'tinh-tra-gop.html')));
-app.get('/du-toan-tra-gop', (req, res) => res.sendFile(path.join(__dirname, 'tinh-tra-gop.html')));
-app.get('/studio', (req, res) => res.sendFile(path.join(__dirname, 'auto28-studio.html')));
-app.get('/auto28-studio', (req, res) => res.sendFile(path.join(__dirname, 'auto28-studio.html')));
+// Pretty URLs mapping (301 redirects for legacy aliases to prevent duplicate content)
+app.get('/', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.send(getShowroomHtml());
+});
+app.get('/index.html', (req, res) => res.redirect(301, '/'));
+app.get('/showroom', (req, res) => res.redirect(301, '/'));
+app.get('/dinh-gia', (req, res) => res.redirect(301, '/dinh-gia-ban-xe'));
+app.get('/sell', (req, res) => res.redirect(301, '/dinh-gia-ban-xe'));
+app.get('/dinh-gia-ban-xe', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.sendFile(path.join(__dirname, 'dinh-gia-ban-xe.html'));
+});
+app.get('/huong-dan', (req, res) => res.redirect(301, '/huong-dan-phap-ly'));
+app.get('/huong-dan-phap-ly', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.sendFile(path.join(__dirname, 'huong-dan-phap-ly.html'));
+});
+app.get('/huong-dan-mua-xe-dien', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.sendFile(path.join(__dirname, 'huong-dan-mua-xe-dien.html'));
+});
+app.get('/tinh-tra-gop', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.sendFile(path.join(__dirname, 'tinh-tra-gop.html'));
+});
+app.get('/tinh-tra-gop.html', (req, res) => res.redirect(301, '/tinh-tra-gop'));
+app.get('/du-toan-tra-gop', (req, res) => res.redirect(301, '/tinh-tra-gop'));
+app.get('/studio', (req, res) => res.redirect(301, '/auto28-studio'));
+app.get('/auto28-studio', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.sendFile(path.join(__dirname, 'auto28-studio.html'));
+});
 
 // Dynamic car pages routing -> Serve SEO-optimized Showroom HTML (200 OK with dedicated Title, Canonical & active filter)
 const carsList = ['vf3', 'vf5', 'vf6', 'vf7', 'vf8', 'vf9', 'vfe34', 'limo', 'mpv', 'lux-a', 'lux-sa', 'fadil'];
 carsList.forEach(car => {
-  app.get(`/${car}`, (req, res) => res.send(getShowroomHtml(car)));
+  app.get(`/${car}`, (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    res.send(getShowroomHtml(car));
+  });
   // Dedicated valuation routes (/dinh-gia-:model -> serve dinh-gia-:model.html)
   app.get(`/dinh-gia-${car}`, (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     const filePath = path.join(__dirname, `dinh-gia-${car}.html`);
     if (fs.existsSync(filePath)) {
       res.sendFile(filePath);
     } else {
-      res.send(getSellHtml());
+      res.sendFile(path.join(__dirname, 'dinh-gia-ban-xe.html'));
     }
   });
 });

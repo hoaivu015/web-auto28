@@ -356,6 +356,7 @@
   color: #d97706;
 }
 
+.marital-branch-card h3,
 .marital-branch-card h4 {
   font-family: var(--font-display);
   font-size: 1.1rem;
@@ -411,6 +412,7 @@
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
+.notary-step-card h3,
 .notary-step-card h4 {
   font-family: var(--font-display);
   font-size: 1rem;

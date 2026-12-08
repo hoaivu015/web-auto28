@@ -262,7 +262,7 @@
 "✓ Duyệt hồ sơ nhanh qua CCCD trong 15 phút, giải ngân 24h.\n\n" +
 "📞 Hotline tư vấn: 0888.81.38.38\n" +
 "📍 Showroom: 8F Trịnh Hoài Đức, P. Hiệp Phú, TP. Thủ Đức, TP.HCM\n" +
-"🌐 Bảng tính trực tuyến: https://auto28.vn/tinh-tra-gop.html";
+"🌐 Bảng tính trực tuyến: https://www.auto28.com.vn/tinh-tra-gop";
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
@@ -274,8 +274,8 @@
       fallbackCopyText(text);
     }
 
-    if (window.TrackingPipeline && typeof window.TrackingPipeline.trackEvent === "function") {
-      window.TrackingPipeline.trackEvent("loan_script_copied", {
+    if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === "function") {
+      window.Auto28Tracking.trackEvent("loan_script_copied", {
         loan_amount: calc.loanAmount,
         term_months: state.loanTermMonths,
         fixed_rate: state.fixedRateYear,
@@ -316,6 +316,24 @@
     }, 3200);
   }
 
+  // Debounced funnel tracking for loan calculations
+  let calcTrackTimer = null;
+  function trackLoanInteraction() {
+    clearTimeout(calcTrackTimer);
+    calcTrackTimer = setTimeout(() => {
+      if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === "function") {
+        const calc = calculateLoan();
+        window.Auto28Tracking.trackEvent("calculate_loan", {
+          loan_amount: calc.loanAmount,
+          loan_term_months: state.loanTermMonths,
+          fixed_rate_year: state.fixedRateYear,
+          floating_rate_year: state.floatingRateYear,
+          first_month_payment: Math.round(calc.firstMonthPayment)
+        });
+      }
+    }, 1200);
+  }
+
   // 6. EVENT LISTENERS SETUP
   function initEventListeners() {
     // 6.1 Loan Amount Preset Chips
@@ -331,6 +349,7 @@
           const loanInput = document.getElementById("input-loan-amount");
           if (loanInput) loanInput.value = state.loanAmount.toLocaleString("vi-VN");
           updateUI();
+          trackLoanInteraction();
         }
       });
     });

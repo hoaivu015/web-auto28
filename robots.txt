@@ -4,20 +4,37 @@ Disallow: /scratch/
 Disallow: /.agents/
 Disallow: /node_modules/
 
-# 🤖 GEO & AEO 2026 — Explicitly Allow AI Search & Research Crawlers
-User-agent: GPTBot
+# 🤖 GEO & AEO 2026 — Tier 1: Search & AI Retrieval Indexers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: ClaudeBot
+# 🤖 GEO & AEO 2026 — Tier 2: Live User-Triggered AI Fetchers
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Claude-Web
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# 🤖 GEO & AEO 2026 — Tier 3: Training Crawlers & Control Tokens
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Applebot-Extended
@@ -27,12 +44,6 @@ User-agent: Amazonbot
 Allow: /
 
 User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 # Sitemaps & LLM Context

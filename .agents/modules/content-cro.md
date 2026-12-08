@@ -4,28 +4,31 @@
 
 ---
 
-## §9. AEO 2026 — ANSWER ENGINE OPTIMIZATION
+## §9. AEO & GEO 2026 — ANSWER & GENERATIVE ENGINE OPTIMIZATION
 
-> Chuẩn 2026: AI search engines (Google AI Overview, ChatGPT, Perplexity) dùng schema + structure để trích dẫn.
+> Chuẩn 2026: Google AI Overviews / AI Mode (RAG + Query Fan-out từ chỉ mục Googlebot), ChatGPT Search, Perplexity và Claude ưu tiên trang có thực thể rõ ràng, dữ liệu kiểm chứng được và HTML tĩnh đọc được ngay.
 
-### Entity-First JSON-LD
-- Dùng `@id` URIs ổn định: `"@id": "https://auto28.vn/#organization"`
-- `sameAs`: liên kết tới Facebook, Google Business, Zalo Official
-- JSON-LD phải khớp **HOÀN TOÀN** với visible text — không được mâu thuẫn
+### Entity-First JSON-LD (Chuẩn 2026)
+- Dùng `@id` URIs ổn định với domain canonical có `www.`: `"@id": "https://www.auto28.com.vn/#autodealer"` và `"@id": "https://www.auto28.com.vn/#website"` *(CẤM dùng `auto28.vn`)*.
+- Hotline Schema chuẩn E.164 `+84888813838`, tọa độ Maps `10.843539, 106.776187`, `logo.jpg` (512×512), `og-banner.jpg` (1024×380).
+- `sameAs`: liên kết tới Bonbanh (`auto28.bonbanh.com`), Facebook (`otoluotsaigon9`), TikTok (`@auto.2828`).
+- JSON-LD phải khớp **100% nguyên văn (verbatim)** với visible text — không được mâu thuẫn.
 - Validate sau mỗi thay đổi: https://validator.schema.org/
-- Schema priority stack: `AutoDealer` → `Car` → `FAQPage` → `HowTo`
+- Schema priority stack 2026:
+  - **Rich Results hoạt động**: `AutoDealer` / `LocalBusiness` → `WebSite` (Site Name `"Auto 28"`, CẤM `SearchAction`) → `BreadcrumbList` (`@id` độc bản) → `Article` (trang cẩm nang).
+  - **Entity / AI Grounding (Google đã ngừng Rich Results)**: `ItemList` + `Car` + `Offer` (Vehicle Listing retired giữa 2025 → Lựa chọn B: bỏ `offers`/`price` khi `sale_price === 0`) → `FAQPage` (FAQ Rich Results retired 07/05/2026 → chỉ giữ khi khớp 100% verbatim visible HTML). **KHÔNG bắt buộc `HowTo`** (retired 09/2023).
 
-### Direct Answer Block (Bắt buộc)
-- **150 words đầu tiên** phải chứa core value proposition
-- Dùng declarative statements — KHÔNG dùng: "có vẻ", "có thể", "nên"
-- Ví dụ đúng: *"Auto 28 cung cấp xe VinFast lướt tại TP.HCM, Bình Dương, Đồng Nai với giá từ 350 triệu. Bảo hành chính hãng. Giao xe trong 24h."*
-- Cấu trúc H1 → H2 → H3 — KHÔNG skip level
+### Answer-First & Direct Answer Block (Bắt buộc)
+- **50-Word Rule / 150 words đầu tiên**: 2 câu đầu dưới mỗi heading câu hỏi và đoạn mở đầu phải chứa câu trả lời trực diện + số liệu kiểm chứng được (176 hạng mục, SOH pin BMS, đổi trả 7 ngày).
+- Dùng declarative statements — KHÔNG dùng: "có vẻ", "có thể", "nên".
+- Ví dụ đúng: *"Auto 28 cung cấp xe VinFast lướt tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 triệu. Bao test hãng 176 hạng mục, đo pin SOH thực tế, giao xe trong 24h."*
+- Cấu trúc `<main>` + H1 → H2 → H3 — KHÔNG skip level (`H2 → H4`).
 
-### JavaScript Accessibility cho AI Crawlers
-- Critical content (tên xe, giá, địa chỉ, hotline) KHÔNG render thuần bằng JS
-- Phải có fallback HTML tĩnh cho mọi nội dung quan trọng
-- Kiểm tra: `curl -s http://localhost:5000/ | grep -i "vinfast"` phải có output
-- KHÔNG deploy trang có JSON-LD lỗi syntax
+### JavaScript Accessibility, AI Crawlers & `llms.txt`
+- Critical content (tên xe, giá, địa chỉ, hotline) KHÔNG render thuần bằng JS; phải có fallback HTML tĩnh (`curl -s http://localhost:5000/ | grep -i "vinfast"` có output).
+- `robots.txt` mở cho **AI Search Indexers** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`) & **Live Fetchers** (`ChatGPT-User`, `Claude-User`, `Perplexity-User`).
+- Duy trì `llms.txt` & `llms-full.txt` đồng bộ với `cars_data.js` (dành cho AI Agents ngoài Google) và **IndexNow** cho Bing/Copilot/ChatGPT Search.
+- KHÔNG deploy trang có JSON-LD lỗi syntax.
 
 ### Schema Semantic Consistency
 - `name`, `address`, `telephone` trong JSON-LD = giá trị visible trên trang

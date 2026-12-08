@@ -57,8 +57,8 @@ graph TD
 
 ## 🛠️ CHI TIẾT 22 CORE SKILLS DỰ ÁN
 
-### 1. 🚀 `landing-page-audit` (Trọng tâm Đánh giá Landing Page)
-* **Mục tiêu**: Kiểm thử tự động và chấm điểm chất lượng kỹ thuật Landing Page (HTML5 Form, DataLayer Push server-side, Anti-Spam submit `disabled`, Core Web Vitals LCP < 2.5s, GEO/SEO AI với `<table>`/`<ol>`/JSON-LD FAQ).
+### 1. 🚀 `landing-page-audit` (Trọng tâm Đánh giá Landing Page 2026)
+* **Mục tiêu**: Kiểm thử tự động và chấm điểm chất lượng kỹ thuật Landing Page chuẩn 2026 (HTML5 Form, Zero Plaintext PII DataLayer, Cross-Platform Phone SHA-256, Google Tag Gateway & Consent Mode v2, Core Web Vitals CrUX/LoAF/Speculation Rules, Schema Lifecycle 2026, GEO/AEO AI Overviews & AI Mode, `llms.txt`, 3-tier AI Crawlers).
 * **Script thực thi**: `node .agents/skills/landing-page-audit/scripts/audit-helper.js` (Yêu cầu đạt 90 - 100đ).
 
 ### 2. 👁️ `visual-wcag-audit` (Kiểm thử Thị giác & Accessibility Đa Thiết bị)
@@ -67,8 +67,8 @@ graph TD
 ### 3. 📐 `ai-code-spacing-audit` (Chuẩn hóa Spacing & Giao diện)
 * **Mục tiêu**: Triệt tiêu các lỗi Spacing số lẻ (chỉ dùng bội số 4px/8px), loại bỏ khoảng trống ma (Ghost Spacing), tình trạng lồng thẻ thừa (`div-itis`) và lộ API keys.
 
-### 4. 🎯 `tracking-pixel-sync` (Đồng bộ Mã Theo dõi Chuyển đổi)
-* **Mục tiêu**: Đảm bảo toàn bộ các mã tracking pixels (Google Ads, GA4, Facebook Meta CAPI, TikTok Pixel) được đồng bộ nhất quán ở tất cả entry points (`index.html`, `vf3.html`, `vf5.html`, `vf8.html`, `vf9.html`...).
+### 4. 🎯 `tracking-pixel-sync` (Đồng bộ Pixel, CAPI, Tag Gateway & Consent Mode v2 — 2026)
+* **Mục tiêu**: Đảm bảo GTM (`GTM-PPKRWBPC` quản lý tập trung GA4 & Google Ads, 0 `gtag.js` rời, 0 Double GTM), Meta Dataset/Pixel (`537471081061777`, CẤM gọi trùng `fbq('init')`, CAPI + Dataset Quality API) và TikTok Pixel (`D802OM3C77UEKU3Q3HPG`, Events API 2.0 + `contents`) đồng bộ trên cả **29 trang HTML công khai**; chuẩn hóa **Google Tag Gateway (First-Party Mode)**, **Consent Mode v2**, và **Ma trận băm SHA-256 SĐT đa nền tảng** (`+84` cho Google/TikTok vs `84` cho Meta).
 
 ### 5. ⚡ `cro-ab-testing-engine` (Thử nghiệm Biến thể & CRO)
 * **Mục tiêu**: Thiết lập và quản lý các thử nghiệm biến thể A/B/n (Hero Banner, tiêu đề, màu nút CTA, layout Form), ngăn ngừa nhấp nháy giao diện (Flicker-Free) và đồng bộ sự kiện `ab_test_exposure` tới DataLayer.
@@ -79,11 +79,11 @@ graph TD
 ### 7. 🧪 `form-e2e-webhook-tester` (Kiểm thử Form Lead & Webhook CRM)
 * **Mục tiêu**: Quy trình kiểm thử liên hoàn End-to-End từ khi khách điền Form đến khi dữ liệu bắn về Webhook CRM / Google Sheets, xác minh Anti-Spam và Modal cảm ơn.
 
-### 8. 🔍 `seo-schema-autogen` (Tự động Sinh Schema JSON-LD)
-* **Mục tiêu**: Tạo và đồng bộ dữ liệu có cấu trúc Schema.org JSON-LD (`Car`, `Vehicle`, `AutoDealer`, `Offer`, `FAQPage`) cho tất cả các trang dòng xe VinFast.
+### 8. 🔍 `seo-schema-autogen` (SEO, Schema.org 2026, Sitelinks & GEO/AEO AI Search)
+* **Mục tiêu**: Chuẩn hóa vòng đời Schema.org 2026 (`AutoDealer` E.164 `+84888813838` & Maps `10.843539, 106.776187`, `WebSite` Site Name `"Auto 28"`, `BreadcrumbList` `@id` độc bản, `Article`, `ItemList`/`Car` Lựa chọn B bỏ giá 0đ, `FAQPage` 100% verbatim sau mốc Google khai tử FAQ Rich Results 07/05/2026 & Vehicle Listing giữa 2025, loại bỏ `SearchAction` & không bắt buộc `HowTo`), GEO/AEO 2026 (AI Overviews/AI Mode, Answer-First 50 từ, 3-tier AI Crawlers, `llms.txt`, IndexNow, CWV LoAF & Speculation Rules), Clean URLs, 301 aliases và chống Soft 404.
 
 ### 9. 📍 `geo-personalization` (Cá nhân hóa Theo Vị trí Địa lý)
-* **Mục tiêu**: Tự động cập nhật SĐT Hotline và Địa chỉ Showroom tương ứng với Tỉnh/Thành của khách hàng truy cập (Hà Nội, TP.HCM, Đà Nẵng).
+* **Mục tiêu**: Tự động cập nhật thông tin giao xe tận nhà và Showroom chính Auto 28 TP. Thủ Đức, TP.HCM (`0888 813 838`) theo khu vực khách hàng (TP.HCM, Bình Dương, Đồng Nai & Toàn Quốc).
 
 ### 10. 🛡️ `safe-file-refactor` (Safe File Refactoring & Splitting Engine)
 * **Mục tiêu**: Engine phân tách tệp lớn (`main.js`, `style.css`, `cars_data.js`) theo chuẩn Martin Fowler 2026 với 3 tầng verification gate không sơ suất.
@@ -131,6 +131,6 @@ graph TD
 > **Vận hành tự động & Tối ưu Token**: Bộ 22 Skills này đã được tích hợp trực tiếp vào tệp quy tắc [`.agents/AGENTS.md`](file:///Users/phanvu/Desktop/lading-page/.agents/AGENTS.md) theo kiến trúc Modular v3.0 và hệ thống lưu trữ bộ nhớ `.agents/scratch/`.
 
 > [!NOTE]
-> **Cập nhật lần cuối**: 2026-08-11 — Cập nhật kiến trúc Modular v3.0, bổ sung §18 Reflection Gate & §19 Memory Protocol.
+> **Cập nhật lần cuối**: 2026-12-07 — Nâng cấp toàn diện kiến thức **SEO, Schema.org 2026, GEO/AEO & Tracking Pixel/CAPI 2026** (Google khai tử Vehicle Listing giữa 2025 & FAQ Rich Results 07/05/2026, Google AI Overviews/AI Mode, 3-tier AI Crawlers, `llms.txt`, IndexNow, CWV LoAF/Speculation Rules, Chrome 3P Cookie reversal, Google Tag Gateway First-Party Mode, Consent Mode v2, Ma trận SHA-256 SĐT `+84` vs `84`, Meta Dataset Quality API & anti-double-`fbq('init')`, TikTok Events API 2.0) đồng bộ thực tế Auto 28 v2.7.2.
 
 

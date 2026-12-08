@@ -9,14 +9,14 @@
         'all': {
             title: 'Kho Xe VinFast Lướt Sẵn Giao Ngay',
             desc: 'Hồ sơ pháp lý đầy đủ, bao test hãng 176 hạng mục, bàn giao và giao xe tận hầm chung cư.',
-            pageTitle: 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM & Lân Cận',
+            pageTitle: 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM',
             heroHeadlineHtml: 'Sở Hữu Xe VinFast Lướt Như Mới – <br><span class="text-gradient">Cam Kết 5 Tiêu Chuẩn Vàng Khi Bàn Giao.</span>',
             heroDirectAnswer: 'Auto 28 cung cấp xe VinFast lướt chính hãng (VF3, VF5, VF6, VF7, VF8, VF9, Lux A, Lux SA, Fadil) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 triệu. Bao test hãng 176 hạng mục, cam kết xe nguyên bản 100%, hỗ trợ vay trả góp 80%, giao xe tận nhà 24h.'
         },
         'lux-a': {
             title: 'Kho Xe VinFast Lux A2.0 Lướt Sẵn Giao Ngay',
             desc: 'Đủ phiên bản Base, Plus, Premium đời 2019–2022 • Odo chuẩn từ 6.000 km, sơn zin • Động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, kiểm tra khung gầm 176 hạng mục.',
-            pageTitle: 'Xe VinFast Lux A Lướt Giá Tốt TP.HCM (Base/Plus/Pre) | Auto 28',
+            pageTitle: 'Xe VinFast Lux A2.0 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe VinFast Lux A2.0 Lướt Tuyển Chọn – <br><span class="text-gradient">Odo Chuẩn, Bao Test Hãng 176 Hạng Mục.</span>',
             heroDirectAnswer: 'Auto 28 chuyên cung cấp xe VinFast Lux A lướt (đủ 3 bản Base, Plus, Premium đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 490 – 570 triệu. Odo chuẩn từ 6.000 km, động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, hỗ trợ trả góp 70%, giao xe tận nhà 24h.'
         },
@@ -138,6 +138,33 @@
         return matchCount;
     }
 
+    const MODEL_DISPLAY_NAMES = {
+        'vf3': 'VinFast VF 3', 'vf5': 'VinFast VF 5 Plus', 'vf6': 'VinFast VF 6',
+        'vf7': 'VinFast VF 7', 'vfe34': 'VinFast VF e34', 'vf8': 'VinFast VF 8',
+        'vf9': 'VinFast VF 9', 'limo': 'VinFast LIMO Green', 'mpv': 'VinFast MPV 7',
+        'lux-a': 'VinFast Lux A2.0', 'lux-sa': 'VinFast Lux SA2.0', 'fadil': 'VinFast Fadil',
+        'gas': 'Xe Xăng VinFast'
+    };
+
+    function updateEmptyState(filterVal, matchCount) {
+        const emptyBox = document.getElementById('cars-empty-state');
+        if (!emptyBox) return;
+        if (matchCount > 0) {
+            emptyBox.style.display = 'none';
+            return;
+        }
+        const modelLabel = MODEL_DISPLAY_NAMES[filterVal] || 'VinFast';
+        const emptyTitle = document.getElementById('cars-empty-title');
+        const emptyDesc = document.getElementById('cars-empty-desc');
+        if (emptyTitle) {
+            emptyTitle.textContent = `Xe ${modelLabel} Lướt Hiện Đã Bàn Giao Hết Trong Hôm Nay`;
+        }
+        if (emptyDesc) {
+            emptyDesc.textContent = `Auto 28 đang tiếp nhận thêm xe ${modelLabel} lướt chính chủ mỗi ngày (xe mua pin, odo chuẩn, bao test hãng 176 hạng mục). Liên hệ Hotline/Zalo để nhận thông báo sớm nhất ngay khi xe về showroom.`;
+        }
+        emptyBox.style.display = 'flex';
+    }
+
     function updateSectionHeaderMeta(filterVal, matchCount) {
         const key = (filterVal && MODEL_SEO_META[filterVal]) ? filterVal : 'all';
         const meta = MODEL_SEO_META[key];
@@ -161,20 +188,27 @@
         if (meta && meta.pageTitle && (key !== 'all' || document.title.includes(' | Auto 28'))) {
             document.title = meta.pageTitle;
         }
+        updateEmptyState(filterVal, matchCount);
     }
 
+    const STATIC_MODEL_SLUGS = new Set([
+        'vf3', 'vf5', 'vf6', 'vf7', 'vfe34', 'vf8', 'vf9', 'limo', 'mpv', 'lux-a', 'lux-sa', 'fadil'
+    ]);
+
     function updateUrlFilterParam(filterVal) {
-        if (!window.history || !window.history.replaceState) return;
+        if (!window.history || !window.history.replaceState || window.location.protocol === 'file:') return;
         try {
             const url = new URL(window.location.href);
+            url.searchParams.delete('filter');
+            url.searchParams.delete('model');
             if (!filterVal || filterVal === 'all') {
-                url.searchParams.delete('filter');
-                url.searchParams.delete('model');
+                window.history.replaceState(null, '', '/' + (url.search ? url.search : '') + url.hash);
+            } else if (STATIC_MODEL_SLUGS.has(filterVal)) {
+                window.history.replaceState(null, '', '/' + filterVal + (url.search ? url.search : ''));
             } else {
                 url.searchParams.set('filter', filterVal);
-                url.searchParams.delete('model');
+                window.history.replaceState(null, '', url.pathname + url.search + url.hash);
             }
-            window.history.replaceState(null, '', url.pathname + (url.search ? url.search : '') + url.hash);
         } catch (e) { }
     }
 
@@ -243,34 +277,26 @@
                         filterVal = urlObj.searchParams.get('filter') || urlObj.searchParams.get('model');
                     } catch (err) { }
                 }
-                if (filterVal) {
-                    const currentPath = window.location.pathname.replace(/\/$/, '') || '/index.html';
-                    let targetPath = '/index.html';
-                    try {
-                        targetPath = (new URL(link.href, window.location.origin)).pathname.replace(/\/$/, '') || '/index.html';
-                    } catch (err) { }
-
-                    const isSamePage = (currentPath === targetPath || (currentPath.endsWith('index.html') && targetPath.endsWith('index.html')) || (currentPath === '' && targetPath.endsWith('index.html')));
-
-                    if (isSamePage && carsGrid) {
-                        e.preventDefault();
-                        applyFilter(filterVal, true);
-                    }
+                if (filterVal && carsGrid) {
+                    e.preventDefault();
+                    applyFilter(filterVal, true);
                 }
             });
         });
 
         // Check URL query parameters (?filter=... or ?model=...) or direct slug path (/lux-a) on initial page load
         const urlParams = new URLSearchParams(window.location.search);
-        const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-        const filterParam = urlParams.get('filter') || urlParams.get('model') || (MODEL_SEO_META[pathSlug] && pathSlug !== 'all' ? pathSlug : null);
+        const queryFilter = urlParams.get('filter') || urlParams.get('model');
+        const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '').toLowerCase();
+        const filterParam = queryFilter || (MODEL_SEO_META[pathSlug] && pathSlug !== 'all' ? pathSlug : null);
+        const shouldScrollOnInit = Boolean(queryFilter || window.location.hash === '#product-grid-section');
         if (filterParam) {
             const hasRenderedCards = document.querySelectorAll('#cars-grid .expressive-car-card:not(.skeleton-card)').length > 0;
             if (hasRenderedCards) {
-                applyFilter(filterParam, true, true);
+                applyFilter(filterParam, shouldScrollOnInit, true);
             } else {
                 setTimeout(() => {
-                    applyFilter(filterParam, true, true);
+                    applyFilter(filterParam, shouldScrollOnInit, true);
                 }, 100);
             }
         }
@@ -285,6 +311,7 @@
                 applyFilter(selectModel, false);
                 const carCards = document.querySelectorAll('#cars-grid .expressive-car-card');
 
+                let searchMatchCount = 0;
                 carCards.forEach(card => {
                     const cardModel = card.getAttribute('data-model');
                     const cardPrice = parseFloat(card.getAttribute('data-price'));
@@ -298,6 +325,7 @@
                     else if (selectPrice === 'over-800') matchesPrice = cardPrice > 800;
 
                     if (matchesModel && matchesPrice) {
+                        searchMatchCount++;
                         card.style.display = 'flex';
                         setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 50);
                     } else {
@@ -306,6 +334,7 @@
                         setTimeout(() => { card.style.display = 'none'; }, 300);
                     }
                 });
+                updateEmptyState(selectModel, searchMatchCount);
 
                 const gridSection = document.getElementById('product-grid-section');
                 if (gridSection) {

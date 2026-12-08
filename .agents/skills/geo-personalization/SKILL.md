@@ -12,7 +12,7 @@ description: >
 ## Khi Nào Kích Hoạt
 
 Bắt buộc chạy skill này khi:
-- Cần tự động cập nhật SĐT Hotline và Địa chỉ Showroom phù hợp với tỉnh/thành của khách hàng (ví dụ: Khách Hà Nội thấy Showroom Cầu Giấy, Khách TP.HCM thấy Showroom Tân Bình).
+- Cần tự động cập nhật SĐT Hotline và Địa chỉ Showroom/Khu vực giao xe phù hợp với tỉnh/thành của khách hàng (mặc định Showroom chính TP.HCM tại Thủ Đức, mở rộng giao xe tận nhà Bình Dương, Đồng Nai, Long An, Tây Ninh, BR-VT & Toàn Quốc).
 - Tăng trải nghiệm địa phương hóa (Local Trust & CRO Boost).
 - Tự động điền sẵn Tỉnh/Thành vào Form đăng ký tư vấn.
 
@@ -25,23 +25,23 @@ Bắt buộc chạy skill này khi:
 Sử dụng IP API nhẹ (hoặc Cloudflare Geo Headers) với cơ chế fallback an toàn:
 
 ```javascript
-// js/modules/geo_personalization.js
+// modules/geo-personalization.js
 (async function initGeoPersonalization() {
-  const DEFAULT_REGION = 'HN'; // Hà Nội là miền mặc định
+  const DEFAULT_REGION = 'HCM'; // Showroom chính Auto 28 đặt tại TP. Thủ Đức, TP.HCM
   let userRegion = localStorage.getItem('auto28_user_region');
 
   if (!userRegion) {
     try {
-      const res = await fetch('https://ipapi.co/json/', { timeout: 2000 });
+      const res = await fetch('https://ipapi.co/json/');
       if (res.ok) {
         const data = await res.json();
         const city = (data.city || '').toLowerCase();
-        if (city.includes('ho chi minh') || city.includes('saigon')) {
-          userRegion = 'HCM';
-        } else if (city.includes('da nang')) {
+        if (city.includes('binh duong')) {
+          userRegion = 'BD';
+        } else if (city.includes('dong nai') || city.includes('bien hoa')) {
           userRegion = 'DN';
         } else {
-          userRegion = 'HN';
+          userRegion = 'HCM';
         }
       }
     } catch (e) {
@@ -61,21 +61,27 @@ Cập nhật các phần tử HTML mang thuộc tính `data-geo-phone`, `data-ge
 ```javascript
 function applyGeoStylesAndData(region) {
   const REGION_CONFIG = {
-    HN: {
-      phone: '0981 234 567',
-      phoneCall: 'tel:0981234567',
-      address: 'Số 28 Phạm Hùng, Q. Cầu Giấy, Hà Nội',
-      showroomName: 'Auto 28 Hà Nội'
-    },
     HCM: {
-      phone: '0989 888 999',
-      phoneCall: 'tel:0989888999',
-      address: 'Số 100 Cộng Hòa, Q. Tân Bình, TP. Hồ Chí Minh',
+      phone: '0888 813 838',
+      phoneCall: 'tel:0888813838',
+      address: '8F Đường Trịnh Hoài Đức, P. Hiệp Phú, TP. Thủ Đức, TP. Hồ Chí Minh',
       showroomName: 'Auto 28 TP.HCM'
+    },
+    BD: {
+      phone: '0888 813 838',
+      phoneCall: 'tel:0888813838',
+      address: 'Giao xe & xem xe tận nhà tại Bình Dương (Showroom: 8F Trịnh Hoài Đức, TP. Thủ Đức)',
+      showroomName: 'Auto 28 Bình Dương'
+    },
+    DN: {
+      phone: '0888 813 838',
+      phoneCall: 'tel:0888813838',
+      address: 'Giao xe & xem xe tận nhà tại Đồng Nai (Showroom: 8F Trịnh Hoài Đức, TP. Thủ Đức)',
+      showroomName: 'Auto 28 Đồng Nai'
     }
   };
 
-  const config = REGION_CONFIG[region] || REGION_CONFIG['HN'];
+  const config = REGION_CONFIG[region] || REGION_CONFIG['HCM'];
 
   // 1. Cập nhật các nút gọi điện Hotline
   document.querySelectorAll('[data-geo-phone]').forEach(el => {
@@ -94,11 +100,11 @@ function applyGeoStylesAndData(region) {
 
 ```html
 <!-- Nút Hotline trên Header -->
-<a href="tel:0981234567" class="btn-hotline" data-geo-phone>0981 234 567</a>
+<a href="tel:0888813838" class="btn-hotline" data-geo-phone>0888 813 838</a>
 
 <!-- Chân trang Footer -->
 <p class="footer-address">
-  Địa chỉ Showroom: <span data-geo-address>Số 28 Phạm Hùng, Cầu Giấy, Hà Nội</span>
+  Địa chỉ Showroom: <span data-geo-address>8F Đường Trịnh Hoài Đức, P. Hiệp Phú, TP. Thủ Đức, TP. Hồ Chí Minh</span>
 </p>
 ```
 
@@ -106,6 +112,6 @@ function applyGeoStylesAndData(region) {
 
 ## Tiêu Chuẩn Nghiệm Thu
 
-1. **Fallback Pass**: Nếu API định vị IP không phản hồi (timeout hoặc bị adblock), trang web tự động dùng thông tin chi nhánh chính Hà Nội mà KHÔNG bị giật lag hay treo trang.
+1. **Fallback Pass**: Nếu API định vị IP không phản hồi (timeout hoặc bị adblock), trang web tự động dùng thông tin Showroom chính TP. Thủ Đức, TP.HCM (`0888 813 838`) mà KHÔNG bị giật lag hay treo trang.
 2. **Form Pre-fill Pass**: Selector Tỉnh/Thành trong Form Đăng Ký tự động chọn đúng khu vực tương ứng của người dùng.
 3. **Performance Pass**: Script xử lý Geo IP thi hành dưới **150ms** và không ảnh hưởng đến chỉ số LCP.

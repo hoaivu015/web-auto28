@@ -168,8 +168,6 @@
             cardEl.setAttribute('data-model', modelType);
             cardEl.setAttribute('data-price', priceInMillions.toString());
             cardEl.setAttribute('data-car-id', car.id);
-            cardEl.setAttribute('itemscope', '');
-            cardEl.setAttribute('itemtype', 'https://schema.org/Car');
 
 
             // Price label conditional
@@ -192,7 +190,7 @@
             cardEl.innerHTML = `
                 <div class="card-top">
                     <div class="card-img-container">
-                        <img src="${formatCloudinaryUrl(car.image_url, 400) || SVG_FALLBACK_CAR}" ${srcsetHtml} width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" itemprop="image" class="card-img" loading="lazy" decoding="async" style="opacity: 0; transition: opacity 0.5s ease; ${car.image_position ? `object-position: ${car.image_position};` : ''}" onload="this.style.opacity='1'" onerror="this.src='${SVG_FALLBACK_CAR}'; this.style.opacity='1'">
+                        <img src="${formatCloudinaryUrl(car.image_url, 400) || SVG_FALLBACK_CAR}" ${srcsetHtml} width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" class="card-img" loading="lazy" decoding="async" style="opacity: 0; transition: opacity 0.5s ease; ${car.image_position ? `object-position: ${car.image_position};` : ''}" onload="this.style.opacity='1'" onerror="this.src='${SVG_FALLBACK_CAR}'; this.style.opacity='1'">
                         <div class="card-badge card-badge--right">${icoShieldCheck}<span>Đã Check 176 Hạng Mục</span></div>
                     </div>
                     <div class="card-content-col">
@@ -201,7 +199,7 @@
                                 <span class="meta-tag-blue">${isElectric ? '⚡ XE ĐIỆN' : '⛽ XE XĂNG'}</span>
                                 <span class="meta-tag-gray">Đời ${yearVal}</span>
                             </div>
-                            <h3 class="card-title" itemprop="name">${car.name}</h3>
+                            <h3 class="card-title">${car.name}</h3>
                             <div class="spec-pills">
                                 <span class="spec-pill">${icoOdo} ${odoText}</span>
                                 <span class="spec-pill">${icoColor} ${colorText}</span>
@@ -713,13 +711,26 @@
             window.activeModalGalleryPrev = () => renderGalleryState(currentGalleryIndex - 1);
 
             const btnModalSubmit = document.getElementById('btn-modal-action-submit');
-            if (btnModalSubmit) btnModalSubmit.setAttribute('data-car-name', carInfo.title || 'VinFast');
+            if (btnModalSubmit) {
+                btnModalSubmit.setAttribute('data-car-name', carInfo.title || 'VinFast');
+                btnModalSubmit.setAttribute('data-car-id', String(carInfo.id || ''));
+            }
 
             const modalWrapper = modal.querySelector('.modal-wrapper');
             if (modalWrapper) modalWrapper.scrollLeft = 0;
 
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
+
+            // 📊 Funnel Tracking: view_item (DataLayer + Meta/TikTok ViewContent)
+            if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
+                window.Auto28Tracking.trackEvent('view_item', {
+                    vehicle_id: String(carInfo.id || ''),
+                    vehicle_name: carInfo.title || 'VinFast',
+                    vehicle_year: String(carInfo.year || ''),
+                    battery_type: carInfo.batteryType || (isEV ? 'Xe mua pin' : 'Động cơ xăng')
+                });
+            }
         }
 
         if (modal) {
@@ -853,6 +864,7 @@
             }
 
             const carName = btnModalSubmit.getAttribute('data-car-name') || 'VinFast';
+            const carId = btnModalSubmit.getAttribute('data-car-id') || '';
             const nameEl = document.getElementById('modal-name');
             const phoneEl = document.getElementById('modal-phone');
             const name = nameEl ? nameEl.value.trim() : '';
@@ -926,12 +938,13 @@
                             phone: phone,
                             name: name,
                             carName: carName,
+                            vehicleId: carId,
                             formId: 'car_lead_modal',
                             formType: 'car_inquiry',
                             leadType: 'Tu_Van_Xe_Modal'
                         });
                     } else {
-                        // Fallback tracking
+                        // Fallback tracking (Zero Plaintext PII)
                         window.dataLayer = window.dataLayer || [];
                         const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
                         window.dataLayer.push({
@@ -940,8 +953,6 @@
                             form_id: 'car_lead_modal',
                             form_type: 'car_inquiry',
                             vehicle_name: carName,
-                            phone: phone,
-                            name: name,
                             timestamp: new Date().toISOString()
                         });
 
@@ -952,17 +963,8 @@
                             vehicle_name: carName
                         });
 
-                        if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: carName }, { eventID: eventId });
-                        if (typeof ttq === 'function') ttq.track('CompleteRegistration', { content_name: carName }, { event_id: eventId });
-                        if (typeof gtag === 'function') {
-                            gtag('event', 'generate_lead', {
-                                'event_id': eventId,
-                                'transaction_id': eventId,
-                                'event_category': 'Conversion',
-                                'event_label': 'Modal Xem Ưu Đãi Mua Xe',
-                                'car_model': carName
-                            });
-                        }
+                        if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: carName, value: 0, currency: 'VND' }, { eventID: eventId });
+                        if (window.ttq && typeof window.ttq.track === 'function') window.ttq.track('CompleteRegistration', { content_name: carName, value: 0, currency: 'VND' }, { event_id: eventId });
                     }
 
                     btnModalSubmit.textContent = '✅ ĐÃ GỬI BÁO GIÁ!';

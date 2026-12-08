@@ -1,7 +1,7 @@
 /**
  * 📡 AUTO 28 - ENTERPRISE SERVER-SIDE TRACKING & ATTRIBUTION PIPELINE (2026 TIER-1)
- * Standard: Event ID Deduplication, SHA-256 PII Hashing & sGTM Hybrid Support
- * Version: 2.2.0
+ * Standard: Event ID Deduplication, Cross-Platform SHA-256 E.164/Meta Hashing, TikTok EAPI 2.0 & sGTM Hybrid Support
+ * Version: 2.4.0
  */
 
 (function (window) {
@@ -94,7 +94,8 @@
         return result;
     }
 
-    // 2. Normalization functions (Meta CAPI & GA4 Standards)
+    // 2. Normalization functions (Platform-Specific Standards 2026)
+    // Meta Pixel/CAPI: digits-only WITHOUT leading '+' (e.g. '84888813838')
     function normalizePhone(phone) {
         if (!phone) return '';
         var cleaned = String(phone).replace(/\D/g, '');
@@ -108,6 +109,12 @@
         return cleaned;
     }
 
+    // Google Ads Enhanced Conversions & TikTok Pixel/EAPI 2.0: strict E.164 WITH leading '+' (e.g. '+84888813838')
+    function normalizePhoneE164(phone) {
+        var digits = normalizePhone(phone);
+        return digits ? ('+' + digits) : '';
+    }
+
     function normalizeEmail(email) {
         if (!email) return '';
         return String(email).trim().toLowerCase();
@@ -116,6 +123,68 @@
     function normalizeName(name) {
         if (!name) return '';
         return String(name).trim().toLowerCase();
+    }
+
+    // 2b. First-Party Attribution & Click-ID Capture (Zero PII — for sGTM / CAPI / TikTok EAPI 2.0 / Google Ads)
+    function readCookie(name) {
+        if (typeof document === 'undefined' || !document.cookie) return '';
+        var parts = document.cookie.split(';');
+        for (var i = 0; i < parts.length; i++) {
+            var item = parts[i].trim();
+            if (item.indexOf(name + '=') === 0) {
+                return decodeURIComponent(item.substring(name.length + 1));
+            }
+        }
+        return '';
+    }
+
+    function readQueryParam(name) {
+        if (typeof window === 'undefined' || !window.location || !window.location.search) return '';
+        try {
+            if (typeof URLSearchParams === 'function') {
+                return new URLSearchParams(window.location.search).get(name) || '';
+            }
+        } catch (e) {}
+        var match = window.location.search.match(new RegExp('[?&]' + name + '=([^&]+)'));
+        return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    function readOrPersistClickId(paramName, storageKey) {
+        var val = readQueryParam(paramName);
+        try {
+            if (val && typeof window !== 'undefined' && window.sessionStorage) {
+                window.sessionStorage.setItem(storageKey, val);
+            } else if (!val && typeof window !== 'undefined' && window.sessionStorage) {
+                val = window.sessionStorage.getItem(storageKey) || '';
+            }
+        } catch (e) {}
+        return val;
+    }
+
+    function getAttributionData() {
+        var attr = {};
+        try {
+            var fbp = readCookie('_fbp');
+            var fbc = readCookie('_fbc');
+            var fbclid = readOrPersistClickId('fbclid', 'auto28_fbclid');
+            if (!fbc && fbclid) {
+                fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+            }
+            var ttp = readCookie('_ttp');
+            var ttclid = readOrPersistClickId('ttclid', 'auto28_ttclid');
+            var gclid = readOrPersistClickId('gclid', 'auto28_gclid');
+            var wbraid = readOrPersistClickId('wbraid', 'auto28_wbraid');
+            var gbraid = readOrPersistClickId('gbraid', 'auto28_gbraid');
+
+            if (fbp) attr.fbp = fbp;
+            if (fbc) attr.fbc = fbc;
+            if (ttp) attr.ttp = ttp;
+            if (ttclid) attr.ttclid = ttclid;
+            if (gclid) attr.gclid = gclid;
+            if (wbraid) attr.wbraid = wbraid;
+            if (gbraid) attr.gbraid = gbraid;
+        } catch (e) {}
+        return attr;
     }
 
     // 3. Unique Event ID Generator for Deduplication
@@ -131,6 +200,51 @@
         return sha256Sync(String(text).trim());
     }
 
+    // 4b. Ensure Meta & TikTok pixel command queues are initialized before early interactions (0–1.5s guard)
+    function ensurePixelsReady() {
+        if (typeof window.loadThirdPartyPixels === 'function' && !window._thirdPartyPixelsLoaded) {
+            try {
+                window.loadThirdPartyPixels();
+            } catch (e) {}
+        }
+    }
+
+    // 4c. First-Party Server-Side Relay (/api/track -> Meta CAPI + TikTok Events API 2.0)
+    function sendServerEvent(payload) {
+        if (!payload || typeof window === 'undefined' || !window.location) return false;
+        var isProdHttps = window.location.protocol === 'https:';
+        if (!isProdHttps && !window.AUTO28_ENABLE_LOCAL_CAPI) return false;
+
+        var endpoint = window.AUTO28_CAPI_ENDPOINT || '/api/track';
+        var bodyStr;
+        try {
+            bodyStr = JSON.stringify(payload);
+        } catch (e) {
+            return false;
+        }
+
+        if (typeof window.fetch === 'function') {
+            try {
+                window.fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: bodyStr,
+                    keepalive: true,
+                    credentials: 'same-origin'
+                }).catch(function () {});
+                return true;
+            } catch (e) {}
+        }
+
+        if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+            try {
+                var blob = new Blob([bodyStr], { type: 'application/json' });
+                return navigator.sendBeacon(endpoint, blob);
+            } catch (e) {}
+        }
+        return false;
+    }
+
     // 5. Unified Enterprise Lead Dispatcher
     function dispatchLeadTracking(options) {
         options = options || {};
@@ -141,21 +255,25 @@
         var formId = options.formId || 'lead_form';
         var formType = options.formType || 'car_inquiry';
         var leadType = options.leadType || 'tu_van_xe';
-        var value = options.value || 0;
+        var value = (typeof options.value === 'number' && isFinite(options.value)) ? options.value : 0;
 
         // 1. Generate single event ID for multi-platform deduplication
         var eventId = options.eventId || generateEventId('lead');
 
-        // 2. Normalize and hash PII
-        var normPhone = normalizePhone(rawPhone);
+        // 2. Normalize and hash PII per platform specification (2026)
+        var normPhone = normalizePhone(rawPhone);           // Meta: '84xxxxxxxxx' (no '+')
+        var normPhoneE164 = normalizePhoneE164(rawPhone);   // Google Ads & TikTok: '+84xxxxxxxxx' (with '+')
         var normEmail = normalizeEmail(rawEmail);
         var normName = normalizeName(rawName);
 
-        var phoneHash = normPhone ? hashSHA256(normPhone) : '';
+        var phoneHashMeta = normPhone ? hashSHA256(normPhone) : '';
+        var phoneHashE164 = normPhoneE164 ? hashSHA256(normPhoneE164) : '';
         var emailHash = normEmail ? hashSHA256(normEmail) : '';
         var nameHash = normName ? hashSHA256(normName) : '';
+        var externalIdHash = phoneHashE164 || emailHash || '';
+        var attribution = getAttributionData();
 
-        // 3. Push to DataLayer with Structured User Data & Event ID
+        // 3. Push to DataLayer with Structured Hashed User Data, Attribution & Event ID (Zero Plaintext PII)
         window.dataLayer = window.dataLayer || [];
         var dataLayerPayload = {
             event: 'generate_lead',
@@ -167,11 +285,17 @@
             value: value,
             currency: 'VND',
             user_data: {
-                phone_sha256: phoneHash,
-                name_sha256: nameHash,
+                sha256_phone_number: phoneHashE164,
+                phone_meta_sha256: phoneHashMeta,
+                phone_sha256: phoneHashE164,
+                sha256_email_address: emailHash,
                 email_sha256: emailHash,
-                city: 'Ho Chi Minh'
+                name_sha256: nameHash,
+                external_id: externalIdHash,
+                city: 'Ho Chi Minh',
+                country: 'VN'
             },
+            attribution: attribution,
             timestamp: new Date().toISOString()
         };
 
@@ -192,18 +316,10 @@
             vehicle_name: carName
         });
 
-        // 4. Fire Meta Pixel with Advanced Matching & Deduplication EventID
+        // 4. Fire Meta Pixel with Deduplication EventID (NO duplicate fbq('init') — CAPI uses user_data.phone_meta_sha256 + event_id)
+        ensurePixelsReady();
         if (typeof window.fbq === 'function') {
             try {
-                var metaUserData = {};
-                if (phoneHash) metaUserData.ph = phoneHash;
-                if (emailHash) metaUserData.em = emailHash;
-                if (nameHash) metaUserData.fn = nameHash;
-
-                if (Object.keys(metaUserData).length > 0) {
-                    window.fbq('setUserProperties', '537471081061777', metaUserData);
-                }
-
                 window.fbq('track', 'Lead', {
                     content_name: carName,
                     content_category: 'VinFast Xe Lướt',
@@ -217,15 +333,26 @@
             }
         }
 
-        // 5. Fire TikTok Pixel with Event ID
-        if (typeof window.ttq === 'function') {
+        // 5. Fire TikTok Pixel with Pre-Hashed E.164 Identity, 2026 Contents Schema & Event ID
+        if (window.ttq && typeof window.ttq.track === 'function') {
             try {
-                if (normPhone && typeof window.ttq.identify === 'function') {
-                    window.ttq.identify({
-                        phone_number: phoneHash
-                    });
+                var ttqIdentity = {};
+                if (phoneHashE164) ttqIdentity.sha256_phone_number = phoneHashE164;
+                if (emailHash) ttqIdentity.sha256_email = emailHash;
+                if (externalIdHash) ttqIdentity.external_id = externalIdHash;
+                if (Object.keys(ttqIdentity).length > 0 && typeof window.ttq.identify === 'function') {
+                    window.ttq.identify(ttqIdentity);
                 }
+
+                var ttqContentId = String(options.vehicleId || options.carId || formId);
                 window.ttq.track('CompleteRegistration', {
+                    contents: [{
+                        content_id: ttqContentId,
+                        content_type: 'product',
+                        content_name: carName,
+                        quantity: 1,
+                        price: value
+                    }],
                     content_name: carName,
                     value: value,
                     currency: 'VND'
@@ -237,29 +364,116 @@
             }
         }
 
-        // 6. Fire Google Analytics 4 / Google Ads
-        if (typeof window.gtag === 'function') {
-            try {
-                window.gtag('event', 'generate_lead', {
-                    event_id: eventId,
-                    transaction_id: eventId,
-                    event_category: 'Conversion',
-                    event_label: carName + ' - ' + formId,
-                    value: value,
-                    currency: 'VND'
-                });
-            } catch (e) {
-                console.warn('[TrackingPipeline] GA4 tracking error:', e.message);
-            }
-        }
+        // 6. Relay Server-Side Conversion to /api/track (Meta CAPI + TikTok Events API 2.0 with identical event_id)
+        sendServerEvent({
+            event_name: 'generate_lead',
+            event_id: eventId,
+            content_name: carName,
+            content_id: String(options.vehicleId || options.carId || formId),
+            value: value,
+            source_url: (typeof window.location !== 'undefined' && window.location.href) ? window.location.href : 'https://www.auto28.com.vn/',
+            referrer: (typeof document !== 'undefined' && document.referrer) ? document.referrer : '',
+            user_data: {
+                phone_meta_sha256: phoneHashMeta,
+                sha256_phone_number: phoneHashE164,
+                sha256_email_address: emailHash,
+                name_sha256: nameHash,
+                external_id: externalIdHash
+            },
+            attribution: attribution
+        });
+
+        // GA4 (G-PM7K9CB73D) & Google Ads (AW-18153153954) được quản lý tập trung qua GTM (GTM-PPKRWBPC) từ dataLayer
 
         return {
             eventId: eventId,
-            phoneHash: phoneHash,
+            phoneHash: phoneHashMeta,
+            phoneHashMeta: phoneHashMeta,
+            phoneHashE164: phoneHashE164,
             emailHash: emailHash,
             nameHash: nameHash,
-            normPhone: normPhone
+            externalIdHash: externalIdHash,
+            normPhone: normPhone,
+            normPhoneE164: normPhoneE164,
+            attribution: attribution
         };
+    }
+
+    // 6. Unified Funnel Event Helper (with Event ID Deduplication)
+    function trackEvent(eventName, params) {
+        if (!eventName) return null;
+        params = params || {};
+        var eventId = params.event_id || generateEventId(eventName);
+        var payload = {
+            event: eventName,
+            event_id: eventId,
+            timestamp: new Date().toISOString()
+        };
+        for (var key in params) {
+            if (Object.prototype.hasOwnProperty.call(params, key) && key !== 'event_id') {
+                payload[key] = params[key];
+            }
+        }
+
+        var attribution = getAttributionData();
+        if (Object.keys(attribution).length > 0) {
+            payload.attribution = attribution;
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
+
+        var standardMap = {
+            'view_item': { fb: 'ViewContent', ttq: 'ViewContent' },
+            'verified_phone_call': { fb: 'Contact', ttq: 'Contact' },
+            'zalo_click': { fb: 'Contact', ttq: 'Contact' }
+        };
+        var mapped = standardMap[eventName];
+        if (mapped) {
+            ensurePixelsReady();
+            var contentName = params.vehicle_name || params.car_model || eventName;
+            var contentId = String(params.vehicle_id || params.car_id || eventName);
+            var numericValue = (typeof params.value === 'number' && isFinite(params.value)) ? params.value : 0;
+            if (typeof window.fbq === 'function') {
+                try {
+                    window.fbq('track', mapped.fb, {
+                        content_ids: [contentId],
+                        content_type: 'product',
+                        content_name: contentName,
+                        content_category: 'VinFast Xe Lướt',
+                        value: numericValue,
+                        currency: 'VND'
+                    }, { eventID: eventId });
+                } catch (e) {}
+            }
+            if (window.ttq && typeof window.ttq.track === 'function') {
+                try {
+                    window.ttq.track(mapped.ttq, {
+                        contents: [{
+                            content_id: contentId,
+                            content_type: 'product',
+                            content_name: contentName,
+                            quantity: 1,
+                            price: numericValue
+                        }],
+                        content_name: contentName,
+                        value: numericValue,
+                        currency: 'VND'
+                    }, { event_id: eventId });
+                } catch (e) {}
+            }
+            sendServerEvent({
+                event_name: eventName,
+                event_id: eventId,
+                content_name: contentName,
+                content_id: contentId,
+                value: numericValue,
+                source_url: (typeof window.location !== 'undefined' && window.location.href) ? window.location.href : 'https://www.auto28.com.vn/',
+                referrer: (typeof document !== 'undefined' && document.referrer) ? document.referrer : '',
+                attribution: attribution
+            });
+        }
+        return eventId;
     }
 
     // Export Global API
@@ -267,14 +481,19 @@
         generateEventId: generateEventId,
         hashSHA256: hashSHA256,
         normalizePhone: normalizePhone,
+        normalizePhoneE164: normalizePhoneE164,
         normalizeEmail: normalizeEmail,
         normalizeName: normalizeName,
-        dispatchLeadTracking: dispatchLeadTracking
+        getAttributionData: getAttributionData,
+        sendServerEvent: sendServerEvent,
+        dispatchLeadTracking: dispatchLeadTracking,
+        trackEvent: trackEvent
     };
 
     // Global helper shortcuts
     window.generateEventId = generateEventId;
     window.hashSHA256 = hashSHA256;
     window.dispatchLeadTracking = dispatchLeadTracking;
+    window.trackEvent = trackEvent;
 
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

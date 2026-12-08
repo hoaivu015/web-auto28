@@ -4,9 +4,9 @@ const path = require('path');
 const SEO_ROUTES_CONFIG = {
   'lux-a': {
     modelName: 'VinFast Lux A2.0',
-    pageTitle: 'Xe VinFast Lux A Lướt Giá Tốt TP.HCM (Base/Plus/Pre) | Auto 28',
-    metaDesc: 'Mua bán xe VinFast Lux A2.0 lướt chính chủ tại Auto 28 TP.HCM. Đủ phiên bản Base, Plus, Premium đời 2019–2022, odo chuẩn từ 6.000 km, sơn zin, bao test hãng 176 hạng mục. Giá từ 490 triệu.',
-    h2Title: 'Kho Xe VinFast Lux A2.0 Lướt Sẵn Giao Ngay (6 Xe)',
+    pageTitle: 'Xe VinFast Lux A2.0 Lướt Giá Tốt TP.HCM | Auto 28',
+    metaDesc: 'Mua bán xe VinFast Lux A2.0 lướt chính chủ tại Auto 28 TP.HCM. Đủ bản Base, Plus, Premium đời 2019–2022, odo chuẩn, sơn zin, bao test hãng 176 hạng mục.',
+    h2Title: 'Kho Xe VinFast Lux A2.0 Lướt Sẵn Giao Ngay',
     h2Desc: 'Đủ phiên bản Base, Plus, Premium đời 2019–2022 • Odo chuẩn từ 6.000 km, sơn zin • Động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, kiểm tra khung gầm 176 hạng mục.',
     heroHeadlineHtml: 'Sở Hữu Xe VinFast Lux A2.0 Lướt Tuyển Chọn – <br><span class="text-gradient">Odo Chuẩn, Bao Test Hãng 176 Hạng Mục.</span>',
     heroDirectAnswer: 'Auto 28 chuyên cung cấp xe VinFast Lux A lướt (đủ 3 bản Base, Plus, Premium đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 490 – 570 triệu. Odo chuẩn từ 6.000 km, động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, hỗ trợ trả góp 70%, giao xe tận nhà 24h.',
@@ -14,9 +14,9 @@ const SEO_ROUTES_CONFIG = {
   },
   'lux-sa': {
     modelName: 'VinFast Lux SA2.0',
-    pageTitle: 'Xe VinFast Lux SA2.0 Lướt Giá Tốt TP.HCM (Base/Plus/Full) | Auto 28',
-    metaDesc: 'Mua bán xe VinFast Lux SA2.0 lướt 7 chỗ tại Auto 28 TP.HCM. Đủ bản Base, Plus, Full đời 2019–2022, máy 2.0L Turbo BMW N20 nguyên bản, bao test hãng 176 hạng mục. Giá từ 560 triệu.',
-    h2Title: 'Kho Xe VinFast Lux SA2.0 Lướt Sẵn Giao Ngay (2 Xe)',
+    pageTitle: 'Xe VinFast Lux SA2.0 Lướt Giá Tốt TP.HCM | Auto 28',
+    metaDesc: 'Mua bán xe VinFast Lux SA2.0 lướt 7 chỗ tại Auto 28 TP.HCM. Đủ bản Base, Plus, Full đời 2019–2022, máy 2.0L Turbo nguyên bản, bao test hãng 176 hạng mục.',
+    h2Title: 'Kho Xe VinFast Lux SA2.0 Lướt Sẵn Giao Ngay',
     h2Desc: 'SUV 7 chỗ gầm cao máy 2.0L Turbo BMW N20 • Đủ bản Base, Plus, Full đời 2019–2022 • Odo chuẩn, kiểm tra khung gầm và bao test hãng 176 hạng mục.',
     heroHeadlineHtml: 'Sở Hữu SUV 7 Chỗ VinFast Lux SA2.0 Lướt – <br><span class="text-gradient">Khung Gầm Chuẩn Đức, Bao Test Hãng Toàn Quốc.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Lux SA2.0 lướt 7 chỗ (bản Base, Plus, Full đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 560 – 640 triệu. Cam kết odo chuẩn, sơn zin, kiểm tra khung gầm 176 hạng mục chính hãng, sang tên trọn gói trong ngày.',
@@ -25,8 +25,8 @@ const SEO_ROUTES_CONFIG = {
   'fadil': {
     modelName: 'VinFast Fadil',
     pageTitle: 'Xe VinFast Fadil Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe VinFast Fadil lướt đời 2020–2022 tại Auto 28 TP.HCM. Odo chuẩn, sơn zin, máy 1.4L bền bỉ, bao test hãng 176 hạng mục, sang tên trong ngày. Giá từ 240 triệu.',
-    h2Title: 'Kho Xe VinFast Fadil Lướt Sẵn Giao Ngay (2 Xe)',
+    metaDesc: 'Mua bán xe VinFast Fadil lướt đời 2020–2022 tại Auto 28 TP.HCM. Odo chuẩn, sơn zin, máy 1.4L bền bỉ, bao test hãng 176 hạng mục, sang tên trong ngày.',
+    h2Title: 'Kho Xe VinFast Fadil Lướt Sẵn Giao Ngay',
     h2Desc: 'Hatchback đô thị máy 1.4L bền bỉ • Đời 2020–2022 odo chuẩn, sơn zin, bao test hãng 176 hạng mục, sang tên trọn gói trong ngày.',
     heroHeadlineHtml: 'Sở Hữu Xe VinFast Fadil Lướt Nguyên Bản – <br><span class="text-gradient">Máy 1.4L Bền Bỉ, Sang Tên Ngay Trong Ngày.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Fadil lướt (Base, Nâng Cao, Cao Cấp đời 2020–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 – 280 triệu. Cam kết odo chuẩn, không đâm đụng ngập nước, bao test hãng 176 hạng mục và hỗ trợ trả góp 70%.',
@@ -36,7 +36,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 3',
     pageTitle: 'Xe VinFast VF 3 Lướt Giá Tốt TP.HCM | Auto 28',
     metaDesc: 'Chuyên xe điện VinFast VF 3 lướt xe mua pin chính hãng tại Auto 28 TP.HCM. Odo siêu lướt từ 1.200 km, sẵn xe giao ngay, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 3 Lướt Sẵn Giao Ngay (3 Xe)',
+    h2Title: 'Kho Xe Điện VinFast VF 3 Lướt Sẵn Giao Ngay',
     h2Desc: 'Mini e-SUV đô thị siêu lướt • Xe mua pin chính hãng, odo chuẩn từ 1.200 km, sẵn xe giao ngay trong ngày tại TP.HCM.',
     heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 3 Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin Chính Hãng, Sẵn Xe Giao Ngay.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 3 lướt (xe mua pin, đã lên sẵn phụ kiện cao cấp) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 – 310 triệu. Odo siêu lướt từ 1.200 km, đo SOH pin thực tế, bao test hãng 176 hạng mục, giao xe tận nhà 24h.',
@@ -46,7 +46,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 5 Plus',
     pageTitle: 'Xe VinFast VF 5 Plus Lướt Giá Tốt TP.HCM | Auto 28',
     metaDesc: 'Mua bán xe điện VinFast VF 5 Plus lướt tại Auto 28 TP.HCM. Có sẵn xe mua pin & xe thuê pin, đo dung lượng pin SOH > 92%, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 5 Plus Lướt Sẵn Giao Ngay (5 Xe)',
+    h2Title: 'Kho Xe Điện VinFast VF 5 Plus Lướt Sẵn Giao Ngay',
     h2Desc: 'A-SUV điện kinh tế tối ưu • Xe mua pin & xe thuê pin, đo SOH pin thực tế > 92%, bao test hãng 176 hạng mục.',
     heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 5 Plus Lướt – <br><span class="text-gradient">Xe Mua Pin, SOH > 92%, Kinh Tế Tối Ưu.</span>',
     heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast VF 5 Plus lướt đời 2024–2025 (xe mua pin & xe thuê pin) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 350 – 460 triệu. Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.',
@@ -56,7 +56,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 6',
     pageTitle: 'Xe VinFast VF 6 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
     metaDesc: 'Mua bán xe điện VinFast VF 6 lướt (Eco & Plus) tại Auto 28 TP.HCM. Odo chuẩn, bảo hành chính hãng, bao test 176 hạng mục, hỗ trợ trả góp 80%.',
-    h2Title: 'Kho Xe Điện VinFast VF 6 Lướt Sẵn Giao Ngay (7 Xe)',
+    h2Title: 'Kho Xe Điện VinFast VF 6 Lướt Sẵn Giao Ngay',
     h2Desc: 'B-SUV gia đình hiện đại (Eco / Plus) • Odo chuẩn, bảo hành chính hãng dài hạn, hỗ trợ trả góp 80% giá trị xe.',
     heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 6 Lướt (Eco/Plus) – <br><span class="text-gradient">Odo Chuẩn, Bảo Hành Chính Hãng Dài Hạn.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 6 lướt (bản Eco & Plus đời 2024–2025) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 565 – 630 triệu. Xe mua pin chính hãng, odo từ 13.000 km, bao test hãng 176 hạng mục, hỗ trợ sang tên trọn gói trong ngày.',
@@ -66,7 +66,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 7',
     pageTitle: 'Xe VinFast VF 7 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
     metaDesc: 'Mua bán xe điện VinFast VF 7 lướt (Eco, Plus, Hỏa Long) tại Auto 28 TP.HCM. Odo siêu lướt từ 181 km, cam kết nguyên bản 100%, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 7 Lướt Sẵn Giao Ngay (7 Xe)',
+    h2Title: 'Kho Xe Điện VinFast VF 7 Lướt Sẵn Giao Ngay',
     h2Desc: 'C-SUV thể thao mạnh mẽ (Eco / Plus / Hỏa Long) • Odo siêu lướt từ 181 km, cam kết nguyên bản 100%, bao test hãng.',
     heroHeadlineHtml: 'Sở Hữu C-SUV VinFast VF 7 Siêu Lướt – <br><span class="text-gradient">Odo Từ 181 Km, Nguyên Bản 100% Như Mới.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 7 lướt (bản Eco, Plus AWD và bản giới hạn Hỏa Long) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 740 – 850 triệu. Odo siêu lướt từ 181 km, cam kết SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.',
@@ -90,7 +90,7 @@ const SEO_ROUTES_CONFIG = {
     h2Desc: 'E-SUV Full-size 6 chỗ / 7 chỗ chủ tịch • Odo chuẩn, tiếp nối bảo hành chính hãng 10 năm, bàn giao tận nhà.',
     heroHeadlineHtml: 'Sở Hữu E-SUV Chủ Tịch VinFast VF 9 Lướt – <br><span class="text-gradient">Đẳng Cấp 6 Chỗ Captain, Giao Xe Tận Nhà.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 9 lướt (Eco & Plus 6 chỗ / 7 chỗ) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 1.15 – 1.45 tỷ. Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.',
-    ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg'
+    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   },
   'vfe34': {
     modelName: 'VinFast VF e34',
@@ -100,13 +100,13 @@ const SEO_ROUTES_CONFIG = {
     h2Desc: 'C-SUV điện rộng rãi, tiết kiệm • Kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.',
     heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF e34 Lướt – <br><span class="text-gradient">Kiểm Định Pin SOH Thực Tế, Sang Tên 24h.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF e34 lướt tại TP.HCM, Bình Dương, Đồng Nai với giá từ 420 – 480 triệu. Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin chính chủ trong 24 giờ.',
-    ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg'
+    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   },
   'limo': {
     modelName: 'VinFast LIMO Green',
     pageTitle: 'Xe VinFast LIMO Lướt Giá Tốt TP.HCM (Xe Mua Pin) | Auto 28',
     metaDesc: 'Mua bán xe điện VinFast LIMO Green lướt đời 2025 tại Auto 28 TP.HCM. Xe mua pin chính hãng, odo siêu lướt từ 2.000 km, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast LIMO Lướt Sẵn Giao Ngay (4 Xe)',
+    h2Title: 'Kho Xe Điện VinFast LIMO Lướt Sẵn Giao Ngay',
     h2Desc: 'Xe mua pin chính hãng, odo siêu lướt từ 2.000 km • Hồ sơ pháp lý sẵn sàng sang tên ngay trong ngày.',
     heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast LIMO Green Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin, Odo Từ 2.000 Km Sẵn Giao Ngay.</span>',
     heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast LIMO lướt đời 2025 (xe mua pin chính hãng, odo chỉ từ 2.000 – 6.000 km) tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và sang tên trọn gói trong ngày.',
@@ -120,9 +120,132 @@ const SEO_ROUTES_CONFIG = {
     h2Desc: 'MPV 7 chỗ đa dụng thế hệ mới • Bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.',
     heroHeadlineHtml: 'Sở Hữu Xe Điện 7 Chỗ VinFast MPV 7 Lướt – <br><span class="text-gradient">Rộng Rãi Đa Dụng, Bao Test Hãng 176 Hạng Mục.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp dòng xe điện 7 chỗ VinFast MPV 7 lướt tại TP.HCM, Bình Dương, Đồng Nai với giá từ 670 triệu. Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe tận nhà 24h.',
-    ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg'
+    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   }
 };
+
+const MODEL_SCHEMA_SPECS = {
+  'vf3':    { name: 'VinFast VF 3 Lướt', model: 'VF 3', bodyType: 'Mini SUV', doors: 3, seats: 4, fuel: 'Electric', engine: 'Electric', year: '2024' },
+  'vf5':    { name: 'VinFast VF 5 Plus Lướt', model: 'VF 5 Plus', bodyType: 'SUV', doors: 5, seats: 5, fuel: 'Electric', engine: 'Electric', year: '2024' },
+  'vf6':    { name: 'VinFast VF 6 Lướt (Eco / Plus)', model: 'VF 6', bodyType: 'SUV', doors: 5, seats: 5, fuel: 'Electric', engine: 'Electric', year: '2025' },
+  'vf7':    { name: 'VinFast VF 7 Lướt (Eco / Plus)', model: 'VF 7', bodyType: 'SUV', doors: 5, seats: 5, fuel: 'Electric', engine: 'Electric', year: '2025' },
+  'vf8':    { name: 'VinFast VF 8 Lướt (Eco / Plus AWD)', model: 'VF 8', bodyType: 'SUV', doors: 5, seats: 5, fuel: 'Electric', engine: 'Electric', year: '2022' },
+  'vf9':    { name: 'VinFast VF 9 Lướt', model: 'VF 9', bodyType: 'SUV', doors: 5, seats: 7, fuel: 'Electric', engine: 'Electric', year: '2023' },
+  'vfe34':  { name: 'VinFast VF e34 Lướt', model: 'VF e34', bodyType: 'SUV', doors: 5, seats: 5, fuel: 'Electric', engine: 'Electric', year: '2023' },
+  'limo':   { name: 'VinFast LIMO Green Lướt', model: 'LIMO Green', bodyType: 'MPV', doors: 5, seats: 7, fuel: 'Electric', engine: 'Electric', year: '2025' },
+  'mpv':    { name: 'VinFast MPV 7 Lướt', model: 'MPV 7', bodyType: 'MPV', doors: 5, seats: 7, fuel: 'Electric', engine: 'Electric', year: '2026' },
+  'lux-a':  { name: 'VinFast Lux A2.0 Lướt (Base / Plus / Premium)', model: 'Lux A2.0', bodyType: 'Sedan', doors: 4, seats: 5, fuel: 'Gasoline', engine: '2.0L DOHC I4 Turbo (174 - 228 HP)', year: '2022' },
+  'lux-sa': { name: 'VinFast Lux SA2.0 Lướt (Base / Plus / Full)', model: 'Lux SA2.0', bodyType: 'SUV', doors: 5, seats: 7, fuel: 'Gasoline', engine: '2.0L DOHC I4 Turbo (228 HP)', year: '2022' },
+  'fadil':  { name: 'VinFast Fadil Lướt', model: 'Fadil', bodyType: 'Hatchback', doors: 5, seats: 5, fuel: 'Gasoline', engine: '1.4L I4', year: '2021' }
+};
+
+function detectModelSlug(name) {
+  const n = (name || '').toLowerCase();
+  if (n.includes('vf 3') || n.includes('vf3')) return 'vf3';
+  if (n.includes('vf 5') || n.includes('vf5')) return 'vf5';
+  if (n.includes('vf 6') || n.includes('vf6')) return 'vf6';
+  if (n.includes('vf 7') || n.includes('vf7')) return 'vf7';
+  if (n.includes('vf 8') || n.includes('vf8')) return 'vf8';
+  if (n.includes('vf 9') || n.includes('vf9')) return 'vf9';
+  if (n.includes('e34') || n.includes('vfe34')) return 'vfe34';
+  if (n.includes('limo')) return 'limo';
+  if (n.includes('mpv')) return 'mpv';
+  if (n.includes('lux sa') || n.includes('luxsa')) return 'lux-sa';
+  if (n.includes('lux a') || n.includes('luxa')) return 'lux-a';
+  if (n.includes('fadil')) return 'fadil';
+  return 'gas';
+}
+
+function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
+  const safeVehicles = Array.isArray(vehicles) ? vehicles : [];
+  const firstImgBySlug = {};
+  safeVehicles.forEach((v) => {
+    const s = detectModelSlug(v.name);
+    if (!firstImgBySlug[s] && v.image_url) firstImgBySlug[s] = v.image_url;
+  });
+
+  // Lựa chọn B: Không khai báo giá trong ItemList (tránh Schema Drift khi giá hiển thị là "Liên hệ")
+  if (modelSlug && MODEL_SCHEMA_SPECS[modelSlug]) {
+    const spec = MODEL_SCHEMA_SPECS[modelSlug];
+    const matched = safeVehicles.filter((v) => detectModelSlug(v.name) === modelSlug);
+    const listElements = matched.length > 0
+      ? matched.map((v, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Car',
+            name: `${v.name} ${v.year || spec.year}`.trim(),
+            url: canonicalUrl,
+            brand: { '@type': 'Brand', name: 'VinFast' },
+            model: spec.model,
+            vehicleModelDate: String(v.year || spec.year),
+            bodyType: spec.bodyType,
+            numberOfDoors: spec.doors,
+            vehicleSeatingCapacity: spec.seats,
+            color: (v.color || '').replace(/^Màu\s+/i, '') || undefined,
+            mileageFromOdometer: v.odo ? { '@type': 'QuantitativeValue', value: v.odo, unitCode: 'KMT' } : undefined,
+            vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
+            fuelType: spec.fuel,
+            itemCondition: 'https://schema.org/UsedCondition',
+            image: v.image_url || 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+          }
+        }))
+      : [{
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'Car',
+            name: spec.name,
+            url: canonicalUrl,
+            brand: { '@type': 'Brand', name: 'VinFast' },
+            model: spec.model,
+            vehicleModelDate: spec.year,
+            bodyType: spec.bodyType,
+            numberOfDoors: spec.doors,
+            vehicleSeatingCapacity: spec.seats,
+            vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
+            fuelType: spec.fuel,
+            itemCondition: 'https://schema.org/UsedCondition',
+            image: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+          }
+        }];
+    return {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#inventory`,
+      name: `Danh Mục ${spec.name} Tại Auto 28`,
+      itemListElement: listElements
+    };
+  }
+
+  const catalogSlugs = Object.keys(MODEL_SCHEMA_SPECS);
+  return {
+    '@type': 'ItemList',
+    '@id': 'https://www.auto28.com.vn/#inventory',
+    name: 'Danh Mục Xe VinFast Lướt Tuyển Chọn Tại Auto 28',
+    itemListElement: catalogSlugs.map((slug, idx) => {
+      const spec = MODEL_SCHEMA_SPECS[slug];
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Car',
+          name: spec.name,
+          url: `https://www.auto28.com.vn/${slug}`,
+          brand: { '@type': 'Brand', name: 'VinFast' },
+          model: spec.model,
+          vehicleModelDate: spec.year,
+          bodyType: spec.bodyType,
+          numberOfDoors: spec.doors,
+          vehicleSeatingCapacity: spec.seats,
+          vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
+          fuelType: spec.fuel,
+          itemCondition: 'https://schema.org/UsedCondition',
+          image: firstImgBySlug[slug] || 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+        }
+      };
+    })
+  };
+}
 
 function buildSsrCarsGridHtml(modelSlug) {
   try {
@@ -144,7 +267,8 @@ function buildSsrCarsGridHtml(modelSlug) {
       return clean.replace('/upload/', `/upload/w_${w},c_limit,f_auto,q_auto/`);
     };
 
-    return vehicles.map(car => {
+    let matchCount = 0;
+    const html = vehicles.map(car => {
       const nameLower = (car.name || '').toLowerCase();
       let modelType = 'gas';
       if (nameLower.includes('vf 3') || nameLower.includes('vf3')) modelType = 'vf3';
@@ -168,12 +292,13 @@ function buildSsrCarsGridHtml(modelSlug) {
       const battPillText = isElectric ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin') : 'Xăng';
       const descriptiveAlt = `Xe ${car.name} lướt đời ${yearVal} màu ${colorText} tại Auto 28 TP.HCM`;
       const isVisible = !modelSlug || modelSlug === 'all' || modelType === modelSlug;
+      if (isVisible) matchCount++;
       const displayStyle = isVisible ? 'display: flex;' : 'display: none; opacity: 0; transform: scale(0.95);';
 
-      return `            <article class="expressive-car-card reveal visible" data-model="${modelType}" data-price="0" data-car-id="${car.id}" itemscope itemtype="https://schema.org/Car" style="${displayStyle}">
+      return `            <article class="expressive-car-card reveal visible" data-model="${modelType}" data-price="0" data-car-id="${car.id}" style="${displayStyle}">
                 <div class="card-top">
                     <div class="card-img-container">
-                        <img src="${formatUrl(car.image_url, 400)}" width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" itemprop="image" class="card-img" loading="lazy" decoding="async" style="${car.image_position ? `object-position: ${car.image_position};` : ''}">
+                        <img src="${formatUrl(car.image_url, 400)}" width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" class="card-img" loading="lazy" decoding="async" style="${car.image_position ? `object-position: ${car.image_position};` : ''}">
                         <div class="card-badge card-badge--right">${icoShieldCheck}<span>Đã Check 176 Hạng Mục</span></div>
                     </div>
                     <div class="card-content-col">
@@ -182,7 +307,7 @@ function buildSsrCarsGridHtml(modelSlug) {
                                 <span class="meta-tag-blue">${isElectric ? '⚡ XE ĐIỆN' : '⛽ XE XĂNG'}</span>
                                 <span class="meta-tag-gray">Đời ${yearVal}</span>
                             </div>
-                            <h3 class="card-title" itemprop="name">${car.name}</h3>
+                            <h3 class="card-title">${car.name}</h3>
                             <div class="spec-pills">
                                 <span class="spec-pill">${icoOdo} ${odoText}</span>
                                 <span class="spec-pill">${icoColor} ${colorText}</span>
@@ -200,6 +325,7 @@ function buildSsrCarsGridHtml(modelSlug) {
                 </div>
             </article>`;
     }).join('\n');
+    return { html, matchCount, vehicles };
   } catch (e) {
     return null;
   }
@@ -210,9 +336,12 @@ function generateShowroomHtml(modelSlug) {
   const compDir = path.join(rootDir, 'src', 'components');
   const routeMeta = (modelSlug && SEO_ROUTES_CONFIG[modelSlug]) ? SEO_ROUTES_CONFIG[modelSlug] : null;
   const pageTitle = routeMeta ? routeMeta.pageTitle : 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM';
-  const metaDesc = routeMeta ? routeMeta.metaDesc : 'Auto 28 là hệ thống kinh doanh xe VinFast lướt uy tín hàng đầu tại khu vực TP. Hồ Chí Minh và các tỉnh lân cận (Bình Dương, Đồng Nai, Long An...). Định giá nhanh trực tuyến, check hãng 176 hạng mục, bàn giao tận nhà.';
+  const metaDesc = routeMeta ? routeMeta.metaDesc : 'Auto 28 chuyên mua bán & định giá xe VinFast lướt uy tín tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, đo pin SOH thực tế, giao xe 24h.';
   const canonicalUrl = routeMeta ? `https://www.auto28.com.vn/${modelSlug}` : 'https://www.auto28.com.vn/';
-  const ogImage = routeMeta ? routeMeta.ogImage : 'https://www.auto28.com.vn/assets/logos/logo.jpg';
+  const ogImage = routeMeta ? routeMeta.ogImage : 'https://www.auto28.com.vn/assets/logos/og-banner.jpg';
+  const ogImageDimensionsMeta = ogImage.includes('og-banner.jpg')
+    ? `    <meta property="og:image:width" content="1024">\n    <meta property="og:image:height" content="380">`
+    : '';
 
   // Read component partials
   const navHtml = fs.readFileSync(path.join(compDir, 'nav.html'), 'utf8');
@@ -227,13 +356,29 @@ function generateShowroomHtml(modelSlug) {
   const comparisonMatrixHtml = fs.existsSync(path.join(compDir, 'comparison_matrix.html')) ? fs.readFileSync(path.join(compDir, 'comparison_matrix.html'), 'utf8') : '';
   const socialProofHtml = fs.readFileSync(path.join(compDir, 'social_proof.html'), 'utf8');
   let productGridHtml = fs.readFileSync(path.join(compDir, 'product_grid.html'), 'utf8');
-  const ssrCarsHtml = buildSsrCarsGridHtml(modelSlug);
+  const ssrCarsResult = buildSsrCarsGridHtml(modelSlug);
+  const ssrCarsHtml = ssrCarsResult ? ssrCarsResult.html : null;
+  const matchCount = ssrCarsResult ? ssrCarsResult.matchCount : 0;
+  const allVehicles = ssrCarsResult ? ssrCarsResult.vehicles : [];
+  const inventoryItemListJson = JSON.stringify(buildInventoryItemList(modelSlug, canonicalUrl, allVehicles), null, 10).replace(/^\{/, '        {').replace(/\}$/, '        }');
+  const emptyModelLabel = routeMeta ? routeMeta.modelName : 'VinFast';
+  const emptyStateHtml = `        <div id="cars-empty-state" class="cars-empty-state" style="display: ${matchCount === 0 ? 'flex' : 'none'};">
+            <span class="cars-empty-badge">Kho xe cập nhật hàng ngày</span>
+            <h3 id="cars-empty-title" class="cars-empty-title">Xe ${emptyModelLabel} Lướt Hiện Đã Bàn Giao Hết Trong Hôm Nay</h3>
+            <p id="cars-empty-desc" class="cars-empty-desc">Auto 28 đang tiếp nhận thêm xe ${emptyModelLabel} lướt chính chủ mỗi ngày (xe mua pin, odo chuẩn, bao test hãng 176 hạng mục). Liên hệ Hotline/Zalo để nhận thông báo sớm nhất ngay khi xe về showroom.</p>
+            <div class="cars-empty-actions">
+                <a href="tel:0888813838" class="cars-empty-btn-primary">Nhận Báo Giá &amp; Đặt Tìm Xe</a>
+                <a href="/#product-grid-section" data-filter-link="all" class="cars-empty-btn-secondary">Xem Tất Cả Xe Sẵn Giao</a>
+            </div>
+            <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>
+        </div>`;
   if (ssrCarsHtml) {
-    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid">\n${ssrCarsHtml}\n        </div>\n    </section>`);
+    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid">\n${ssrCarsHtml}\n        </div>\n${emptyStateHtml}\n    </section>`);
   }
   if (routeMeta) {
+    const dynamicH2Title = matchCount > 0 ? `${routeMeta.h2Title} (${matchCount} Xe)` : routeMeta.h2Title;
     productGridHtml = productGridHtml
-      .replace('<h2 id="grid-section-title">Kho Xe VinFast Lướt Sẵn Giao Ngay</h2>', `<h2 id="grid-section-title">${routeMeta.h2Title}</h2>`)
+      .replace('<h2 id="grid-section-title">Kho Xe VinFast Lướt Sẵn Giao Ngay</h2>', `<h2 id="grid-section-title">${dynamicH2Title}</h2>`)
       .replace('<p id="grid-section-desc">Hồ sơ pháp lý đầy đủ, bao test hãng 176 hạng mục, bàn giao và giao xe tận hầm chung cư.</p>', `<p id="grid-section-desc">${routeMeta.h2Desc}</p>`)
       .replace('class="filter-pill active" data-filter="all"', 'class="filter-pill" data-filter="all"')
       .replace(`class="filter-pill" data-filter="${modelSlug}"`, `class="filter-pill active" data-filter="${modelSlug}"`);
@@ -263,22 +408,21 @@ function generateShowroomHtml(modelSlug) {
     <meta property="og:description" content="${metaDesc}">
     <meta property="og:image" content="${ogImage}">
     <meta property="og:image:alt" content="${pageTitle}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+${ogImageDimensionsMeta}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${pageTitle}">
     <meta name="twitter:description" content="${metaDesc}">
     <meta name="twitter:image" content="${ogImage}">
-    <meta property="og:site_name" content="Auto28.com.vn">
-    <meta name="application-name" content="Auto28.com.vn">
-    <meta name="apple-mobile-web-app-title" content="Auto28.com.vn">
+    <meta property="og:site_name" content="Auto 28">
+    <meta name="application-name" content="Auto 28">
+    <meta name="apple-mobile-web-app-title" content="Auto 28">
     <meta property="og:locale" content="vi_VN">
 
     <!-- 📍 LOCAL GEO TAGS (SEO 2026) -->
     <meta name="geo.region" content="VN-SG">
     <meta name="geo.placename" content="TP. Hồ Chí Minh">
-    <meta name="geo.position" content="10.8495;106.7785">
-    <meta name="ICBM" content="10.8495, 106.7785">
+    <meta name="geo.position" content="10.843539;106.776187">
+    <meta name="ICBM" content="10.843539, 106.776187">
     
     <!-- ⚡ RESOURCE HINTS (CWV 2026) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,29 +431,35 @@ function generateShowroomHtml(modelSlug) {
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
-    <link rel="preload" as="script" href="./cars_data.js?v=2.7.0">
-    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.7.0">
-    <link rel="modulepreload" href="./main.js?v=2.7.0">
+    <link rel="preload" as="script" href="./cars_data.js?v=2.7.5">
+    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.7.5">
+    <link rel="modulepreload" href="./main.js?v=2.7.5">
     
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=2.7.0">
+    <link rel="stylesheet" href="./style.css?v=2.7.5">
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
         </style>
     </noscript>
     
-    <!-- Google Tag Manager (Optimized non-blocking position) -->
+    <!-- Google Tag Manager (Google Tag Gateway First-Party Mode + Auto Fallback) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    var fallbackSrc='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    var useGateway=w.location&&w.location.protocol==='https:'&&!/^(localhost|127\\.0\\.0\\.1)$/i.test(w.location.hostname);
+    var fellBack=false;
+    j.onerror=function(){if(fellBack)return;fellBack=true;var fb=d.createElement(s);fb.async=true;fb.src=fallbackSrc;f.parentNode.insertBefore(fb,f);};
+    j.src=useGateway?'/metrics/gtm.js?id='+i+dl:fallbackSrc;
+    f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-PPKRWBPC');</script>
     <!-- End Google Tag Manager -->
     
-    <!-- 🌐 FAVICON -->
+    <!-- 🌐 FAVICON & BRAND ICON -->
     <link rel="icon" type="image/jpeg" href="./assets/logos/logo.jpg">
+    <link rel="apple-touch-icon" href="./assets/logos/logo.jpg">
     
     <!-- 📊 STRUCTURED DATA (SEO & AEO 2026) -->
     <script type="application/ld+json">
@@ -322,10 +472,10 @@ function generateShowroomHtml(modelSlug) {
           "name": "Auto 28 - Hệ Thống Xe VinFast Lướt Uy Tín TP.HCM & Lân Cận",
           "alternateName": "Ô Tô Lướt Sài Gòn Auto 28",
           "description": "Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe VinFast lướt uy tín hàng đầu tại TP.HCM và các tỉnh lân cận (Bình Dương, Đồng Nai, Long An...). Định giá nhanh trực tuyến, check hãng 176 hạng mục, bảo hành pin và giao xe tận nhà.",
-          "telephone": "0888813838",
-          "url": "https://www.auto28.com.vn",
+          "telephone": "+84888813838",
+          "url": "https://www.auto28.com.vn/",
           "logo": "https://www.auto28.com.vn/assets/logos/logo.jpg",
-          "image": "https://www.auto28.com.vn/assets/logos/logo.jpg",
+          "image": "https://www.auto28.com.vn/assets/logos/og-banner.jpg",
           "priceRange": "$$",
           "currenciesAccepted": "VND",
           "paymentAccepted": "Tiền mặt, Chuyển khoản, Hỗ trợ trả góp ngân hàng",
@@ -340,8 +490,8 @@ function generateShowroomHtml(modelSlug) {
           },
           "geo": {
             "@type": "GeoCoordinates",
-            "latitude": "10.8495",
-            "longitude": "106.7785"
+            "latitude": "10.843539",
+            "longitude": "106.776187"
           },
           "openingHoursSpecification": [
             {
@@ -430,40 +580,29 @@ function generateShowroomHtml(modelSlug) {
           "@type": "WebSite",
           "@id": "https://www.auto28.com.vn/#website",
           "url": "https://www.auto28.com.vn/",
-          "name": "Auto28.com.vn",
+          "name": "Auto 28",
           "alternateName": [
             "Auto28",
-            "Auto 28",
+            "Auto28.com.vn",
             "Auto 28 - Mua Bán Xe VinFast Lướt",
             "https://www.auto28.com.vn"
           ],
           "description": "Nền tảng mua bán, định giá và kiểm định xe VinFast lướt chất lượng cao.",
-          "publisher": { "@id": "https://www.auto28.com.vn/#autodealer" },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://www.auto28.com.vn/?filter={search_term_string}#product-grid-section",
-            "query-input": "required name=search_term_string"
-          }
+          "publisher": { "@id": "https://www.auto28.com.vn/#autodealer" }
         },
         {
           "@type": "BreadcrumbList",
-          "@id": "https://www.auto28.com.vn/#breadcrumb",
+          "@id": "${canonicalUrl}#breadcrumb",
           "itemListElement": [
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "Auto28.com.vn",
+              "name": "Auto 28",
               "item": "https://www.auto28.com.vn/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Kho Xe VinFast Lướt",
-              "item": "https://www.auto28.com.vn/#product-grid-section"
             }${routeMeta ? `,
             {
               "@type": "ListItem",
-              "position": 3,
+              "position": 2,
               "name": "Xe ${routeMeta.modelName} Lướt",
               "item": "${canonicalUrl}"
             }` : ''}
@@ -471,7 +610,7 @@ function generateShowroomHtml(modelSlug) {
         },
         {
           "@type": "HowTo",
-          "@id": "https://www.auto28.com.vn/#howto-buy",
+          "@id": "${canonicalUrl}#howto-buy",
           "name": "Quy trình mua xe VinFast lướt 3 bước tại Auto 28",
           "description": "3 bước mua xe VinFast lướt an toàn, bảo đảm test hãng 176 hạng mục và bàn giao tận nhà trong 24h.",
           "totalTime": "P1D",
@@ -498,7 +637,7 @@ function generateShowroomHtml(modelSlug) {
         },
         {
           "@type": "FAQPage",
-          "@id": "https://www.auto28.com.vn/#faq",
+          "@id": "${canonicalUrl}#faq",
           "mainEntity": [
             {
               "@type": "Question",
@@ -513,7 +652,7 @@ function generateShowroomHtml(modelSlug) {
               "name": "Thủ tục chuyển nhượng hợp đồng pin xe điện có phức tạp không?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Hoàn toàn không phức tạp. Auto 28 phối hợp chặt chẽ trực tiếp với VinFast hỗ trợ trọn gói thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ. Khách hàng chỉ cần ký giấy ủy quyền và nhận bàn giao xe."
+                "text": "Hoàn toàn không phức tạp. Auto 28 phối hợp chặt chẽ trực tiếp với VinFast hỗ trợ trọn gói thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ. Khách hàng chỉ cần ký giấy ủy quyền mua bán xe và nhận bàn giao xe."
               }
             },
             {
@@ -558,324 +697,16 @@ function generateShowroomHtml(modelSlug) {
             }
           ]
         },
-        {
-          "@type": "ItemList",
-          "@id": "https://www.auto28.com.vn/#inventory",
-          "name": "Danh Mục Xe VinFast Lướt Tuyển Chọn Tại Auto 28",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF MPV 7",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF MPV 7",
-                "vehicleModelDate": "2026",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 7,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "670000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF 3",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF 3",
-                "vehicleModelDate": "2024",
-                "numberOfDoors": 3,
-                "vehicleSeatingCapacity": 4,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "240000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF 5 Plus",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF 5 Plus",
-                "vehicleModelDate": "2024",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "350000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF 6 Plus / Eco",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF 6",
-                "vehicleModelDate": "2025",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709448/inventory/ewa3yyqts4rhldte2buv.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "565000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF 7 Plus AWD",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF 7 Plus",
-                "vehicleModelDate": "2024",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709448/inventory/ewa3yyqts4rhldte2buv.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "740000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF 8 Plus AWD",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF 8",
-                "vehicleModelDate": "2022",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "590000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 7,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF 9 Plus",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF 9",
-                "vehicleModelDate": "2023",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 7,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "1150000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 8,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast Lux A2.0 Lướt (Base / Plus / Premium)",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "Lux A2.0",
-                "vehicleModelDate": "2022",
-                "bodyType": "Sedan",
-                "numberOfDoors": 4,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "2.0L DOHC I4 Turbo (174 - 228 HP)" },
-                "fuelType": "Gasoline",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708030/inventory/jqdikmalpmawqnz4l9sy.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "490000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 9,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast Lux SA2.0 Lướt (Base / Plus / Full)",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "Lux SA2.0",
-                "vehicleModelDate": "2022",
-                "bodyType": "SUV",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 7,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "2.0L DOHC I4 Turbo (228 HP)" },
-                "fuelType": "Gasoline",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707843/inventory/dozwpz3ecfolh3efouce.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "560000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 10,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast Fadil Lướt",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "Fadil",
-                "vehicleModelDate": "2021",
-                "bodyType": "Hatchback",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "1.4L I4" },
-                "fuelType": "Gasoline",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709008/inventory/nqkaqbyzvfqqitb3hvdo.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "240000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 11,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast LIMO Green Lướt",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "LIMO Green",
-                "vehicleModelDate": "2025",
-                "bodyType": "MPV",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 7,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709271/inventory/y0hirczcjktrmkg3hwoq.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "650000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 12,
-              "item": {
-                "@type": "Car",
-                "name": "VinFast VF e34 Lướt",
-                "brand": { "@type": "Brand", "name": "VinFast" },
-                "model": "VF e34",
-                "vehicleModelDate": "2023",
-                "bodyType": "SUV",
-                "numberOfDoors": 5,
-                "vehicleSeatingCapacity": 5,
-                "vehicleEngine": { "@type": "EngineSpecification", "engineType": "Electric" },
-                "fuelType": "Electric",
-                "itemCondition": "https://schema.org/UsedCondition",
-                "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg",
-                "offers": {
-                  "@type": "Offer",
-                  "priceCurrency": "VND",
-                  "price": "420000000",
-                  "itemCondition": "https://schema.org/UsedCondition",
-                  "availability": "https://schema.org/InStock",
-                  "seller": { "@id": "https://www.auto28.com.vn/#autodealer" }
-                }
-              }
-            }
-          ]
-        }
+${inventoryItemListJson}
       ]
     }
     </script>
     <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CWV 2026 TBT OPTIMIZED) -->
     <script>
         function loadThirdPartyPixels() {
+            if (window._thirdPartyPixelsLoaded) return;
+            window._thirdPartyPixelsLoaded = true;
+
             // Facebook Pixel Code
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -888,11 +719,21 @@ function generateShowroomHtml(modelSlug) {
             fbq('init', '537471081061777');
             fbq('track', 'PageView');
 
-            // TikTok Pixel Code
+            // TikTok Pixel Code (Official SDK Standard)
             !function (w, d, t) {
-                w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"], ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } }; for (var i = 0; i < ttq.methods.length; i++)ttq.setAndDefer(ttq, ttq.methods[i]); ttq.instance = function (t) {
-                    for (
-                        var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++)ttq.setAndDefer(e, ttq.methods[n]); return e;
+                w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+                ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+                ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } };
+                for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+                ttq.instance = function (t) {
+                    for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+                    return e;
+                };
+                ttq.load = function (e, n) {
+                    var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner;
+                    ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date, ttq._o = ttq._o || {}, ttq._o[e] = n || {};
+                    var c = d.createElement("script"); c.type = "text/javascript", c.async = !0, c.src = r + "?sdkid=" + e + "&lib=" + t;
+                    var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(c, a);
                 };
                 ttq.load('D802OM3C77UEKU3Q3HPG');
                 ttq.page();
@@ -900,7 +741,7 @@ function generateShowroomHtml(modelSlug) {
         }
 
         if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadThirdPartyPixels, { timeout: 2000 });
+            window.requestIdleCallback(loadThirdPartyPixels, { timeout: 1500 });
         } else {
             window.addEventListener('DOMContentLoaded', loadThirdPartyPixels, { passive: true });
         }
@@ -911,11 +752,11 @@ function generateShowroomHtml(modelSlug) {
 
 <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPKRWBPC"
+    <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-PPKRWBPC"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <!-- Facebook Pixel Code (noscript) -->
-    <noscript><img height="1" width="1" style="display:none"
+    <noscript><img height="1" width="1" style="display:none" alt=""
             src="https://www.facebook.com/tr?id=537471081061777&ev=PageView&noscript=1" /></noscript>
 
     <!-- 🔮 CANVAS NỀN NGỌC THẠCH SINH HỌC DI CHUYỂN NGẦM (AMBINET CANVAS) -->
@@ -927,6 +768,7 @@ function generateShowroomHtml(modelSlug) {
 
     ${navHtml}
 
+    <main>
     ${heroHtml}
 
     ${commitmentsHtml}
@@ -942,6 +784,7 @@ function generateShowroomHtml(modelSlug) {
     ${faqAccordionHtml}
 
     ${locationMapHtml}
+    </main>
 
     ${footerHtml}
 
@@ -950,14 +793,14 @@ function generateShowroomHtml(modelSlug) {
     ${exitModalHtml}
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
-    <script src="./cars_data.js?v=2.7.0" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.7.0" defer></script>
-    <script src="./modules/hero-slideshow.js?v=2.7.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.7.0" defer></script>
-    <script src="./modules/car-filter.js?v=2.7.0" defer></script>
-    <script src="./modules/ui-effects.js?v=2.7.0" defer></script>
-    <script src="./modules/car-modal.js?v=2.7.0" defer></script>
-    <script type="module" src="./main.js?v=2.7.0"></script>
+    <script src="./cars_data.js?v=2.7.5" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.7.5" defer></script>
+    <script src="./modules/hero-slideshow.js?v=2.7.5" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.7.5" defer></script>
+    <script src="./modules/car-filter.js?v=2.7.5" defer></script>
+    <script src="./modules/ui-effects.js?v=2.7.5" defer></script>
+    <script src="./modules/car-modal.js?v=2.7.5" defer></script>
+    <script type="module" src="./main.js?v=2.7.5"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const dateBadge = document.getElementById('promo-date-badge');
@@ -974,8 +817,12 @@ function generateShowroomHtml(modelSlug) {
                 if (hasShownExit || localStorage.getItem('auto28_showroom_exit_dismissed')) return;
                 hasShownExit = true;
                 if (exitModal) exitModal.style.display = 'flex';
-                window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({'event': 'cro_showroom_exit_trigger'});
+                if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
+                    window.Auto28Tracking.trackEvent('cro_showroom_exit_trigger', {});
+                } else {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({'event': 'cro_showroom_exit_trigger'});
+                }
             };
             document.addEventListener('mouseleave', (e) => {
                 if (e.clientY <= 0) showExitModal();
@@ -987,24 +834,62 @@ function generateShowroomHtml(modelSlug) {
                 });
             }
             if (exitForm) {
-                exitForm.addEventListener('submit', (e) => {
+                exitForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    const phone = document.getElementById('showroom-exit-phone')?.value || '';
-                    const cleanPhone = phone.replace(/\\D/g, '');
-                    if (!cleanPhone || cleanPhone.length < 10) {
-                        alert('Vui lòng nhập chính xác số điện thoại (10 chữ số)!');
+                    const submitBtn = exitForm.querySelector('button[type="submit"]');
+                    const rawPhone = document.getElementById('showroom-exit-phone')?.value || '';
+                    const phoneCheck = typeof window.validateVNPhoneNumber === 'function'
+                        ? window.validateVNPhoneNumber(rawPhone)
+                        : { valid: rawPhone.replace(/\\D/g, '').length >= 10, cleanPhone: rawPhone.replace(/\\D/g, '') };
+                    if (!phoneCheck.valid) {
+                        alert(phoneCheck.reason || 'Vui lòng nhập chính xác số điện thoại (10 chữ số)!');
                         return;
                     }
-                    window.dataLayer = window.dataLayer || [];
-                    window.dataLayer.push({
-                        'event': 'lead_form_submitted',
-                        'form_id': 'showroom-exit-form',
-                        'form_type': 'showroom_exit_lead',
-                        'phone': cleanPhone,
-                        'timestamp': new Date().toISOString()
-                    });
-                    window.dataLayer.push({'event': 'form_lead_success', 'cro_event': 'showroom_exit_lead', 'phone': cleanPhone});
-                    alert('🎉 Cảm ơn bạn! Auto28 đã ghi nhận SĐT ' + phone + ' để gửi bảng giá lăn bánh ưu đãi và Voucher +5 Triệu qua Zalo!');
+                    const cleanPhone = phoneCheck.cleanPhone;
+                    const originalText = submitBtn ? submitBtn.textContent : '';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = '⏳ ĐANG GỬI...';
+                    }
+                    const tgToken = window.activeTelegramToken || '8354150269:AAF2da1-GZAXNgDVplWot053UDETG7CX5ss';
+                    const tgChatId = window.activeTelegramChatId || '2117317097';
+                    const tgMsg = '<b>🎁 YÊU CẦU VOUCHER 5 TRIỆU (EXIT POPUP)</b>\\n📞 SĐT: <a href="tel:' + cleanPhone + '">' + cleanPhone + '</a>\\n⏰ Lúc: ' + new Date().toLocaleString('vi-VN');
+                    const tgParams = new URLSearchParams({ chat_id: tgChatId, text: tgMsg, parse_mode: 'HTML', disable_web_page_preview: true });
+                    let submittedOk = false;
+                    try {
+                        const tgRes = await fetch('https://api.telegram.org/bot' + tgToken + '/sendMessage?' + tgParams.toString());
+                        submittedOk = Boolean(tgRes && tgRes.ok);
+                    } catch (err) {
+                        submittedOk = false;
+                    }
+                    if (!submittedOk) {
+                        alert('Kết nối đang bận, vui lòng thử lại hoặc gọi trực tiếp Hotline 0888.81.38.38!');
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = originalText;
+                        }
+                        return;
+                    }
+                    if (window.Auto28Tracking && typeof window.Auto28Tracking.dispatchLeadTracking === 'function') {
+                        window.Auto28Tracking.dispatchLeadTracking({
+                            phone: cleanPhone,
+                            carName: 'Voucher 5 Triệu Showroom',
+                            formId: 'showroom-exit-form',
+                            formType: 'showroom_exit_lead',
+                            leadType: 'Exit_Intent_Voucher',
+                            value: 0
+                        });
+                    } else {
+                        window.dataLayer = window.dataLayer || [];
+                        const eventId = 'exit_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
+                        window.dataLayer.push({ 'event': 'generate_lead', 'event_id': eventId, 'form_id': 'showroom-exit-form', 'form_type': 'showroom_exit_lead', 'timestamp': new Date().toISOString() });
+                        window.dataLayer.push({ 'event': 'form_lead_success', 'event_id': eventId, 'cro_event': 'showroom_exit_lead' });
+                    }
+                    alert('🎉 Cảm ơn bạn! Auto28 đã ghi nhận SĐT ' + rawPhone + ' để gửi bảng giá lăn bánh ưu đãi và Voucher +5 Triệu qua Zalo!');
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
                     if (exitModal) exitModal.style.display = 'none';
                     try { localStorage.setItem('auto28_showroom_exit_dismissed', '1'); } catch (e) {}
                 });
@@ -1020,18 +905,42 @@ function generateShowroomHtml(modelSlug) {
             });
         }
     </script>
+
+    <!-- ⚡ Speculation Rules API (CWV 2026 Instant Prefetch) -->
+    <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/api/*" } },
+              { "not": { "href_matches": "/metrics/*" } },
+              { "not": { "href_matches": "/auto28-studio*" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+    </script>
 </body>
 </html>`;
 }
 
 function buildLandingPage() {
   console.log("=========================================");
-  console.log("Building Auto 28 Landing Page (index.html)...");
+  console.log("Building Auto 28 Landing Pages (index.html + 12 model SEO pages)...");
   console.log("=========================================");
   const rootDir = __dirname;
   const indexHtmlContent = generateShowroomHtml();
   fs.writeFileSync(path.join(rootDir, 'index.html'), indexHtmlContent, 'utf8');
-  console.log("✅ index.html generated successfully with World-Class SEO/GEO Schema!");
+  const modelSlugs = Object.keys(SEO_ROUTES_CONFIG);
+  modelSlugs.forEach((slug) => {
+    const modelHtml = generateShowroomHtml(slug);
+    fs.writeFileSync(path.join(rootDir, `${slug}.html`), modelHtml, 'utf8');
+  });
+  console.log(`✅ Generated index.html + ${modelSlugs.length} static model SEO pages (${modelSlugs.join(', ')})`);
   return indexHtmlContent;
 }
 

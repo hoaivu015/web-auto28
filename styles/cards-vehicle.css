@@ -533,3 +533,141 @@
   background: rgba(0, 0, 0, 0.06);
   border-radius: 20px;
 }
+
+/* ── Empty State Bento Card (Neural Expressive 2.0 Light Glass) ── */
+.cars-empty-state {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 32px 24px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid #E1E9F6;
+  box-shadow: 0 8px 32px rgba(2, 11, 20, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.cars-empty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  color: #1D4ED8;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cars-empty-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: #020B14;
+  margin: 0;
+}
+
+.cars-empty-desc {
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #1E293B;
+  margin: 0;
+}
+
+.cars-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cars-empty-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563EB, #4F46E5);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cars-empty-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.32);
+}
+
+.cars-empty-btn-primary:active {
+  transform: scale(0.96);
+}
+
+.cars-empty-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: rgba(2, 11, 20, 0.04);
+  border: 1px solid #CBD5E1;
+  color: #020B14;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.cars-empty-btn-secondary:hover {
+  background: rgba(2, 11, 20, 0.08);
+  transform: translateY(-2px);
+}
+
+.cars-empty-btn-secondary:active {
+  transform: scale(0.96);
+}
+
+.cars-empty-microcopy {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #334155;
+  margin: 0;
+}
+
+@media (max-width: 639px) {
+  .cars-empty-state {
+    border-radius: 24px;
+    padding: 24px 16px;
+  }
+
+  .cars-empty-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cars-empty-btn-primary,
+  .cars-empty-btn-secondary {
+    width: 100%;
+  }
+}

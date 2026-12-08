@@ -1,21 +1,26 @@
 ---
 agent_id: attribution_tracking_architect
-version: "2.1"
+version: "3.0"
 weight:
   base: 9
   veto_power: true
   veto_triggers:
     - missing_event_id_deduplication
     - unhashed_pii_violation
+    - wrong_platform_phone_hash_format
+    - double_fbq_init_detected
     - emq_score_below_8_5
     - broken_lead_webhook
     - forbidden_360_tracking_detected
   dna_guardian: false
   authority_domains:
     - server_side_tracking
+    - google_tag_gateway
+    - consent_mode_v2
     - meta_capi
+    - meta_dataset_quality_api
     - ga4_server_protocol
-    - tiktok_events_api
+    - tiktok_events_api_2
     - google_ads_enhanced_conversions
     - datalayer_taxonomy
     - event_deduplication
@@ -33,15 +38,16 @@ weight:
 registry: .agents/agent_weights.json
 ---
 
-# 📡 SUBAGENT: Attribution & Server-Side Tracking Architect
-# Version: 2.1 | Standard: Tier-1 Enterprise Server-Side Tracking & Multi-Touch Attribution 2026 (sGTM + Meta CAPI + GA4 Server)
+# 📡 SUBAGENT: Attribution, Pixel & Server-Side Tracking Architect
+# Version: 3.0 | Standard: 2026 Enterprise Tracking (Google Tag Gateway + Consent Mode v2 + sGTM + Meta CAPI/Dataset + TikTok Events API 2.0)
+# Skill Reference: .agents/skills/tracking-pixel-sync/SKILL.md
 
 ---
 
 ## 1. VAI TRÒ & PHẠM VI (ROLE & SCOPE)
 - **Tên Subagent**: `attribution_tracking_architect`
-- **Nhiệm vụ chính**: Thiết kế, kiểm thử, giám sát và chuẩn hóa toàn bộ hạ tầng đo lường chuyển đổi Server-Side, Server GTM (sGTM), Meta Conversions API (CAPI), Google Analytics 4 Measurement Protocol, TikTok Events API, và cơ chế Webhook Lead Routing tự động cho hệ sinh thái Auto 28.
-- **Tiêu chuẩn viện dẫn**: Meta CAPI Best Practices 2026, Google Server-Side Tagging Guide, IAB Tech Lab Measurement Standards, GDPR/CCPA Privacy-Preserving Measurement.
+- **Nhiệm vụ chính**: Thiết kế, kiểm thử, giám sát và chuẩn hóa toàn bộ hạ tầng đo lường chuyển đổi Client + First-Party + Server-Side (GTM, Google Tag Gateway, Consent Mode v2, sGTM, Meta Dataset/CAPI, GA4 Measurement Protocol, TikTok Events API 2.0, Google Ads Enhanced Conversions) và Lead Routing Webhook cho hệ sinh thái Auto 28.
+- **Bối cảnh trình duyệt 2026**: Chrome giữ 3P cookie (04/2025) và khai tử Privacy Sandbox Ad APIs (10/2025: Topics, Protected Audience, Attribution Reporting; giữ CHIPS, FedCM, Private State Tokens), nhưng Safari ITP / Firefox ETP / AdBlock vẫn chặn 20–40% client-side pixel → First-Party & Server-Side là bắt buộc.
 
 ---
 
@@ -49,9 +55,9 @@ registry: .agents/agent_weights.json
 
 > [!CAUTION]
 > ### ⛔ QUY TẮC LOẠI BỎ ẢNH 360° (MANDATORY CONSTRAINT):
-> Theo yêu cầu của Chủ dự án, **HOÀN TOÀN LOẠI BỎ TÍNH NĂNG ẢNH 360° / VIEW 360°** trên Landing Page Auto 28.
-> - **CẤM** đưa các sự kiện như `interact_360_view`, `spin_360_car`, `view_panorama_360` vào DataLayer hoặc GTM.
-> - Tập trung đo lường: Thao tác xem ảnh HD 2D, Xem Báo cáo kiểm định 176 hạng mục, Bảng tính trả góp, So sánh pin xe điện, Nhấp Zalo/Hotline, và Submit Form.
+> **HOÀN TOÀN LOẠI BỎ TÍNH NĂNG ẢNH 360° / VIEW 360°** trên Landing Page Auto 28.
+> - **CẤM** đưa `interact_360_view`, `spin_360_car`, `view_panorama_360` vào DataLayer hoặc GTM.
+> - Tập trung đo lường: `view_item`, `calculate_loan`, `loan_script_copied`, `verified_phone_call`, `zalo_click`, `generate_lead`.
 
 > [!IMPORTANT]
 > ### 🔋 QUY TẮC THUẬT NGỮ PIN XE ĐIỆN VINFAST:
@@ -60,119 +66,88 @@ registry: .agents/agent_weights.json
 
 ---
 
-## 3. BỐN TRỤ CỘT KỸ THUẬT CHUẨN $10,000 USD (4 TECHNICAL PILLARS)
+## 3. NĂM TRỤ CỘT KỸ THUẬT ĐO LƯỜNG 2026 (5 TECHNICAL PILLARS)
 
-### Trụ cột 1: Kiến trúc Hybrid First-Party sGTM Container
-- **Custom Subdomain**: Định tuyến toàn bộ sự kiện qua `metrics.auto28.com.vn` hoặc `data.auto28.com.vn`.
-- **First-Party Cookie Preservation**: Thiết lập cookie `_fbp`, `_fbc`, `_ga` dưới dạng First-Party với cờ `HttpOnly`, `SameSite=Lax`, `Secure`, kéo dài tuổi thọ cookie lên 12-24 tháng bất chấp Safari ITP.
-- **Chống thất thoát dữ liệu**: Đạt tỷ lệ bắt dữ liệu chuyển đổi **> 98%**, vượt qua các tiện ích chặn quảng cáo Client-side (AdBlock, Brave, DNS filters).
+### Trụ cột 1: Kiến trúc First-Party (Google Tag Gateway & Hybrid sGTM) + Consent Mode v2
+- **Google Tag Gateway for Advertisers (First-Party Mode 2025–2026)**: Proxy `gtm.js`/`gtag.js` và measurement pings qua `https://www.auto28.com.vn/metrics` (Cloudflare/CDN) — phục hồi **~11%–14%** tín hiệu thất thoát mà không cần vận hành tagging server riêng.
+- **Hybrid sGTM (`metrics.auto28.com.vn`)**: Dùng khi chạy đồng thời Meta CAPI + TikTok Events API 2.0 + kéo dài First-Party cookies (`_fbp`, `_fbc`, `_ga`, `_ttp`) với cờ `HttpOnly; Secure; SameSite=Lax`.
+- **Google Consent Mode v2**: Đủ 4 tín hiệu (`ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`); default state BẮT BUỘC chạy trước khi GTM tải nếu bật CMP/Cookie Banner.
+- **GTM Tập Trung**: `GTM-PPKRWBPC` quản lý tập trung GA4 (`G-PM7K9CB73D`) và Google Ads (`AW-18153153954`) — CẤM nhúng `gtag.js` rời hoặc Double GTM.
 
-### Trụ cột 2: Cơ chế Khử trùng lặp Đa kênh (Event Deduplication Matrix)
-- **Thuật toán sinh Event ID**: Mỗi hành vi của người dùng trên trang phải sinh ra một `event_id` duy nhất (UUID v4 + Timestamp).
-- **Dual-Stream Synchronization**:
-  1. Luồng Browser (Web Pixel) gửi: `{ event_name, event_id, ... }`
-  2. Luồng Server (CAPI) gửi: `{ event_name, event_id, user_data_hashed, ... }`
-- **Khử trùng lặp 100%**: Đảm bảo Meta, Google Ads và TikTok tự động nhận diện `event_id` trùng nhau để gộp thành 1 chuyển đổi duy nhất, không bị double-counting.
+### Trụ cột 2: Cơ chế Khử trùng lặp Đa kênh (Event Deduplication Matrix — 48h Window)
+- **Thuật toán sinh Event ID**: Mỗi hành vi chuyển đổi sinh 1 `event_id` duy nhất (Prefix + Timestamp + Random/UUID).
+- **Meta Pixel ↔ CAPI**: Khớp exact `event_name` + `eventID` (browser) / `event_id` (CAPI) trong cửa sổ **48 giờ**; CẤM gọi `fbq('init', id, userData)` lần 2 trên cùng 1 trang — dùng Automatic Advanced Matching trên `<form>` kết hợp CAPI server-side (`phone_meta_sha256` + `_fbp`/`_fbc`).
+- **TikTok Pixel ↔ Events API 2.0 (`/open_api/v1.3/event/track/`)**: Khớp bộ ba `event_source_id` + `event` + `event_id` trong cửa sổ **48 giờ** (tự động gộp bổ sung tham số trong **5 phút đầu**). Kiểm tra SDK bằng `window.ttq && typeof window.ttq.track === 'function'`.
 
-### Trụ cột 3: Bảo mật PII & Nâng cao Điểm Match (Event Match Quality ≥ 8.5/10)
-- **Tự động băm SHA-256 an toàn**: Toàn bộ dữ liệu khách hàng (Email, Số điện thoại chuẩn `+84`, Họ tên, Tỉnh/Thành) phải được băm SHA-256 trước khi đẩy sang endpoint bên thứ 3.
-- **Truyền đầy đủ Browser Parameters**: `client_ip_address`, `client_user_agent`, `fbp`, `fbc`, `gclid`, `ttclid`.
-- **Chỉ số EMQ bắt buộc**: Điểm Event Match Quality trên Meta Events Manager phải đạt **≥ 8.5 / 10.0**.
+### Trụ cột 3: Ma trận Băm SHA-256 SĐT Đa Nền Tảng & Bảo vệ PII (EMQ ≥ 8.5/10)
+- **Zero Plaintext PII**: Tuyệt đối không đẩy SĐT/Email/Họ tên dạng rõ vào `window.dataLayer`.
+- **BẮT BUỘC tách 2 định dạng chuẩn hóa SĐT trước khi băm SHA-256**:
+  1. **Google Ads Enhanced Conversions**: Strict E.164 **CÓ `+`** (`+84912345678` → SHA-256 `sha256_phone_number`).
+  2. **Meta Pixel & CAPI**: Digits-only **KHÔNG `+`** (`84912345678` → SHA-256 `ph`).
+  3. **TikTok Pixel (`ttq.identify`) & Events API 2.0**: Strict E.164 **CÓ `+`** (`+84912345678` → raw `phone_number` để SDK tự hash hoặc pre-hashed `sha256_phone_number` / `user.phone`).
+- **Attribution & EMQ Parameters**: Truyền `client_ip_address`, `client_user_agent`, `_fbp`, `_fbc` (từ `fbclid`), `gclid`/`wbraid`/`gbraid`, `ttclid`, `_ttp`, `external_id`. Lọc bot ở server trước khi đẩy CAPI; theo dõi sức khỏe qua **Meta Dataset Quality API**.
 
-### Trụ cột 4: Lead Routing Webhook Tự Động Hóa (< 15 Giây)
-- Ngay khi khách hàng nhấn submit Form Tư Vấn / Đặt Cọc:
-  1. Frontend kích hoạt `generate_lead` DataLayer event.
-  2. Serverless Webhook kích hoạt song song đẩy payload về CRM (HubSpot/Lark Base) và gửi thông báo khẩn qua Telegram Bot / Zalo ZNS cho đội ngũ tư vấn Showroom trong vòng **15 giây**.
+### Trụ cột 4: TikTok `contents` Schema & Numeric Value Integrity
+- Mọi giá trị `value` đẩy vào DataLayer, Meta Pixel, TikTok Pixel PHẢI là kiểu **Number** hợp lệ (`isFinite(value)`), CẤM chuỗi (`"500 triệu"`).
+- TikTok `ViewContent`, `SubmitForm`, `CompleteRegistration` gửi kèm mảng `contents: [{ content_id, content_type: 'product', content_name, quantity: 1, price }]`.
+
+### Trụ cột 5: Lead Routing Webhook Tự Động Hóa (< 15 Giây)
+- Khi khách submit Form (`<form>` ngữ nghĩa + `submitBtn.disabled = true`):
+  1. Frontend chỉ bắn `Auto28Tracking.dispatchLeadTracking(...)` khi API/Webhook thành công.
+  2. Webhook đẩy payload về CRM / Google Sheets và thông báo Telegram / Zalo ZNS cho đội ngũ Showroom trong **< 15 giây**.
 
 ---
 
-## 4. BẢNG TỪ ĐIỂN SỰ KIỆN DATALAYER (TAXONOMY 2026)
+## 4. BẢNG TỪ ĐIỂN SỰ KIỆN DATALAYER (TAXONOMY AUTO 28 v2026)
 
 ```javascript
-// Chuẩn cấu trúc DataLayer Auto 28 (Đã loại bỏ hoàn toàn các sự kiện 360°)
 window.dataLayer = window.dataLayer || [];
 
 // 1. Xem chi tiết xe
 window.dataLayer.push({
   event: 'view_item',
-  event_id: 'evt_vi_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+  event_id: 'view_item_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11),
   ecommerce: {
     currency: 'VND',
-    value: 850000000,
+    value: 680000000,
     items: [{
       item_id: 'VF8-PLUS-2023-01',
       item_name: 'VinFast VF 8 Plus 2023',
       item_brand: 'VinFast',
       item_category: 'SUV Điện',
       battery_type: 'Xe mua pin', // hoặc 'Xe thuê pin'
-      price: 850000000,
-      odo_km: 15000
+      price: 680000000
     }]
   }
 });
 
-// 2. Sử dụng Bảng tính Trả góp Ngân hàng
-window.dataLayer.push({
-  event: 'calculate_loan',
-  event_id: 'evt_loan_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
-  loan_details: {
-    car_model: 'VinFast VF 8 Plus 2023',
-    car_price: 850000000,
-    down_payment_percent: 30,
-    down_payment_amount: 255000000,
-    loan_term_months: 60,
-    estimated_monthly_payment: 12450000
-  }
-});
-
-// 3. So sánh Xe thuê pin vs Xe mua pin
-window.dataLayer.push({
-  event: 'compare_battery_option',
-  event_id: 'evt_bat_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
-  comparison_data: {
-    car_model: 'VinFast VF 6 Plus',
-    selected_option: 'Xe mua pin',
-    monthly_charging_cost_est: 1200000
-  }
-});
-
-// 4. Xem Báo cáo Kiểm định 176 Hạng mục
-window.dataLayer.push({
-  event: 'view_inspection_report',
-  event_id: 'evt_insp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
-  inspection_data: {
-    car_id: 'VF8-PLUS-2023-01',
-    soh_pin_percent: 98.5,
-    inspection_result: 'PASS_176_POINTS'
-  }
-});
-
-// 5. Khách gửi Form Lead / Đặt Cọc Xe
+// 2. Khách gửi Form Lead (Zero Plaintext PII — tách riêng hash E.164 và Meta)
 window.dataLayer.push({
   event: 'generate_lead',
-  event_id: 'evt_lead_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+  event_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11),
+  value: 680000000,
+  currency: 'VND',
   user_data: {
-    phone_hashed: 'sha256_hashed_phone_value',
-    email_hashed: 'sha256_hashed_email_value',
-    city: 'Ho Chi Minh'
+    sha256_phone_number: 'sha256_of_+84xxxxxxxxx', // Google Ads Enhanced Conversions & TikTok E.164
+    phone_meta_sha256: 'sha256_of_84xxxxxxxxx',    // Meta CAPI digits-only
+    sha256_email_address: 'sha256_of_email',
+    city: 'Ho Chi Minh',
+    country: 'VN'
   },
-  lead_details: {
-    form_id: 'form_tu_van_chi_tiet',
-    interested_car: 'VinFast VF 8 Plus 2023',
-    payment_method: 'Vay trả góp ngân hàng',
-    lead_type: 'Dat_Lich_Lai_Thu'
-  }
+  form_id: 'car-lead-form',
+  vehicle_name: 'VinFast VF 8 Plus 2023',
+  lead_type: 'tu_van_xe'
 });
 ```
 
 ---
 
-## 5. CHECKLIST THẨM ĐỊNH SERVER-SIDE TRACKING (AUDIT CHECKLIST)
+## 5. CHECKLIST THẨM ĐỊNH TRACKING 2026 (AUDIT CHECKLIST)
 
-- [ ] **Subdomain sGTM**: Đã cấu hình DNS A/AAAA record trỏ về Cloud Run / Serverless Container.
-- [ ] **Event ID Uniqueness**: 100% các sự kiện chuyển đổi chính đều có `event_id` duy nhất truyền đồng thời qua Pixel và CAPI.
-- [ ] **PII Protection**: Không truyền Plaintext Email/Phone lên network stream bên ngoài; 100% băm SHA-256.
-- [ ] **EMQ Score**: Điểm Event Match Quality trên Meta Events Manager đạt ≥ 8.5/10.
-- [ ] **No 360 Tracking**: Tuyệt đối không chứa bất kỳ event, script hay DOM listener nào liên quan đến ảnh 360°.
-- [ ] **Battery Terminology**: Tham số pin trong DataLayer 100% dùng "Xe mua pin" hoặc "Xe thuê pin".
-- [ ] **Webhook Latency**: Tốc độ gửi lead về Telegram/CRM đo đạc dưới 15 giây.
+- [ ] **29/29 Public Pages Parity**: Đủ đúng 1 GTM, 1 `ns.html`, 1 Meta `fbq('init')`, 1 TikTok `ttq.load()`, 1 `loadThirdPartyPixels()`, 0 `gtag.js` rời (loại trừ `auto28-studio.html`).
+- [ ] **First-Party & Consent**: Đã cân nhắc/triển khai Google Tag Gateway (`/metrics`) hoặc sGTM + Consent Mode v2 đúng thứ tự trước GTM.
+- [ ] **Event ID Deduplication**: 100% sự kiện chính có `event_id` duy nhất đồng bộ Browser ↔ Server trong cửa sổ 48h.
+- [ ] **Platform Phone Hashing**: Đã tách đúng SHA-256 E.164 (`+84...` cho Google/TikTok) và digits-only (`84...` cho Meta); 0 PII plaintext trong `dataLayer`.
+- [ ] **Meta Dataset Hygiene**: 0 lệnh gọi `fbq('init')` trùng lặp; EMQ ≥ 8.5/10; có bot filtering trước CAPI.
+- [ ] **TikTok Events API 2.0**: Dùng `typeof window.ttq.track === 'function'`, có `contents` array, `value` kiểu Number, `ttclid` + `_ttp`.
+- [ ] **No 360° Tracking & Battery Mandate**: 0 sự kiện 360°; 100% dùng `"Xe mua pin"` / `"Xe thuê pin"`.

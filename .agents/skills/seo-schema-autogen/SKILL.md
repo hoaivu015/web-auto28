@@ -1,465 +1,261 @@
 ---
 name: seo-schema-autogen
 description: >
-  Quy trình tự động tạo, đồng bộ và kiểm thử dữ liệu có cấu trúc Schema.org JSON-LD
-  (Car, Vehicle, AutoDealer, Offer, FAQPage, AggregateRating, BreadcrumbList) cho các trang dòng xe VinFast.
-  Tích hợp GEO (Generative Engine Optimization) 2026 cho Google AI Overview, ChatGPT, Perplexity.
-  Kích hoạt khi: tạo trang xe mới, sửa bảng giá xe, hoặc tối ưu kết quả tìm kiếm AI (GEO/SEO/AEO).
+  Quy trình tự động tạo, đồng bộ và kiểm thử dữ liệu có cấu trúc Schema.org JSON-LD 2026
+  (AutoDealer, WebSite, BreadcrumbList, ItemList/Car/Offer, FAQPage verbatim, Article),
+  tối ưu Google Sitelinks / Clean URLs, và tối ưu tìm kiếm AI (GEO/AEO 2026: Google AI Overviews,
+  AI Mode, ChatGPT Search, Perplexity, Claude, llms.txt, 3-tier AI Crawlers, IndexNow) cho hệ thống
+  trang VinFast lướt Auto 28.
+  Kích hoạt khi: tạo trang xe mới, sửa bảng giá xe, tối ưu Sitelinks/canonical/robots.txt/llms.txt,
+  kiểm tra Schema JSON-LD, hoặc tối ưu khả năng trích dẫn trên AI Search (GEO/SEO/AEO).
 ---
 
-# 🔍 SEO Schema AutoGen — Advanced Landing Page SEO Guide
-# Version: 2.0 | Chuẩn: Google Search Central + Schema.org + E-E-A-T + GEO/AEO 2026
-# Nguồn: WHATWG + W3C + Google Search Central + OWASP + schema.org spec
+# 🔍 SEO, Schema.org & GEO/AEO 2026 Standard — Auto 28
+# Version: 4.0 | Chuẩn: Google Search Central 2026 + Schema.org + E-E-A-T + GEO/AEO + CWV 2026
+# Nguồn: Google Search Central (2025–2026) + Schema.org + WHATWG + W3C + llms.txt + IndexNow
 
 ---
 
 ## 1. KHI NÀO KÍCH HOẠT
 
 Bắt buộc chạy skill này khi:
-- Thêm hoặc chỉnh sửa thông tin xe trong `cars_data.js` hoặc file HTML xe con.
-- Cập nhật giá bán, khuyến mãi hoặc thông số kỹ thuật của xe.
-- Chấm điểm SEO AI & GEO (Generative Engine Optimization).
-- Kiểm tra tính tuân thủ dữ liệu có cấu trúc với Google Rich Results Test.
-- Tối ưu khả năng được trích dẫn bởi Google AI Overview, ChatGPT, Perplexity.
+- Thêm hoặc chỉnh sửa thông tin xe trong `cars_data.js` hoặc `build_landing.js`.
+- Cập nhật giá bán, số lượng xe kho, tiêu đề `<title>`, meta description, ảnh `og:image`, hoặc JSON-LD.
+- Tối ưu Google Sitelinks, Clean URLs, Canonical, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, hoặc `vercel.json`.
+- Kiểm tra tính tuân thủ dữ liệu có cấu trúc với Google Rich Results Test / Schema Validator.
+- Tối ưu khả năng xuất hiện & được trích dẫn trong **Google AI Overviews / AI Mode**, **ChatGPT Search**, **Perplexity**, **Claude**, và **Microsoft Copilot**.
 
 ---
 
-## 2. MA TRẬN TIÊU CHUẨN SEO QUỐC TẾ (Standards Provenance)
+## 2. THÔNG TIN THỰC THỂ GỐC (SINGLE SOURCE OF TRUTH — AUTO 28 v2.7.2)
 
-| Tiêu chuẩn | Nguồn | Áp dụng cho |
+> [!IMPORTANT]
+> **Tuyệt đối không tự bịa số điện thoại, địa chỉ, tọa độ, tên miền hoặc đường dẫn ảnh mẫu.** Mọi Schema và thẻ meta PHẢI khớp 100% với thông tin chính thức sau:
+
+| Trường | Giá trị chính thức |
+|---|---|
+| **Domain chuẩn (Canonical)** | `https://www.auto28.com.vn` *(luôn có `www.`, HTTPS, CẤM dùng `auto28.vn`)* |
+| **Site Name chuẩn** | `Auto 28` *(đồng nhất trên `WebSite.name`, `og:site_name`, `application-name`, `apple-mobile-web-app-title`, Breadcrumb cấp 1)* |
+| **Entity `@id` chính** | `https://www.auto28.com.vn/#autodealer` và `https://www.auto28.com.vn/#website` |
+| **Hotline (Schema E.164)** | `+84888813838` *(hiển thị UI: `0888.81.38.38`, `tel:0888813838`, `https://zalo.me/0888813838`)* |
+| **Địa chỉ Showroom** | `8F Đường Trịnh Hoài Đức, Phường Hiệp Phú, TP. Thủ Đức, TP. Hồ Chí Minh` (`postalCode: 700000`, `VN`) |
+| **Tọa độ Geo (Maps đồng bộ)** | `10.843539, 106.776187` (`geo.region: VN-SG`, `geo.position: 10.843539;106.776187`) |
+| **Giờ mở cửa** | `08:00 - 19:30` (Thứ 2 – Chủ Nhật) |
+| **Logo / Favicon / Apple Icon** | `https://www.auto28.com.vn/assets/logos/logo.jpg` (`512×512 px`) |
+| **OG Banner mặc định** | `https://www.auto28.com.vn/assets/logos/og-banner.jpg` (`1024×380 px`; các trang dòng xe dùng ảnh thực tế đúng dòng xe đó) |
+| **Ngôn ngữ & Locale** | `<html lang="vi">`, `og:locale: vi_VN` |
+| **Mạng xã hội (`sameAs`)** | `https://auto28.bonbanh.com/`, `https://www.facebook.com/otoluotsaigon9/`, `https://www.tiktok.com/@auto.2828` |
+| **Đánh giá & Đổi trả** | `ratingValue: "4.9"`, `reviewCount: "168"`, `merchantReturnDays: 7` |
+| **Thuật ngữ Pin bắt buộc** | `"Xe mua pin"` / `"Xe thuê pin"` *(CẤM `"Xe sở hữu pin"`, `"Mua đứt pin"`)* |
+
+---
+
+## 3. BẢN ĐỒ VÒNG ĐỜI STRUCTURED DATA GOOGLE 2025–2026
+
+> [!WARNING]
+> Google đã tinh gọn mạnh hệ thống Rich Results qua chiến dịch *"Simplifying the search results page"* (2025–2026). Agent PHẢI phân biệt rạch ròi giữa **Rich Results còn hiệu lực trên Google SERP** và **Schema.org giữ lại cho Entity Graph & AI/GEO**:
+
+| Loại Schema | Trạng thái Google Rich Results (2026) | Quy tắc áp dụng tại Auto 28 |
 |---|---|---|
-| **E-E-A-T** | Google Search Quality Rater Guidelines | Nội dung, trust signals, author credibility |
-| **Core Web Vitals** | Google Search Central (INP/LCP/CLS) | LCP <2.5s, INP <200ms, CLS ≤0.1 |
-| **Schema.org** | schema.org/Vehicle, schema.org/AutoDealer | Structured data |
-| **JSON-LD 1.1** | W3C JSON-LD Spec | Format dữ liệu có cấu trúc |
-| **GEO/AEO 2026** | Stanford NLP + industry research | AI search citation optimization |
-| **Google AI Overview** | Google Search Central 2025 | Answerability, entity clarity |
-| **OWASP SEO** | OWASP Web Security | HTTPS, no clickjacking |
-| **Mobile-First** | Google Search Central | Mobile indexing priority |
+| **`AutoDealer` / `LocalBusiness`** | ✅ **Hoạt động mạnh** (Local Entity, Review, Return Policy) | **BẮT BUỘC** dùng `@id: #autodealer`, `telephone` chuẩn E.164 `+84888813838`, `geo` chuẩn Maps, `areaServed`, `knowsAbout`, `sameAs`. |
+| **`WebSite` (Site Name)** | ✅ **Hoạt động mạnh** (`name` + `alternateName`) | **BẮT BUỘC** `name: "Auto 28"`. **CẤM `SearchAction`** (đã khai tử 21/11/2024). |
+| **`BreadcrumbList`** | ✅ **Hoạt động mạnh** (SERP Breadcrumb Path) | **BẮT BUỘC** `@id` độc bản khớp đúng canonical của từng trang. |
+| **`Article` / `ProfilePage`** | ✅ **Hoạt động mạnh** (E-E-A-T, Author/Publisher transparency) | Khuyến nghị dùng trên các trang cẩm nang (`huong-dan-mua-xe-dien`, `huong-dan-phap-ly`) kèm `datePublished`, `dateModified`, `publisher: { "@id": "#autodealer" }`. |
+| **`ItemList` + `Car` + `Offer`** | ⚠️ **Google Vehicle Listing Rich Results đã khai tử giữa năm 2025** | **Vẫn giữ JSON-LD** cho Entity Graph & AI/GEO grounding theo **Lựa chọn B**: sinh động từ `cars_data.js`, **bỏ `offers`/`price` khi `sale_price === 0` ("Liên hệ")**, dùng `unitCode: "KMT"` cho ODO. **CẤM** trộn Microdata `Car` thiếu thuộc tính lên thẻ HTML. |
+| **`FAQPage`** | ⚠️ **Google khai tử hoàn toàn FAQ Rich Results ngày 07/05/2026** (gỡ docs & GSC báo cáo tháng 06/2026) | Không còn hiển thị dropdown trên Google SERP, nhưng vẫn hợp lệ Schema.org giúp AI/LLM trích xuất Q&A. **BẮT BUỘC khớp 100% nguyên văn (verbatim) với HTML hiển thị trên trang** — CẤM schema ẩn hoặc lệch câu chữ. |
+| **`HowTo`** | ❌ **Đã khai tử từ tháng 09/2023** | **KHÔNG còn bắt buộc** làm Schema cho Featured Snippet. Trình bày quy trình bằng thẻ `<ol>`/`<li>` ngữ nghĩa chuẩn HTML5 trên trang. |
+| **`Sitelinks Search Box` (`SearchAction`)** | ❌ **Đã khai tử 21/11/2024** | **CẤM DÙNG** tuyệt đối. |
 
 ---
 
-## 3. CÁC LOẠI SCHEMA JSON-LD BẮT BUỘC (Nâng Cao)
+## 4. CÁC MẪU SCHEMA JSON-LD CHUẨN AUTO 28 (2026)
 
-### 3.1 — Schema `Organization` + `AutoDealer` với `@id` Entity
+### 4.1 — Schema `AutoDealer` + `LocalBusiness` với `@id` Entity
 
 ```json
 {
-  "@context": "https://schema.org",
   "@type": ["AutoDealer", "LocalBusiness"],
-  "@id": "https://auto28.com.vn/#organization",
-  "name": "Auto 28 — Xe VinFast Lướt Uy Tín",
-  "alternateName": "Auto28",
-  "description": "Auto 28 chuyên mua bán xe VinFast lướt tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, sang tên trọn gói trong ngày.",
-  "image": "https://auto28.com.vn/assets/images/ui/auto28-showroom.webp",
-  "logo": "https://auto28.com.vn/assets/images/ui/logo.webp",
-  "telephone": "+84981234567",
+  "@id": "https://www.auto28.com.vn/#autodealer",
+  "name": "Auto 28 - Hệ Thống Xe VinFast Lướt Uy Tín TP.HCM & Lân Cận",
+  "alternateName": "Ô Tô Lướt Sài Gòn Auto 28",
+  "description": "Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe VinFast lướt uy tín hàng đầu tại TP.HCM và các tỉnh lân cận (Bình Dương, Đồng Nai, Long An...).",
+  "telephone": "+84888813838",
+  "url": "https://www.auto28.com.vn/",
+  "logo": "https://www.auto28.com.vn/assets/logos/logo.jpg",
+  "image": "https://www.auto28.com.vn/assets/logos/og-banner.jpg",
   "priceRange": "$$",
   "currenciesAccepted": "VND",
-  "paymentAccepted": "Tiền mặt, Chuyển khoản, Hỗ trợ vay ngân hàng",
+  "paymentAccepted": "Tiền mặt, Chuyển khoản, Hỗ trợ trả góp ngân hàng",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Số 28, Đường Nguyễn Hữu Thọ",
-    "addressLocality": "Quận 7",
-    "addressRegion": "TP. Hồ Chí Minh",
+    "streetAddress": "8F Đường Trịnh Hoài Đức",
+    "addressLocality": "Phường Hiệp Phú",
+    "addressRegion": "TP. Thủ Đức, TP. Hồ Chí Minh",
     "postalCode": "700000",
     "addressCountry": "VN"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": "10.7285",
-    "longitude": "106.7076"
+    "latitude": "10.843539",
+    "longitude": "106.776187"
   },
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
       "opens": "08:00",
-      "closes": "20:00"
+      "closes": "19:30"
     }
   ],
-  "url": "https://auto28.com.vn",
   "sameAs": [
-    "https://www.facebook.com/auto28vn",
-    "https://zalo.me/auto28"
+    "https://auto28.bonbanh.com/",
+    "https://www.facebook.com/otoluotsaigon9/",
+    "https://www.tiktok.com/@auto.2828"
   ],
-  "areaServed": [
-    {"@type": "City", "name": "TP. Hồ Chí Minh"},
-    {"@type": "City", "name": "Bình Dương"},
-    {"@type": "City", "name": "Đồng Nai"}
-  ]
-}
-```
-
-> **Tại sao `@id` quan trọng**: Theo GEO 2026, `@id` URI ổn định giúp AI engines nhận dạng entity Auto 28 như một **Knowledge Graph node** độc lập, tăng khả năng được Google AI Overview trích dẫn.
-
----
-
-### 3.2 — Schema `Car` + `Offer` + `AggregateRating` (Nâng Cao)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Car",
-  "@id": "https://auto28.com.vn/xe/vinfast-vf8-lux-2023#vehicle",
-  "name": "VinFast VF 8 Lux — 2023 | Xe Lướt Auto 28",
-  "description": "VinFast VF 8 Lux 2023 xe lướt chính chủ, odo chuẩn, sơn zin, bao test hãng 176 hạng mục tại Auto 28 TP.HCM.",
-  "image": [
-    "https://auto28.com.vn/assets/images/cars/vf8-lux-2023-front.webp",
-    "https://auto28.com.vn/assets/images/cars/vf8-lux-2023-interior.webp"
-  ],
-  "brand": {
-    "@type": "Brand",
-    "name": "VinFast"
-  },
-  "model": "VF 8 Lux",
-  "vehicleModelDate": "2023",
-  "bodyType": "SUV",
-  "fuelType": "Electric",
-  "driveWheelConfiguration": "AWD",
-  "vehicleEngine": {
-    "@type": "EngineSpecification",
-    "engineType": "Electric Motor",
-    "enginePower": {
-      "@type": "QuantitativeValue",
-      "value": "300",
-      "unitCode": "BHP"
-    }
-  },
-  "mileageFromOdometer": {
-    "@type": "QuantitativeValue",
-    "value": "12000",
-    "unitCode": "KMT"
-  },
-  "numberOfDoors": 5,
-  "vehicleSeatingCapacity": 7,
-  "color": "Xanh Dương Đậm",
-  "itemCondition": "https://schema.org/UsedCondition",
-  "offers": {
-    "@type": "Offer",
-    "@id": "https://auto28.com.vn/xe/vinfast-vf8-lux-2023#offer",
-    "priceCurrency": "VND",
-    "price": "750000000",
-    "priceValidUntil": "2026-12-31",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "AutoDealer",
-      "@id": "https://auto28.com.vn/#organization",
-      "name": "Auto 28"
-    },
-    "hasMerchantReturnPolicy": {
-      "@type": "MerchantReturnPolicy",
-      "applicableCountry": "VN",
-      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-      "merchantReturnDays": 2
-    }
-  },
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "reviewCount": "127",
+    "ratingValue": "4.9",
+    "reviewCount": "168",
     "bestRating": "5",
     "worstRating": "1"
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "VN",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 7
   }
 }
 ```
 
----
-
-### 3.3 — Schema `FAQPage` (Tối ưu AI Search + Answer Engine)
-
-> **GEO 2026 Rule**: FAQ phải trả lời trực tiếp, câu ngắn, không quá 150 từ/câu trả lời. AI engines ưu tiên "Direct Answer Blocks".
+### 4.2 — Schema `WebSite` (Site Name chuẩn Google 2026 — KHÔNG dùng `SearchAction`)
 
 ```json
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Giá xe VinFast VF 8 lướt tại TP.HCM là bao nhiêu?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Giá xe VinFast VF 8 lướt tại Auto 28 TP.HCM từ 700 triệu đến 900 triệu tùy năm sản xuất và phiên bản. Xe đã qua kiểm tra 176 hạng mục hãng, bao test, sang tên trọn gói. Liên hệ 0981234567 để nhận báo giá lăn bánh chính xác."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Auto 28 có bao test hãng khi mua xe VinFast lướt không?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Có. Auto 28 bao test hãng toàn quốc, kiểm tra 176 hạng mục theo tiêu chuẩn VinFast. Xe không đạt chuẩn sẽ không bán. Khách hàng có thể đưa xe đến showroom VinFast gần nhất để kiểm tra trực tiếp trước khi cọc."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Thủ tục sang tên xe VinFast lướt mất bao lâu?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Thủ tục sang tên xe VinFast lướt tại TP.HCM thường hoàn tất trong 1–3 ngày làm việc. Auto 28 hỗ trợ sang tên trọn gói, khách hàng không cần tự đến cơ quan đăng ký."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Auto 28 có hỗ trợ vay mua xe VinFast lướt không?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Có. Auto 28 hỗ trợ hồ sơ vay ngân hàng lên đến 80% giá trị xe, lãi suất ưu đãi từ các ngân hàng đối tác. Thời gian phê duyệt khoản vay từ 24–48 giờ."
-      }
-    }
-  ]
-}
-```
-
----
-
-### 3.4 — Schema `BreadcrumbList` (Cấu trúc điều hướng cho AI)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Trang Chủ",
-      "item": "https://auto28.com.vn/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Xe VinFast Lướt",
-      "item": "https://auto28.com.vn/xe-vinfast-luot/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "VinFast VF 8 Lướt",
-      "item": "https://auto28.com.vn/xe/vinfast-vf8-lux-2023"
-    }
-  ]
-}
-```
-
----
-
-### 3.5 — Schema `HowTo` (Quy trình mua xe — AI Featured Snippet)
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "Cách mua xe VinFast lướt an toàn tại TP.HCM",
-  "description": "Quy trình 5 bước mua xe VinFast lướt uy tín, bảo đảm tránh rủi ro.",
-  "totalTime": "PT2H",
-  "step": [
-    {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Chọn dòng xe và ngân sách",
-      "text": "Xác định nhu cầu và ngân sách (VF 3: từ 300tr, VF 5: từ 450tr, VF 8: từ 700tr, VF 9: từ 1.2 tỷ)."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Liên hệ Auto 28 xem xe trực tiếp",
-      "text": "Gọi 0981234567 hoặc nhắn Zalo để đặt lịch xem xe tại showroom. Không phí xem xe."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Kiểm tra kỹ thuật — Bao test hãng",
-      "text": "Auto 28 đưa xe đến showroom VinFast để kiểm tra 176 hạng mục theo tiêu chuẩn hãng. Chi phí Auto 28 chịu."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 4,
-      "name": "Thương lượng giá và chốt cọc",
-      "text": "Thỏa thuận giá, cọc 5 triệu giữ xe 48 giờ, hoàn 100% nếu không mua sau khi kiểm tra."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 5,
-      "name": "Sang tên và bàn giao xe",
-      "text": "Auto 28 lo toàn bộ thủ tục sang tên, giao xe tận nơi trong 24 giờ sau khi hoàn tất thanh toán."
-    }
-  ]
-}
-```
-
----
-
-## 4. SEO KỸ THUẬT NÂNG CAO (Technical SEO Advanced)
-
-### 4.1 — E-E-A-T Signals (Bắt buộc từ 2026)
-
-```html
-<!-- Trust Signals bắt buộc trong <head> -->
-<meta name="author" content="Auto 28 — Đội ngũ Chuyên gia Xe VinFast">
-<link rel="author" href="https://auto28.com.vn/about">
-
-<!-- Schema WebSite với SearchAction -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://auto28.com.vn/#website",
-  "url": "https://auto28.com.vn",
-  "name": "Auto 28 — Xe VinFast Lướt",
-  "publisher": {"@id": "https://auto28.com.vn/#organization"}
+  "@id": "https://www.auto28.com.vn/#website",
+  "url": "https://www.auto28.com.vn/",
+  "name": "Auto 28",
+  "alternateName": [
+    "Auto28",
+    "Auto28.com.vn",
+    "Auto 28 - Mua Bán Xe VinFast Lướt",
+    "https://www.auto28.com.vn"
+  ],
+  "description": "Nền tảng mua bán, định giá và kiểm định xe VinFast lướt chất lượng cao.",
+  "publisher": { "@id": "https://www.auto28.com.vn/#autodealer" }
 }
-</script>
 ```
 
-### 4.2 — GEO/AEO Rules (AI Search Citation Optimization)
+### 4.3 — Schema `BreadcrumbList` (Độc bản `@id` theo từng trang)
 
-> **Nguyên tắc GEO 2026**: AI engines (Google AI Overview, ChatGPT, Perplexity) ưu tiên:
+- Mỗi trang PHẢI có `@id` Breadcrumb riêng khớp đúng URL canonical (ví dụ `https://www.auto28.com.vn/dinh-gia-vf3#breadcrumb`, KHÔNG dùng chung `dinh-gia-ban-xe#breadcrumb`).
+- Phần tử cấp 1 dùng `"name": "Auto 28"`, `"item": "https://www.auto28.com.vn/"`.
 
-```
-✅ Direct Answer trong 150 từ đầu tiên
-✅ Declarative statements (không "có vẻ", "có thể")
-✅ Số liệu cụ thể (giá, km, % lãi suất)
-✅ Entity @id URI ổn định
-✅ FAQ schema với câu trả lời ngắn gọn (<200 từ)
-✅ Nội dung khớp 100% giữa visible HTML và JSON-LD
-✅ Heading H1→H2→H3 không skip level
+### 4.4 — Schema `ItemList` + `Car` + `Offer` (Lựa chọn B — Chống lỗi giá 0đ)
 
-❌ Content chỉ render bằng JavaScript (AI bot không đọc được)
-❌ Giá trong JSON-LD ≠ giá hiển thị → Schema Drift penalty
-❌ Generic content (không có số liệu, không có địa điểm cụ thể)
-❌ FAQ câu trả lời >300 từ (AI sẽ không trích dẫn toàn bộ)
-```
+- Sinh động 100% từ `cars_data.js` trong `build_landing.js` — không hardcode tay.
+- **Xe có giá niêm yết (`sale_price > 0`)**: Gắn đầy đủ `offers: { "@type": "Offer", "price": <number>, "priceCurrency": "VND", "itemCondition": "https://schema.org/UsedCondition", "availability": "https://schema.org/InStock", "seller": { "@id": "https://www.auto28.com.vn/#autodealer" } }`.
+- **Xe giá "Liên hệ" (`sale_price === 0` hoặc chưa công bố)**: **BỎ hẳn block `offers`/`price`** trong `ItemList` (tuyệt đối KHÔNG xuất `"price": 0`).
+- **Thông số ODO chuẩn Schema.org**: `mileageFromOdometer: { "@type": "QuantitativeValue", "value": <number>, "unitCode": "KMT" }`.
+- **CẤM Microdata trùng lặp**: Không gắn `itemscope itemtype="https://schema.org/Car"` thiếu trường bắt buộc lên các card HTML; quản lý thống nhất qua JSON-LD.
 
-### 4.3 — Meta Tags Nâng Cao
+---
 
-```html
-<!-- Cơ bản bắt buộc -->
-<title>Xe VinFast VF 8 Lướt Giá Tốt TP.HCM | Auto 28</title>
-<meta name="description" content="Xe VinFast VF 8 lướt 2023, odo chuẩn, sơn zin, bao test hãng tại Auto 28 TP.HCM. Giá từ 700 triệu. Sang tên trong ngày. Gọi: 0981234567.">
+## 5. GEO / AEO 2026 — TỐI ƯU TÌM KIẾM AI (AI OVERVIEWS, AI MODE, CHATGPT, PERPLEXITY)
 
-<!-- Open Graph (Facebook, Zalo) -->
-<meta property="og:title" content="Xe VinFast VF 8 Lướt — Auto 28 TP.HCM">
-<meta property="og:description" content="Odo chuẩn, sơn zin, bao test hãng 176 hạng mục. Giá từ 700 triệu.">
-<meta property="og:image" content="https://auto28.com.vn/assets/images/cars/vf8-og.webp">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:type" content="product">
-<meta property="og:url" content="https://auto28.com.vn/xe/vinfast-vf8-lux-2023">
-<meta property="og:locale" content="vi_VN">
-<meta property="og:site_name" content="Auto 28">
+### 5.1 — Nguyên tắc Google AI Overviews & AI Mode (RAG + Query Fan-out)
+- **Nền tảng Organic bắt buộc**: Google AI Overviews & AI Mode dùng **RAG + Query Fan-out** trực tiếp trên chỉ mục tìm kiếm cốt lõi của Google (`Googlebot`). Đa số URL được trích dẫn đều nằm trong Top 10 kết quả tự nhiên.
+- **Theo dõi riêng trên Google Search Console (2026)**: Kiểm tra **Generative AI Performance Report** trong GSC để tách riêng AI Clicks, CTR, Query Groups và **AI Impression Share** của AI Overviews / AI Mode khỏi traffic blue-link truyền thống.
 
-<!-- Twitter/X Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Xe VinFast VF 8 Lướt — Auto 28">
-<meta name="twitter:description" content="Bao test hãng, sang tên trong ngày, giao xe 24h.">
+### 5.2 — Kỹ thuật Nội dung Được AI Trích Dẫn (Citation Engineering)
+1. **Quy tắc Answer-First (50 từ đầu tiên)**: Ngay dưới mỗi tiêu đề H2/H3 dạng câu hỏi tự nhiên, 2 câu đầu tiên phải trả lời trực diện, khách quan, dùng câu khẳng định (CẤM từ mơ hồ *"có vẻ"*, *"có thể"*, *"nên"*).
+2. **Dữ liệu Độc quyền & Kiểm chứng được (+30–40% tỷ lệ trích dẫn AI)**: Ưu tiên thông số thực tế thay vì văn mẫu mà LLM đã có sẵn: kết quả kiểm định **176 hạng mục**, chỉ số **SOH pin thực tế từ BMS**, biên độ giá kho cập nhật theo tháng, chính sách đổi trả 7 ngày.
+3. **Cấu trúc máy đọc chuẩn HTML5**:
+   - Đủ thẻ `<main>` bao bọc nội dung chính trên 100% trang (kể cả 13 trang Showroom).
+   - Heading chặt chẽ: duy nhất 1 `<h1>`, không nhảy cấp (`H2 → H3`, CẤM `H2 → H4`).
+   - Bảng so sánh phiên bản/giá dùng thẻ `<table>` ngữ nghĩa; quy trình dùng `<ol>`/`<ul>`.
+   - SSR/Static HTML fallback cho 100% thông tin quan trọng (xe, giá, địa chỉ, hotline) — kiểm chứng bằng `curl`.
 
-<!-- Canonical (tránh duplicate content) -->
-<link rel="canonical" href="https://auto28.com.vn/xe/vinfast-vf8-lux-2023">
+### 5.3 — Phân Tầng AI Crawlers trong `robots.txt` (Chuẩn 2026)
+Phân biệt rõ **3 nhóm bot AI** để không vô tình chặn hiển thị tìm kiếm:
 
-<!-- Mobile -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-
-<!-- Geo tags (Local SEO Vietnam) -->
-<meta name="geo.region" content="VN-SG">
-<meta name="geo.placename" content="TP. Hồ Chí Minh">
-<meta name="geo.position" content="10.7285;106.7076">
-<meta name="ICBM" content="10.7285, 106.7076">
-```
-
-### 4.4 — Robots & Crawlability
-
-```
-# /public/robots.txt — Chuẩn Google 2026
-User-agent: *
-Allow: /
-Disallow: /scratch/
-Disallow: /.agents/
-Disallow: /node_modules/
-
-# Cho phép AI bots (GEO critical)
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-Sitemap: https://auto28.com.vn/sitemap.xml
-```
-
-### 4.5 — Core Web Vitals Targets (Auto 28 Chuẩn Cứng)
-
-| Metric | Target | Google "Good" | Tác động |
+| Nhóm Bot | User-Agents (2026) | Vai trò | Khuyến nghị cho Auto 28 |
 |---|---|---|---|
-| **LCP** | < 2.0s | < 2.5s | Ranking signal + GEO crawl |
-| **INP** | < 150ms | < 200ms | UX + Conversion |
-| **CLS** | < 0.05 | < 0.1 | UX stability |
-| **TTFB** | < 600ms | < 800ms | Server performance |
-| **FCP** | < 1.5s | < 1.8s | Perceived speed |
+| **1. AI Search / Retrieval Indexers** | `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot` | Thu thập chỉ mục để **trích dẫn & gắn link** trong câu trả lời AI Search | **BẮT BUỘC `Allow: /`** (chặn = mất hiển thị trên ChatGPT/Claude/Perplexity/Google/Copilot) |
+| **2. Live User-Triggered Fetchers** | `ChatGPT-User`, `Claude-User`, `Perplexity-User` | Truy cập live khi người dùng hỏi trực tiếp trong phiên chat *(lưu ý: có thể bỏ qua robots.txt hoặc bị chặn bởi WAF/CDN)* | **`Allow: /`** và đảm bảo Cloudflare/Vercel WAF không trả 403/429 |
+| **3. Training Crawlers & Control Tokens** | `GPTBot`, `ClaudeBot`, `Applebot-Extended`, `Google-Extended` | Huấn luyện mô hình nền tảng *(Lưu ý: `Google-Extended` là **control token**, không phải bot độc lập; chặn nó không ảnh hưởng Google Search hay AI Overviews)* | Auto 28 hiện **`Allow: /`** để tối đa nhận diện thương hiệu; có thể tách chặn riêng nếu muốn bảo vệ dữ liệu độc quyền |
+
+> [!NOTE]
+> Lưu ý gỡ bỏ các user-agent cũ/không còn duy trì như `Claude-Web` và bổ sung đủ `Claude-SearchBot`, `ChatGPT-User`, `Claude-User`, `Perplexity-User` khi cập nhật `robots.txt`.
+
+### 5.4 — `llms.txt` & `llms-full.txt` (Thực tế 2026)
+- **Thực tế nền tảng**: Google Search xác nhận **không dùng/không yêu cầu `llms.txt`** cho AI Overviews/AI Mode; tuy nhiên các AI Agent, trợ lý lập trình/nghiên cứu và công cụ tìm kiếm thay thế sử dụng `llms.txt` như bản đồ Markdown sạch, không nhiễu JS/nav.
+- **Tiêu chuẩn duy trì**:
+  - Đặt tại gốc `https://www.auto28.com.vn/llms.txt` và `llms-full.txt`.
+  - Mở đầu bằng blockquote 2–3 câu mô tả thực thể + NAP chính thức.
+  - Giữ gọn 30–150 liên kết canonical quan trọng (không thay thế `sitemap.xml`).
+  - Tự động đồng bộ bảng giá & danh sách link mỗi khi cập nhật `cars_data.js` hoặc thêm trang mới.
+
+### 5.5 — IndexNow & Bing Webmaster Tools (Kênh nuôi ChatGPT Search & Copilot)
+- Vì **Microsoft Copilot** và **ChatGPT Search** phụ thuộc lớn vào chỉ mục Bing, cần xác minh site trên **Bing Webmaster Tools** và kích hoạt giao thức **IndexNow** để đẩy thông báo crawl tức thì mỗi khi cập nhật kho xe/bảng giá.
 
 ---
 
-## 5. CHECKLIST SCHEMA TRƯỚC KHI DEPLOY
+## 6. TIÊU CHUẨN GOOGLE SITELINKS, CLEAN URLs, REDIRECTS & CWV 2026
+
+### 6.1 — Kiến trúc Static Model SEO Pages & Production Parity
+- `npm run build` (`build_landing.js`) **BẮT BUỘC** xuất tĩnh `index.html` **và 12 file dòng xe** (`vf3.html`…`fadil.html`), mỗi file có `<title>`, `<meta description>` (≤ 160 ký tự), `<link rel="canonical">`, `H1`, Direct Answer, `og:image` đúng dòng xe, `BreadcrumbList` và thẻ xe pre-filter riêng.
+- [vercel.json](file:///Users/phanvu/Desktop/lading-page/vercel.json) (`cleanUrls: true`, `outputDirectory: "."`):
+  - Rewrite `/<slug>` → `/<slug>.html` (CẤM rewrite về `/index.html?filter=...`).
+  - 6 alias cũ (`/showroom`, `/dinh-gia`, `/sell`, `/huong-dan`, `/du-toan-tra-gop`, `/studio`) PHẢI dùng **301 permanent redirects (`permanent: true`)**, không dùng rewrite gây trùng lặp nội dung.
+  - Header HTML: `Cache-Control: public, max-age=0, must-revalidate`.
+- **Đếm số xe động từ `cars_data.js`** trên H2; **Empty-State `#cars-empty-state`** chống Soft 404 cho dòng xe 0 xe (`vf9`, `vfe34`, `mpv`); không auto-scroll qua Hero H1 khi vào trực tiếp `/<slug>`.
+
+### 6.2 — Clean URLs, Title ≤ 60 Ký Tự, Meta Description ≤ 160 Ký Tự & Menu Ngắn
+- **100% Clean URLs** cho link nội bộ `<a href>` (CẤM `.html` hoặc `?filter=`). *(CSS/JS giữ relative `./style.css?v=X.Y.Z`.)*
+- **Title ≤ 60 ký tự** đồng bộ `og:title` / `twitter:title`; **Meta Description ≤ 160 ký tự** độc bản từng trang.
+- **Menu ngắn gọn nhất quán**: `Kho xe` · `Tính trả góp` · `Thu mua xe` · `Pháp lý` · `Cẩm nang`.
+- **Footer sạch**: Không đặt link quản trị nội bộ `/auto28-studio` ở footer công khai; `sitemap.xml` chỉ gồm đúng **29 URL công khai** (loại bỏ tuyệt đối trang `noindex`).
+
+### 6.3 — Core Web Vitals 2026 (Field Data CrUX 75th Percentile)
+- **Ngưỡng bắt buộc trên cả Mobile & Desktop (CrUX 28 ngày)**: **LCP ≤ 2.5s** (target Auto 28 `< 2.0s`), **INP ≤ 200ms** (target `< 150ms`), **CLS ≤ 0.1** (target `< 0.05`), **TTFB < 600ms**.
+- **Long Animation Frames (LoAF) API**: Công cụ chuẩn 2026 để tìm chính xác script/function gây frame > 50ms làm xấu INP.
+- **Speculation Rules API**: Có thể dùng `<script type="speculationrules">` (`prefetch` theo `eagerness: "moderate"`) thay `rel="prefetch"` cũ để chuyển trang `/vf3`…`/dinh-gia-ban-xe` gần như tức thời (giảm LCP thực tế).
+- **Immutable Cache Busting**: Mọi sửa đổi CSS/JS bắt buộc tăng `?v=X.Y.Z` đồng bộ trên `package.json`, `sw.js`, `build_landing.js` và toàn bộ HTML độc lập.
+
+---
+
+## 7. CHECKLIST KIỂM THỬ TRƯỚC KHI DEPLOY
 
 ```
-━━━ SCHEMA VALIDATION CHECKLIST ━━━
-[ ] JSON-LD syntax hợp lệ (không lỗi dấu phẩy, ngoặc)?
-[ ] @id URI ổn định, không thay đổi theo session?
-[ ] price trong JSON-LD = price trong HTML visible?
-[ ] image URL trả về 200 OK (không 404)?
-[ ] telephone format chuẩn: "+84..." ?
-[ ] addressCountry = "VN" ?
-[ ] FAQPage: câu trả lời < 200 từ mỗi câu?
-[ ] AggregateRating: reviewCount > 0 và review hiển thị trên trang?
-[ ] BreadcrumbList: URL khớp với URL thực tế?
-[ ] Validate tại: https://validator.schema.org/ ?
-[ ] Test tại: https://search.google.com/test/rich-results ?
-[ ] Canonical tag đúng URL?
-[ ] robots.txt cho phép AI bots (OAI-SearchBot, PerplexityBot)?
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
----
-
-## 6. TIÊU CHUẨN KIỂM THỬ (Nâng Cao)
-
-1. **JSON Syntax Pass**: Mã JSON-LD không có lỗi — dùng [jsonlint.com](https://jsonlint.com/).
-2. **Schema Validator Pass**: Không có Error tại [validator.schema.org](https://validator.schema.org/).
-3. **Rich Results Test Pass**: Không có Error đỏ tại [Google Rich Results Test](https://search.google.com/test/rich-results).
-4. **Dynamic Sync Pass**: `price` trong JSON-LD khớp 100% với `cars_data.js` và HTML visible.
-5. **AI Crawl Pass**: `curl -A "OAI-SearchBot" http://localhost:5000/ | grep -i "vinfast"` → có output.
-6. **Static Fallback Pass**: Mọi dữ liệu xe phải có trong HTML tĩnh, không chỉ render qua JS.
-7. **CWV Pass**: Lighthouse score LCP < 2.5s, CLS < 0.1, INP < 200ms.
-8. **E-E-A-T Pass**: Trang có NAP (Name, Address, Phone) nhất quán với schema.
-
----
-
-## 7. SCHEMA DRIFT DETECTION (Phát hiện mâu thuẫn Schema/HTML)
-
-```bash
-# Script kiểm tra nhanh schema drift
-# Giá trong HTML visible
-grep -o 'data-price="[0-9]*"' index.html
-
-# Giá trong JSON-LD
-grep -o '"price":"[0-9]*"' index.html
-
-# Phải khớp nhau — nếu không = SCHEMA DRIFT = Google penalty
+━━━ SEO, SCHEMA & GEO 2026 VALIDATION CHECKLIST ━━━
+[ ] `npm run build && npm run healthcheck` -> ✅ 10/10 PASS?
+[ ] 100% JSON-LD trên cả 29 trang công khai pass `JSON.parse()`?
+[ ] Không còn `SearchAction`, domain `auto28.vn`, tọa độ cũ `10.8495`, hay SĐT thiếu `+84` trong Schema?
+[ ] `WebSite.name`, `og:site_name`, `application-name`, Breadcrumb #1 = "Auto 28" và `og:locale` = "vi_VN"?
+[ ] Mỗi trang (kể cả 12 `dinh-gia-*.html`) có Breadcrumb `@id` độc bản khớp canonical?
+[ ] `ItemList` sinh động từ `cars_data.js`, bỏ `offers`/`price` khi `sale_price === 0`, 0 Microdata `Car` lỗi?
+[ ] 100% `FAQPage` JSON-LD khớp nguyên văn (verbatim) với HTML hiển thị trên trang?
+[ ] `og:image` dùng `og-banner.jpg` (1024×380) hoặc đúng ảnh dòng xe, `logo` dùng `logo.jpg` (512×512)?
+[ ] Toàn bộ `<title>` ≤ 60 ký tự, `<meta description>` ≤ 160 ký tự, mỗi trang có đúng 1 `<main>` & 1 `<h1>`, không nhảy cấp Heading?
+[ ] 0 link nội bộ `<a href>` còn `.html` hay `?filter=`; 6 alias trong `vercel.json` là 301 permanent?
+[ ] `sitemap.xml` có đúng 29 URL khớp canonical (không có `/auto28-studio`), đồng bộ `llms.txt` & `llms-full.txt`?
+[ ] `robots.txt` mở cho AI Search Bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`) & không chặn trang `noindex`?
+[ ] Trang dòng xe 0 xe có `#cars-empty-state` tĩnh (chống Soft 404)?
+[ ] Sau deploy Vercel: `curl -sL https://www.auto28.com.vn/vf8 | grep -E '<title>|canonical|og:image'` trả về đúng VF 8?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
 ---
 
 ## 8. REFERENCES
 
-- [Google Search Central — Structured Data](https://developers.google.com/search/docs/appearance/structured-data)
-- [Schema.org — Vehicle](https://schema.org/Vehicle)
-- [Schema.org — AutoDealer](https://schema.org/AutoDealer)
-- [Google Rich Results Test](https://search.google.com/test/rich-results)
-- [Schema Validator](https://validator.schema.org/)
-- [Google AI Overview — How to appear](https://developers.google.com/search/docs/appearance/ai-overviews)
-- [E-E-A-T Guidelines](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
-- [GEO Research — Princeton/Georgia Tech 2024](https://arxiv.org/abs/2311.09735)
+- [Google Search Central — Structured Data Updates & Simplifying Search Results (2025–2026)](https://developers.google.com/search/docs/appearance/structured-data)
+- [Google Search Central — AI Features & Your Website (AI Overviews / AI Mode)](https://developers.google.com/search/docs/appearance/ai-features)
+- [Google Search Central — Sitelinks & Site Names](https://developers.google.com/search/docs/appearance/site-names)
+- [Schema.org — AutoDealer, Car & ItemList](https://schema.org/AutoDealer)
+- [Web.dev — Core Web Vitals, LoAF API & Speculation Rules API](https://web.dev/articles/vitals)
+- [llms.txt Proposal Specification](https://llmstxt.org/)
+- [IndexNow Protocol](https://www.indexnow.org/)
+- [Google Rich Results Test](https://search.google.com/test/rich-results) | [Schema Validator](https://validator.schema.org/)

@@ -179,7 +179,8 @@
                             params.set('km', currentKm);
                         }
                         const queryString = params.toString() ? `?${params.toString()}` : '';
-                        window.location.href = `./${targetFile}${queryString}`;
+                        const targetUrl = window.location.protocol === 'file:' ? `./${targetFile}${queryString}` : `/${targetSlug}${queryString}`;
+                        window.location.href = targetUrl;
                     }
                 }
             });
@@ -310,33 +311,18 @@
                 }
 
                 if (response.ok) {
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'generate_lead', {
-                            'event_category': 'Conversion',
-                            'event_label': 'Form Định Giá Thu Mua Hero',
-                            'car_model': modelName,
-                            'car_year': year,
-                            'car_km': km
-                        });
-                        gtag('event', 'conversion', {
-                            'send_to': 'AW-18153153954',
-                            'value': 1.0,
-                            'currency': 'VND'
-                        });
-                    }
-
-                    // 📊 3. Chuẩn hóa sự kiện DataLayer CRO 2026 & SHA-256 Hashed Event Tracking
+                    // 📊 3. Chuẩn hóa sự kiện DataLayer CRO 2026 & SHA-256 Hashed Event Tracking (GA4/Ads quản lý tập trung qua GTM)
                     if (window.Auto28Tracking && typeof window.Auto28Tracking.dispatchLeadTracking === 'function') {
                         window.Auto28Tracking.dispatchLeadTracking({
-                            phone: cleanPhone,
+                            phone: phone,
                             carName: modelName,
                             formId: 'sell-pricing-form',
                             formType: 'ai_valuation_lead',
                             leadType: 'Dinh_Gia_Thu_Mua_Xe',
-                            value: estimatedPrice || 0
+                            value: 0
                         });
                     } else {
-                        // Fallback tracking
+                        // Fallback tracking (Zero Plaintext PII)
                         window.dataLayer = window.dataLayer || [];
                         const eventId = 'val_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
                         window.dataLayer.push({
@@ -348,7 +334,6 @@
                             'car_year': year,
                             'car_km': km,
                             'estimated_price': estimatedPrice,
-                            'phone': cleanPhone,
                             'timestamp': new Date().toISOString()
                         });
 
@@ -359,8 +344,8 @@
                             'car_model': modelName
                         });
 
-                        if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: modelName }, { eventID: eventId });
-                        if (typeof ttq === 'function') ttq.track('CompleteRegistration', { content_name: modelName }, { event_id: eventId });
+                        if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: modelName, value: 0, currency: 'VND' }, { eventID: eventId });
+                        if (window.ttq && typeof window.ttq.track === 'function') window.ttq.track('CompleteRegistration', { content_name: modelName, value: 0, currency: 'VND' }, { event_id: eventId });
                     }
 
                     if (ctaBtn) {
