@@ -17,7 +17,8 @@
     { "source": "/studio", "destination": "/auto28-studio", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/metrics/:path*", "destination": "https://gtm-ppkrwbpc.fps.goog/:path*" },
+    { "source": "/metrics", "destination": "https://gtm-ppkrwbpc.fps.goog/metrics/" },
+    { "source": "/metrics/:path*", "destination": "https://gtm-ppkrwbpc.fps.goog/metrics/:path*" },
     { "source": "/dinh-gia-ban-xe", "destination": "/dinh-gia-ban-xe.html" },
     { "source": "/huong-dan-phap-ly", "destination": "/huong-dan-phap-ly.html" },
     { "source": "/huong-dan-mua-xe-dien", "destination": "/huong-dan-mua-xe-dien.html" },

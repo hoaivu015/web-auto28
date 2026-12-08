@@ -235,7 +235,18 @@ async function postJsonWithTimeout(url, headers, body, fetchImpl) {
       signal: controller.signal
     });
     const text = await res.text().catch(() => '');
-    return { ok: res.ok, status: res.status, detail: res.ok ? 'sent' : text.slice(0, 200) };
+    let parsed = null;
+    try { parsed = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) {
+      return { ok: false, status: res.status, detail: (parsed && parsed.error && parsed.error.message) ? String(parsed.error.message).slice(0, 200) : text.slice(0, 200) };
+    }
+    if (parsed && typeof parsed.code === 'number' && parsed.code !== 0) {
+      return { ok: false, status: res.status, code: parsed.code, detail: String(parsed.message || text).slice(0, 200) };
+    }
+    if (parsed && parsed.error) {
+      return { ok: false, status: res.status, detail: String(parsed.error.message || text).slice(0, 200) };
+    }
+    return { ok: true, status: res.status, detail: 'sent' };
   } catch (err) {
     return { ok: false, status: 0, detail: err && err.name === 'AbortError' ? 'timeout' : 'network_error' };
   } finally {

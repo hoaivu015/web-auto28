@@ -24,3 +24,11 @@
 - Wrong fix tried: Tin tưởng kết quả healthcheck 10/10 PASS và cho rằng giao diện đã đồng bộ mà không kiểm tra thực tế trên rendered layout.
 - Correct fix: Đồng bộ khối về Light Bento Card (`rgba(255,255,255,0.88)`, `backdrop-blur: 24px`, `border: 1px solid #E1E9F6`, `border-radius: 32px`, text `#020B14` và `#1E293B`).
 - Rule added: Luôn kiểm tra giao thoa giữa Background inline/class với CSS variable Text color để tránh nghịch đảo tương phản (Inverted Contrast Fail).
+
+
+## [2026-12-08] — Cắt mất tiền tố `/metrics` khi cấu hình rewrite Google Tag Gateway (`fps.goog`) trên Vercel
+- Symptom: Trên `https://www.auto28.com.vn`, `GET /metrics/healthy` trả `"Measurement path is empty."`, GTM tự tải GA4 từ `https://www.auto28.com.vn/?id=G-PM7K9CB73D` (`text/html`), Chrome báo lỗi MIME khiến GA4 (`G-PM7K9CB73D`) không gửi được `g/collect`, và GTM Admin báo `www.auto28.com.vn: Chưa bắt đầu`.
+- Root Cause: Dòng rewrite trong `vercel.json` viết `{ "source": "/metrics/:path*", "destination": "https://gtm-ppkrwbpc.fps.goog/:path*" }` đã tước mất tiền tố `/metrics` khi chuyển tiếp sang máy chủ Google `fps.goog`. Google Tag Gateway yêu cầu đích đến phải giữ nguyên measurement path (`/metrics/:path*`).
+- Wrong fix tried: Dùng đích `https://gtm-ppkrwbpc.fps.goog/:path*` mà không test trực tiếp `GET /metrics/healthy` và console live sau khi deploy.
+- Correct fix: Giữ nguyên tiền tố `/metrics` ở cả 2 rule trong `vercel.json`: `/metrics` → `https://gtm-ppkrwbpc.fps.goog/metrics/` và `/metrics/:path*` → `https://gtm-ppkrwbpc.fps.goog/metrics/:path*`, kiểm chứng trực tiếp `/metrics/healthy` trả `"ok"` và `/metrics/gtm.js` trả `396.9 KB` (`application/javascript`).
+- Rule added: Mọi thay đổi Google Tag Gateway PHẢI kiểm chứng live `GET /metrics/healthy === "ok"` và xác nhận không có lỗi MIME `/?id=G-...` trên trình duyệt.

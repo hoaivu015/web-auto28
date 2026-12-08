@@ -1,7 +1,7 @@
 /**
  * 📡 AUTO 28 - ENTERPRISE SERVER-SIDE TRACKING & ATTRIBUTION PIPELINE (2026 TIER-1)
  * Standard: Event ID Deduplication, Cross-Platform SHA-256 E.164/Meta Hashing, TikTok EAPI 2.0 & sGTM Hybrid Support
- * Version: 2.4.0
+ * Version: 2.4.1
  */
 
 (function (window) {
@@ -225,12 +225,14 @@
 
         if (typeof window.fetch === 'function') {
             try {
-                window.fetch(endpoint, {
+                Promise.resolve(window.fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: bodyStr,
                     keepalive: true,
                     credentials: 'same-origin'
+                })).then(function (res) {
+                    return res && typeof res.text === 'function' ? res.text() : null;
                 }).catch(function () {});
                 return true;
             } catch (e) {}

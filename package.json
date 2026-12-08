@@ -1,6 +1,6 @@
 {
   "name": "auto28-landing-page",
-  "version": "2.7.5",
+  "version": "2.7.6",
   "description": "Auto 28 Standalone Landing Page",
   "main": "server.js",
   "scripts": {
