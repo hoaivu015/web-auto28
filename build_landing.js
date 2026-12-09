@@ -1,5 +1,15 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+
+function getCarsDataHash() {
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, 'cars_data.js'), 'utf8');
+    return crypto.createHash('sha256').update(raw).digest('hex').slice(0, 8);
+  } catch (e) {
+    return '2.8.1';
+  }
+}
 
 const SEO_ROUTES_CONFIG = {
   'lux-a': {
@@ -262,8 +272,10 @@ function buildSsrCarsGridHtml(modelSlug) {
     const carsDataRaw = fs.readFileSync(path.join(__dirname, 'cars_data.js'), 'utf8');
     const jsonMatch = carsDataRaw.match(/window\.staticCarsData\s*=\s*(\[[\s\S]*\]);?/);
     if (!jsonMatch) return null;
-    const vehicles = JSON.parse(jsonMatch[1].replace(/;\s*$/, ''));
-    if (!Array.isArray(vehicles) || !vehicles.length) return null;
+    const rawVehicles = JSON.parse(jsonMatch[1].replace(/;\s*$/, ''));
+    if (!Array.isArray(rawVehicles)) return null;
+    const vehicles = rawVehicles.filter(car => car && car.status !== 'SOLD');
+    if (!vehicles.length) return { html: '', matchCount: 0, vehicles: [] };
 
     const icoOdo = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
     const icoColor = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -340,6 +352,7 @@ function buildSsrCarsGridHtml(modelSlug) {
 function generateShowroomHtml(modelSlug) {
   const rootDir = __dirname;
   const compDir = path.join(rootDir, 'src', 'components');
+  const carsDataHash = getCarsDataHash();
   const routeMeta = (modelSlug && SEO_ROUTES_CONFIG[modelSlug]) ? SEO_ROUTES_CONFIG[modelSlug] : null;
   const pageTitle = routeMeta ? routeMeta.pageTitle : 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM';
   const metaDesc = routeMeta ? routeMeta.metaDesc : 'Auto 28 chuyên mua bán & định giá xe VinFast lướt uy tín tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, đo pin SOH thực tế, giao xe 24h.';
@@ -439,8 +452,8 @@ ${ogImageDimensionsMeta}
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
-    <link rel="preload" as="script" href="./cars_data.js?v=2.8.0">
-    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.0">
+    <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
+    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.1">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
     <link rel="preload" as="style" href="./style.css?v=2.8.0">
     
@@ -682,7 +695,7 @@ ${ogImageDimensionsMeta}
               "name": "Xe VinFast lướt mua tại Auto 28 có được bảo hành chính hãng không?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Có. Toàn bộ xe VinFast lướt bán ra đều giữ nguyên chế độ bảo hành chính hãng từ 7 - 10 năm hoặc 160.000 - 200.000 km tại tất cả xưởng dịch vụ VinFast trên toàn quốc."
+                "text": "Có. Toàn bộ xe VinFast lướt sử dụng cá nhân bán ra đều tiếp nối chế độ bảo hành chính hãng trên Sổ bảo hành điện tử: bảo hành xe 7 - 10 năm (160.000 - 200.000 km) và bảo hành pin cao áp 8 - 10 năm tùy dòng xe (xe từng chạy dịch vụ thương mại áp dụng mốc 3 năm hoặc 100.000 km theo quy định hãng) tại tất cả xưởng dịch vụ VinFast trên toàn quốc."
               }
             },
             {
@@ -798,13 +811,13 @@ ${inventoryItemListJson}
     ${exitModalHtml}
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
-    <script src="./cars_data.js?v=2.8.0" defer></script>
+    <script src="./cars_data.js?v=${carsDataHash}" defer></script>
     <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
     <script src="./modules/ai-valuation.js?v=2.8.0" defer></script>
     <script src="./modules/car-filter.js?v=2.8.0" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
-    <script src="./modules/car-modal.js?v=2.8.0" defer></script>
+    <script src="./modules/car-modal.js?v=2.8.1" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

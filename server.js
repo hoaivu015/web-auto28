@@ -30,7 +30,7 @@ app.get('/main.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'main.js'));
 });
 app.get('/cars_data.js', (req, res) => {
-  res.setHeader('Cache-Control', dynamicStaticCache);
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'cars_data.js'));
 });
 app.get('/sw.js', (req, res) => {
@@ -104,6 +104,113 @@ app.get('/auto28-studio', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'auto28-studio.html'));
 });
+
+// Localhost-only Auto 28 Studio API (disabled in production, CSRF-checked)
+if (process.env.NODE_ENV !== 'production') {
+  const FORBIDDEN_BATTERY_REGEX = /Xe sở hữu pin|Mua đứt pin/i;
+
+  function requireLocalStudio(req, res, next) {
+    const host = (req.hostname || '').toLowerCase();
+    const remote = req.socket && req.socket.remoteAddress ? req.socket.remoteAddress : '';
+    const origin = req.headers.origin || '';
+    const isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+    const isLocalIp = remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1';
+    const isOriginOk = !origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+    if (!isLocalHost || !isLocalIp || !isOriginOk) {
+      return res.status(403).json({ ok: false, error: 'Forbidden: localhost only' });
+    }
+    return next();
+  }
+
+  function readCarsDataFromDisk() {
+    const raw = fs.readFileSync(path.join(__dirname, 'cars_data.js'), 'utf8');
+    const match = raw.match(/window\.staticCarsData\s*=\s*(\[[\s\S]*\]);?/);
+    if (!match) throw new Error('Không đọc được mảng window.staticCarsData trong cars_data.js');
+    return JSON.parse(match[1].replace(/;\s*$/, ''));
+  }
+
+  app.get('/api/local/health', requireLocalStudio, (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ ok: true, mode: 'local-studio' });
+  });
+
+  app.get('/api/local/cars', requireLocalStudio, (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const cars = readCarsDataFromDisk();
+      res.json({ ok: true, cars });
+    } catch (err) {
+      res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
+  app.post('/api/local/save-cars', requireLocalStudio, express.json({ limit: '5mb' }), (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const cars = req.body && Array.isArray(req.body.cars) ? req.body.cars : null;
+      if (!cars || cars.length === 0) {
+        return res.status(400).json({ ok: false, error: 'Danh sách xe không hợp lệ hoặc đang rỗng.' });
+      }
+
+      const normalized = cars.map((car, idx) => {
+        const name = String(car && car.name || '').trim();
+        const imageUrl = String(car && car.image_url || '').trim();
+        if (!name || !imageUrl) {
+          throw new Error(`Xe vị trí #${idx + 1} bị thiếu tên xe hoặc ảnh đại diện.`);
+        }
+        const entry = {
+          id: Number(car.id) || (Date.now() + idx),
+          name,
+          year: parseInt(car.year, 10) || new Date().getFullYear(),
+          odo: Math.max(0, parseInt(car.odo, 10) || 0),
+          color: String(car.color || '').trim(),
+          battery_type: String(car.battery_type || '').trim(),
+          sale_price: Math.max(0, parseInt(car.sale_price, 10) || 0),
+          status: car.status === 'SOLD' ? 'SOLD' : 'IN_STOCK',
+          image_url: imageUrl,
+          notes: String(car.notes || '').trim(),
+          detail_images_list: String(car.detail_images_list || '').trim()
+        };
+        if (car.image_position && String(car.image_position).trim()) {
+          entry.image_position = String(car.image_position).trim();
+        }
+        return entry;
+      });
+
+      const fileContent = `window.staticCarsData = ${JSON.stringify(normalized, null, 2)};\n`;
+      if (FORBIDDEN_BATTERY_REGEX.test(fileContent)) {
+        return res.status(400).json({ ok: false, error: 'Vi phạm quy tắc thuật ngữ pin: chỉ dùng "Xe mua pin" hoặc "Xe thuê pin".' });
+      }
+
+      const carsFilePath = path.join(__dirname, 'cars_data.js');
+      const backupDir = path.join(__dirname, 'scratch', 'backups');
+      fs.mkdirSync(backupDir, { recursive: true });
+      if (fs.existsSync(carsFilePath)) {
+        fs.copyFileSync(carsFilePath, path.join(backupDir, 'cars_data.prev.js'));
+      }
+
+      fs.writeFileSync(carsFilePath, fileContent, 'utf8');
+
+      // Clear in-memory cache and rebuild index.html + 12 static model SEO pages
+      Object.keys(cachedShowroomByModel).forEach((k) => delete cachedShowroomByModel[k]);
+      delete require.cache[require.resolve('./build_landing.js')];
+      const { buildLandingPage } = require('./build_landing.js');
+      buildLandingPage();
+
+      const activeCars = normalized.filter((c) => c.status !== 'SOLD').length;
+      const soldCars = normalized.length - activeCars;
+      res.json({
+        ok: true,
+        totalCars: normalized.length,
+        activeCars,
+        soldCars,
+        builtPages: 13
+      });
+    } catch (err) {
+      res.status(400).json({ ok: false, error: err.message });
+    }
+  });
+}
 
 // Dynamic car pages routing -> Serve SEO-optimized Showroom HTML (200 OK with dedicated Title, Canonical & active filter)
 const carsList = ['vf3', 'vf5', 'vf6', 'vf7', 'vf8', 'vf9', 'vfe34', 'limo', 'mpv', 'lux-a', 'lux-sa', 'fadil'];

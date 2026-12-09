@@ -4,277 +4,369 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Auto 28 Studio - Quản Lý Kho Xe & Tinh Chỉnh Giao Diện</title>
+    <title>Auto 28 Studio v2 - Quản Lý Kho Xe Nhanh</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     <link rel="stylesheet" href="./style.css">
     <style>
-        /* Modern Neural Expressive 2.0 Studio Design */
         body.studio-body {
-            background-color: #F8FAFC;
+            background-color: #F3F6FC;
             color: #0F172A;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
             margin: 0;
             padding: 0;
             min-height: 100vh;
         }
-
         .studio-navbar {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #E1E9F6;
             position: sticky;
             top: 0;
             z-index: 100;
-            padding: 0.875rem 2rem;
+            padding: 0.75rem 1.5rem;
         }
-
         .studio-nav-inner {
-            max-width: 1320px;
+            max-width: 1380px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
-
         .studio-brand {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.65rem;
             text-decoration: none;
         }
-
         .studio-logo-text {
-            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 900;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             letter-spacing: -0.03em;
             color: #0F172A;
         }
-
         .studio-badge {
-            background: linear-gradient(135deg, #2563EB, #1D4ED8);
-            color: white;
-            font-size: 0.6875rem;
+            background: linear-gradient(135deg, #2563EB, #4F46E5);
+            color: #fff;
+            font-size: 0.68rem;
             font-weight: 800;
-            padding: 0.2rem 0.6rem;
+            padding: 0.22rem 0.65rem;
             border-radius: 9999px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
         }
-
-        .studio-container {
-            max-width: 1320px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
+        .mode-pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
         }
-
-        .studio-grid {
-            display: grid;
-            grid-template-columns: 460px 1fr;
-            gap: 2rem;
-        }
-
-        @media (max-width: 1024px) {
-            .studio-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .studio-panel {
-            background: #FFFFFF;
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 1.5rem;
-            padding: 1.75rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-        }
-
-        .panel-title {
-            font-size: 1.125rem;
-            font-weight: 800;
-            color: #0F172A;
-            margin-bottom: 1.25rem;
+        .mode-pill.local { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+        .mode-pill.dirty { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+        .studio-nav-actions {
             display: flex;
             align-items: center;
-            gap: 0.625rem;
+            gap: 0.6rem;
+            flex-wrap: wrap;
         }
-
-        .form-group {
-            margin-bottom: 1.125rem;
+        .studio-container {
+            max-width: 1380px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.25rem;
         }
-
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        @media (max-width: 1080px) {
+            .studio-grid { grid-template-columns: 1fr; }
+        }
+        .studio-panel {
+            background: #FFFFFF;
+            border: 1px solid #E1E9F6;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        }
+        .panel-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .preset-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+        .btn-preset {
+            padding: 0.35rem 0.65rem;
+            border-radius: 9999px;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-preset:hover, .btn-preset.active {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #fff;
+        }
+        .form-group { margin-bottom: 0.95rem; }
         .form-label {
-            display: block;
-            font-size: 0.8125rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #475569;
-            margin-bottom: 0.375rem;
+            margin-bottom: 0.32rem;
         }
-
+        .form-hint { font-size: 0.72rem; font-weight: 500; color: #64748B; }
         .form-control {
             width: 100%;
-            padding: 0.75rem 1rem;
+            padding: 0.65rem 0.9rem;
             background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            border: 1px solid #CBD5E1;
             border-radius: 0.75rem;
             color: #0F172A;
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             font-weight: 500;
             box-sizing: border-box;
             font-family: inherit;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
-
         .form-control:focus {
             outline: none;
             background: #FFFFFF;
             border-color: #2563EB;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
-
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            gap: 0.75rem;
         }
-
-        /* Modern Pos Controls */
-        .pos-card-box {
-            background: #F1F5F9;
+        .pos-card-box, .upload-box {
+            background: #F8FAFC;
             border: 1px solid #E2E8F0;
             border-radius: 1rem;
-            padding: 1rem;
-            margin-bottom: 1.25rem;
+            padding: 0.85rem;
+            margin-bottom: 0.95rem;
         }
-
+        .upload-dropzone {
+            border: 2px dashed #93C5FD;
+            background: #EFF6FF;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-size: 0.8rem;
+            color: #1E40AF;
+            font-weight: 600;
+        }
+        .upload-dropzone.dragover {
+            background: #DBEAFE;
+            border-color: #2563EB;
+        }
+        .upload-preset-row {
+            display: none;
+            gap: 0.5rem;
+            margin-top: 0.65rem;
+        }
+        .upload-preset-row.open { display: flex; }
         .pos-grid-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.625rem;
-            margin-top: 0.75rem;
+            gap: 0.45rem;
+            margin-top: 0.55rem;
         }
-
         .btn-pos-item {
-            padding: 0.625rem 0.5rem;
+            padding: 0.45rem 0.35rem;
             background: #FFFFFF;
             border: 1px solid #CBD5E1;
             color: #334155;
-            border-radius: 0.625rem;
+            border-radius: 0.55rem;
             cursor: pointer;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.25rem;
-            text-align: center;
+            gap: 0.1rem;
         }
-
-        .btn-pos-item:hover {
-            border-color: #2563EB;
-            color: #2563EB;
-            transform: translateY(-1px);
-        }
-
+        .btn-pos-item:hover { border-color: #2563EB; color: #2563EB; }
         .btn-pos-item.active {
             background: #2563EB;
             color: #FFFFFF;
             border-color: #2563EB;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
         }
-
-        /* Buttons */
-        .btn-studio {
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.875rem;
+        .gallery-thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+        .thumb-tile {
+            position: relative;
+            border-radius: 0.55rem;
+            overflow: hidden;
+            border: 2px solid #E2E8F0;
+            aspect-ratio: 4/3;
+            background: #E2E8F0;
+        }
+        .thumb-tile.is-cover { border-color: #2563EB; }
+        .thumb-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .thumb-actions {
+            position: absolute;
+            inset: auto 0 0 0;
+            display: flex;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.72);
+            padding: 2px 4px;
+        }
+        .thumb-actions button {
+            border: none;
+            background: transparent;
+            color: #fff;
+            font-size: 0.65rem;
             font-weight: 700;
-            font-size: 0.875rem;
+            cursor: pointer;
+            padding: 1px 3px;
+        }
+        .btn-studio {
+            padding: 0.65rem 1.1rem;
+            border-radius: 0.8rem;
+            font-weight: 700;
+            font-size: 0.82rem;
             cursor: pointer;
             border: none;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
+            text-decoration: none;
         }
-
-        .btn-studio-primary {
-            background: #0F172A;
-            color: white;
-        }
-
-        .btn-studio-primary:hover {
-            background: #1E293B;
-            transform: translateY(-1px);
-        }
-
-        .btn-studio-success {
-            background: #059669;
-            color: white;
-        }
-
-        .btn-studio-success:hover {
-            background: #047857;
-        }
-
-        .btn-studio-secondary {
-            background: #E2E8F0;
-            color: #334155;
-        }
-
-        .btn-studio-secondary:hover {
-            background: #CBD5E1;
-        }
-
-        /* Live Preview Area */
+        .btn-studio:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-studio-primary { background: #0F172A; color: #fff; }
+        .btn-studio-primary:hover:not(:disabled) { background: #1E293B; }
+        .btn-studio-blue { background: linear-gradient(135deg, #2563EB, #4F46E5); color: #fff; }
+        .btn-studio-blue:hover:not(:disabled) { filter: brightness(1.06); }
+        .btn-studio-success { background: #059669; color: #fff; }
+        .btn-studio-success:hover:not(:disabled) { background: #047857; }
+        .btn-studio-secondary { background: #E2E8F0; color: #1E293B; }
+        .btn-studio-secondary:hover:not(:disabled) { background: #CBD5E1; }
+        .btn-sm { padding: 0.36rem 0.6rem; font-size: 0.72rem; border-radius: 0.55rem; }
         .preview-wrapper-box {
             background: linear-gradient(135deg, #F8FAFC, #EDF2F7);
             border: 2px dashed #CBD5E1;
-            border-radius: 1.5rem;
-            padding: 2rem 1.5rem;
+            border-radius: 1.25rem;
+            padding: 1.5rem 1rem;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-
+        .inventory-toolbar {
+            display: grid;
+            grid-template-columns: 1fr 140px 130px;
+            gap: 0.55rem;
+            margin-bottom: 0.9rem;
+        }
+        @media (max-width: 640px) {
+            .inventory-toolbar { grid-template-columns: 1fr; }
+        }
         .car-list-scroll {
             display: flex;
             flex-direction: column;
-            gap: 0.875rem;
-            max-height: 520px;
+            gap: 0.65rem;
+            max-height: 580px;
             overflow-y: auto;
-            padding-right: 0.5rem;
+            padding-right: 0.25rem;
         }
-
         .car-row-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.75rem;
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
-            padding: 0.875rem 1.125rem;
-            border-radius: 1rem;
-            transition: all 0.2s ease;
+            padding: 0.75rem 0.9rem;
+            border-radius: 0.95rem;
+            transition: all 0.16s ease;
+            flex-wrap: wrap;
         }
-
         .car-row-card:hover {
             background: #FFFFFF;
             border-color: #2563EB;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
         }
-
+        .car-row-card.is-sold {
+            opacity: 0.68;
+            background: #F1F5F9;
+            border-style: dashed;
+        }
         .car-thumb-img {
-            width: 64px;
-            height: 42px;
+            width: 68px;
+            height: 46px;
             border-radius: 0.5rem;
             object-fit: cover;
             background: #CBD5E1;
+            flex-shrink: 0;
         }
-
-        /* Code Export Modal */
+        .sold-tag {
+            display: inline-block;
+            background: #FEE2E2;
+            color: #B91C1C;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            margin-left: 0.35rem;
+        }
+        .studio-toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #0F172A;
+            color: #fff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.28);
+            z-index: 10000;
+            max-width: 420px;
+            display: none;
+        }
+        .studio-toast.show { display: block; }
+        .studio-toast.success { background: #065F46; }
+        .studio-toast.error { background: #991B1B; }
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -286,25 +378,23 @@
             z-index: 9999;
             padding: 1.5rem;
         }
-
         .modal-card {
             background: #FFFFFF;
             border-radius: 1.5rem;
-            max-width: 800px;
+            max-width: 820px;
             width: 100%;
-            padding: 2rem;
+            padding: 1.75rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
-
         textarea.code-area {
             width: 100%;
             height: 320px;
             background: #0F172A;
             color: #38BDF8;
             font-family: monospace;
-            font-size: 0.8125rem;
-            padding: 1.25rem;
-            border-radius: 0.875rem;
+            font-size: 0.8rem;
+            padding: 1rem;
+            border-radius: 0.85rem;
             border: none;
             box-sizing: border-box;
             resize: vertical;
@@ -312,159 +402,221 @@
     </style>
 </head>
 <body class="studio-body">
-    <!-- Navbar Studio -->
     <nav class="studio-navbar">
         <div class="studio-nav-inner">
             <a href="/" class="studio-brand">
                 <span class="studio-logo-text">AUTO 28</span>
-                <span class="studio-badge">Studio Online</span>
+                <span class="studio-badge">Studio v2</span>
+                <span id="studio-mode-pill" class="mode-pill">Đang kiểm tra chế độ...</span>
+                <span id="unsaved-pill" class="mode-pill dirty" style="display: none;">● Có thay đổi chưa lưu</span>
             </a>
-            <div style="display: flex; gap: 1rem;">
-                <a href="/" target="_blank" class="btn-studio btn-studio-secondary">🌐 Xem Trang Web Thực Tế</a>
-                <button id="btn-export-code" class="btn-studio btn-studio-success">💾 Xuất Mã cars_data.js Mới</button>
+            <div class="studio-nav-actions">
+                <a href="/" target="_blank" class="btn-studio btn-studio-secondary">🌐 Xem Web</a>
+                <button type="button" id="btn-save-disk" class="btn-studio btn-studio-blue" style="display: none;">🚀 Lưu &amp; Build Tự Động</button>
+                <button type="button" id="btn-export-code" class="btn-studio btn-studio-success">💾 Xuất Mã cars_data.js</button>
             </div>
         </div>
     </nav>
 
-    <!-- Container -->
     <div class="studio-container">
         <div class="studio-grid">
             <!-- Left Form Panel -->
             <div class="studio-panel">
                 <div class="panel-title">
-                    ✏ <span id="form-mode-title">Thêm Xe Mới Vào Kho</span>
+                    <span>✏ <span id="form-mode-title">Thêm Xe Mới Vào Kho</span></span>
+                    <button type="button" id="btn-reset-form-top" class="btn-studio btn-studio-secondary btn-sm">+ Xe Mới</button>
                 </div>
+
+                <!-- 12 Model Presets -->
+                <div class="form-label"><span>Chọn nhanh dòng xe (chuẩn bộ lọc &amp; SEO)</span></div>
+                <div class="preset-pills" id="model-presets">
+                    <button type="button" class="btn-preset" data-name="VinFast VF 3" data-gas="0">VF 3</button>
+                    <button type="button" class="btn-preset" data-name="VinFast VF 5 Plus" data-gas="0">VF 5</button>
+                    <button type="button" class="btn-preset" data-name="VinFast VF 6 Eco" data-gas="0">VF 6</button>
+                    <button type="button" class="btn-preset" data-name="VinFast VF 7 Plus" data-gas="0">VF 7</button>
+                    <button type="button" class="btn-preset" data-name="VinFast VF 8 Plus" data-gas="0">VF 8</button>
+                    <button type="button" class="btn-preset" data-name="VinFast VF 9 Plus" data-gas="0">VF 9</button>
+                    <button type="button" class="btn-preset" data-name="VinFast VF e34" data-gas="0">VF e34</button>
+                    <button type="button" class="btn-preset" data-name="VinFast LIMO" data-gas="0">LIMO</button>
+                    <button type="button" class="btn-preset" data-name="VinFast MPV 7" data-gas="0">MPV 7</button>
+                    <button type="button" class="btn-preset" data-name="VinFast LUX A Plus" data-gas="1">Lux A</button>
+                    <button type="button" class="btn-preset" data-name="VinFast LUX SA Plus" data-gas="1">Lux SA</button>
+                    <button type="button" class="btn-preset" data-name="VinFast Fadil" data-gas="1">Fadil</button>
+                </div>
+
                 <form id="car-form">
-                    <input type="hidden" id="car-id" value="">
+                    <input type="hidden" id="car-edit-index" value="">
+                    <input type="hidden" id="car-existing-id" value="">
 
                     <div class="form-group">
-                        <label class="form-label">Tên Dòng Xe VinFast *</label>
+                        <label class="form-label" for="car-name">Tên Dòng Xe VinFast * <span class="form-hint">Thêm bản Eco/Plus/Base nếu có</span></label>
                         <input type="text" id="car-name" class="form-control" placeholder="VD: VinFast VF 6 Plus" required>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Năm Sản Xuất</label>
-                            <input type="number" id="car-year" class="form-control" value="2024">
+                            <label class="form-label" for="car-year">Năm Sản Xuất</label>
+                            <input type="number" id="car-year" class="form-control" value="2025" min="2018" max="2030">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Số KM (ODO)</label>
-                            <input type="number" id="car-odo" class="form-control" placeholder="VD: 15000">
+                            <label class="form-label" for="car-odo">Số KM (ODO)</label>
+                            <input type="number" id="car-odo" class="form-control" placeholder="VD: 12000" min="0">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Màu Sắc</label>
+                            <label class="form-label" for="car-color">Màu Sắc</label>
                             <input type="text" id="car-color" class="form-control" placeholder="VD: Màu Trắng">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Trạng Thái Pin</label>
+                            <label class="form-label" for="car-battery">Hình Thức Pin / Động Cơ</label>
                             <select id="car-battery" class="form-control">
                                 <option value="Xe mua pin">Xe mua pin</option>
                                 <option value="Xe thuê pin">Xe thuê pin</option>
+                                <option value="">Xe xăng (Không có pin)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="car-price-million">Giá Bán (Triệu VNĐ) <span class="form-hint">0 = Liên hệ</span></label>
+                            <input type="number" id="car-price-million" class="form-control" value="0" min="0" step="1" placeholder="0 = Liên hệ, VD: 620">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="car-status">Trạng Thái Kho</label>
+                            <select id="car-status" class="form-control">
+                                <option value="IN_STOCK">🟢 Đang bán (Hiển thị)</option>
+                                <option value="SOLD">🔴 Đã bán (Ẩn khỏi web)</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Link Ảnh Đại Diện (Cloudinary / URL)</label>
-                        <input type="url" id="car-image-url" class="form-control" placeholder="https://res.cloudinary.com/..." required>
+                        <label class="form-label" for="car-notes">Phụ Kiện / Ghi Chú Xe</label>
+                        <input type="text" id="car-notes" class="form-control" placeholder="VD: Phim cách nhiệt 3M, lót sàn, camera hành trình...">
                     </div>
 
-                    <!-- Modern Interactive Object Position Controls -->
-                    <div class="pos-card-box">
-                        <label class="form-label" style="color: #2563EB; font-weight: 800;">🎯 Tinh Chỉnh Độ Cắt Ảnh (Object Position)</label>
-                        <input type="text" id="car-img-position" class="form-control" placeholder="center 30%" value="center 30%">
-                        
-                        <div class="pos-grid-buttons">
-                            <button type="button" class="btn-pos-item" onclick="setPos('center 15%')">
-                                <span>🔼 Cắt Sát Nóc</span>
-                                <small style="font-weight: normal; opacity: 0.8;">(15% - Nâng Cao)</small>
-                            </button>
-                            <button type="button" class="btn-pos-item" onclick="setPos('center 25%')">
-                                <span>🎯 Cắt Phía Trên</span>
-                                <small style="font-weight: normal; opacity: 0.8;">(25% - Đẹp)</small>
-                            </button>
-                            <button type="button" class="btn-pos-item" onclick="setPos('center 35%')">
-                                <span>⚖️ Cân Bằng</span>
-                                <small style="font-weight: normal; opacity: 0.8;">(35% - Chuẩn)</small>
-                            </button>
-                            <button type="button" class="btn-pos-item" onclick="setPos('center 45%')">
-                                <span>🔻 Hạ Thấp</span>
-                                <small style="font-weight: normal; opacity: 0.8;">(45%)</small>
-                            </button>
-                            <button type="button" class="btn-pos-item" onclick="setPos('center 60%')">
-                                <span>🔽 Đẩy Đáy Xe</span>
-                                <small style="font-weight: normal; opacity: 0.8;">(60% - Chụp cao)</small>
-                            </button>
-                            <button type="button" class="btn-pos-item" onclick="setPos('center 75%')">
-                                <span>⏹ Giữ Nguyên Tâm</span>
-                                <small style="font-weight: normal; opacity: 0.8;">(75% - Chụp cận)</small>
-                            </button>
+                    <!-- Cloudinary Upload Box -->
+                    <div class="upload-box">
+                        <div class="form-label" style="margin-bottom: 0.45rem;">
+                            <span style="color: #1E40AF;">☁️ Upload Ảnh Nhanh Lên Cloudinary (dvh4hnwsy)</span>
+                            <button type="button" id="btn-toggle-preset" class="btn-studio btn-studio-secondary btn-sm" style="padding: 0.2rem 0.5rem;">⚙️ Preset</button>
+                        </div>
+                        <div id="cloudinary-dropzone" class="upload-dropzone">
+                            <div>📤 Kéo-thả hoặc bấm chọn nhiều ảnh xe để upload thẳng lên Cloudinary</div>
+                            <small id="upload-status-text" style="display: block; margin-top: 0.25rem; font-weight: 500; color: #475569;">Hỗ trợ JPG/PNG/WebP · Tự gán ảnh đầu làm ảnh bìa</small>
+                            <input type="file" id="cloudinary-file-input" accept="image/*" multiple style="display: none;">
+                        </div>
+                        <div id="cloudinary-preset-row" class="upload-preset-row">
+                            <input type="text" id="cloudinary-preset-input" class="form-control" placeholder="Nhập Unsigned Upload Preset (Cloudinary)">
+                            <button type="button" id="btn-save-preset" class="btn-studio btn-studio-primary btn-sm">Lưu</button>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Danh Sách Link Ảnh Chi Tiết (Phân cách bằng dấu phẩy)</label>
-                        <textarea id="car-detail-images" class="form-control" rows="3" placeholder="https://..., https://..."></textarea>
+                        <label class="form-label" for="car-image-url">Link Ảnh Đại Diện (Cloudinary / URL) *</label>
+                        <input type="url" id="car-image-url" class="form-control" placeholder="https://res.cloudinary.com/dvh4hnwsy/..." required>
                     </div>
 
-                    <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
-                        <button type="submit" class="btn-studio btn-studio-primary" style="flex: 1;">💾 Lưu Xe Vào Danh Sách</button>
+                    <div class="pos-card-box">
+                        <label class="form-label" for="car-img-position" style="color: #2563EB; font-weight: 800;">🎯 Căn Góc Cắt Ảnh Thẻ Xe (Object Position)</label>
+                        <input type="text" id="car-img-position" class="form-control" placeholder="center 50%" value="center 50%">
+                        <div class="pos-grid-buttons">
+                            <button type="button" class="btn-pos-item" data-pos="center 15%"><span>🔼 Nóc cao</span><small>15%</small></button>
+                            <button type="button" class="btn-pos-item" data-pos="center 25%"><span>🎯 Phía trên</span><small>25%</small></button>
+                            <button type="button" class="btn-pos-item" data-pos="center 35%"><span>⚖️ Cân trên</span><small>35%</small></button>
+                            <button type="button" class="btn-pos-item" data-pos="center 50%"><span>⏹ Giữa chuẩn</span><small>50%</small></button>
+                            <button type="button" class="btn-pos-item" data-pos="center 60%"><span>🔽 Đẩy đáy</span><small>60%</small></button>
+                            <button type="button" class="btn-pos-item" data-pos="center 75%"><span>📐 Chụp cận</span><small>75%</small></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="car-detail-images">Danh Sách Link Ảnh Chi Tiết <span class="form-hint">Mỗi dòng 1 link hoặc dấu phẩy</span></label>
+                        <textarea id="car-detail-images" class="form-control" rows="3" placeholder="Dán nhiều link ảnh cùng lúc (mỗi dòng 1 link hoặc cách nhau bởi dấu phẩy)..."></textarea>
+                        <div id="gallery-thumbs-grid" class="gallery-thumbs-grid"></div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.6rem; margin-top: 1.25rem; flex-wrap: wrap;">
+                        <button type="submit" id="btn-submit-car" class="btn-studio btn-studio-primary" style="flex: 1;">💾 Lưu Xe Vào Danh Sách</button>
+                        <button type="button" id="btn-submit-and-build" class="btn-studio btn-studio-blue" style="display: none;">🚀 Lưu &amp; Build Ngay</button>
                         <button type="button" id="btn-reset-form" class="btn-studio btn-studio-secondary">Đặt Lại</button>
                     </div>
                 </form>
             </div>
 
-            <!-- Right Live Preview & List Panel -->
-            <div style="display: flex; flex-direction: column; gap: 2rem;">
-                <!-- Live Preview Card -->
+            <!-- Right Panel: Live Preview + Inventory -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                 <div class="studio-panel">
                     <div class="panel-title">
-                        👁 Live Preview — Card Xe Chuẩn Giao Diện Auto 28
+                        <span>👁 Live Preview — Thẻ Xe Chuẩn Showroom Auto 28</span>
+                        <span id="preview-status-badge" style="font-size: 0.74rem; color: #059669; font-weight: 700;">🟢 Hiển thị công khai</span>
                     </div>
                     <div class="preview-wrapper-box">
                         <div style="width: 100%; max-width: 360px;">
-                            <article class="expressive-car-card">
+                            <article class="expressive-car-card" style="display: flex;">
                                 <div class="card-top">
                                     <div class="card-img-container">
-                                        <img id="preview-img" src="https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg" alt="Preview Car" class="card-img" style="object-position: center 30%;">
-                                        <span class="card-badge card-badge--right"><svg class="badge-icon" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>ĐÃ CHECK 176 HẠNG MỤC</span></span>
+                                        <img id="preview-img" src="https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg" alt="Preview Car" class="card-img" style="object-position: center 50%;">
+                                        <span class="card-badge card-badge--right"><span>ĐÃ CHECK 176 HẠNG MỤC</span></span>
                                     </div>
-                                    <div class="card-body">
-                                        <div class="card-meta-line">
-                                            <span class="meta-tag-blue" id="preview-type">⚡ XE ĐIỆN</span>
-                                            <span class="meta-tag-gray" id="preview-year">Đời 2024</span>
+                                    <div class="card-content-col">
+                                        <div class="card-body">
+                                            <div class="card-meta-line">
+                                                <span class="meta-tag-blue" id="preview-type">⚡ XE ĐIỆN</span>
+                                                <span class="meta-tag-gray" id="preview-year">Đời 2025</span>
+                                            </div>
+                                            <h3 class="card-title" id="preview-name">VinFast VF 5</h3>
+                                            <div class="spec-pills">
+                                                <span class="spec-pill" id="preview-odo">⏱ 25.000 km</span>
+                                                <span class="spec-pill" id="preview-color">🎯 Trắng</span>
+                                                <span class="spec-pill" id="preview-battery">🔋 Xe mua pin</span>
+                                            </div>
                                         </div>
-                                        <h3 class="card-title" id="preview-name">VinFast VF 5</h3>
-                                        <div class="spec-pills">
-                                            <span class="spec-pill" id="preview-odo">⏱ 25.000 km</span>
-                                            <span class="spec-pill" id="preview-color">🎯 Màu Trắng</span>
-                                            <span class="spec-pill" id="preview-battery">🔋 Xe mua pin</span>
+                                        <div class="card-bottom">
+                                            <div class="price-box">
+                                                <span class="price-label" id="preview-price-label">Liên hệ báo giá</span>
+                                                <span class="price-value" id="preview-price-value">Liên hệ</span>
+                                            </div>
+                                            <button type="button" class="btn-card-action">Xem Chi Tiết Xe</button>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="card-bottom">
-                                    <div class="price-box">
-                                        <span class="price-label">Liên hệ báo giá</span>
-                                        <span class="price-value">Liên hệ</span>
-                                    </div>
-                                    <button class="btn-card-action" style="padding: 0.5rem 1rem; border-radius: 9999px; background: #F1F5F9; border: 1px solid #E2E8F0; font-weight: 700; font-size: 0.75rem;">XEM CHI TIẾT XE</button>
                                 </div>
                             </article>
                         </div>
                     </div>
                 </div>
 
-                <!-- Cars Inventory List -->
                 <div class="studio-panel">
                     <div class="panel-title">
-                        🚗 Danh Sách Xe Kho Auto 28 (<span id="cars-count">0</span> xe)
+                        <span>🚗 Kho Xe Auto 28 (<span id="cars-active-count">0</span> đang bán · <span id="cars-sold-count">0</span> đã bán)</span>
                     </div>
-                    <div class="car-list-scroll" id="cars-list-container">
-                        <!-- Rendered dynamically -->
+                    <div class="inventory-toolbar">
+                        <input type="search" id="inventory-search" class="form-control" placeholder="🔍 Tìm tên xe, màu, năm, phụ kiện...">
+                        <select id="inventory-filter-model" class="form-control">
+                            <option value="all">Tất cả dòng xe</option>
+                            <option value="vf3">VF 3</option>
+                            <option value="vf5">VF 5</option>
+                            <option value="vf6">VF 6</option>
+                            <option value="vf7">VF 7</option>
+                            <option value="vf8">VF 8</option>
+                            <option value="vf9">VF 9</option>
+                            <option value="vfe34">VF e34</option>
+                            <option value="limo">LIMO</option>
+                            <option value="mpv">MPV 7</option>
+                            <option value="lux-a">Lux A</option>
+                            <option value="lux-sa">Lux SA</option>
+                            <option value="fadil">Fadil</option>
+                        </select>
+                        <select id="inventory-filter-status" class="form-control">
+                            <option value="all">Mọi trạng thái</option>
+                            <option value="IN_STOCK">🟢 Đang bán</option>
+                            <option value="SOLD">🔴 Đã bán</option>
+                        </select>
                     </div>
+                    <div class="car-list-scroll" id="cars-list-container"></div>
                 </div>
             </div>
         </div>
@@ -473,186 +625,559 @@
     <!-- Code Export Modal -->
     <div class="modal-backdrop" id="code-modal">
         <div class="modal-card">
-            <h3 style="margin-top: 0; color: #0F172A; font-size: 1.25rem;">💾 Nguồn Dữ Liệu cars_data.js Mới Cập Nhật</h3>
-            <p style="font-size: 0.875rem; color: #64748B;">Sao chép toàn bộ mã dưới đây và dán đè vào file <code>cars_data.js</code> để lưu vĩnh viễn:</p>
+            <h3 style="margin-top: 0; color: #0F172A; font-size: 1.2rem;">💾 Nguồn Dữ Liệu cars_data.js Mới</h3>
+            <p style="font-size: 0.85rem; color: #64748B;">Sao chép toàn bộ mã dưới đây và dán đè vào file <code>cars_data.js</code>, sau đó chạy <code>npm run check:inventory</code>:</p>
             <textarea class="code-area" id="code-textarea" readonly></textarea>
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
-                <button class="btn-studio btn-studio-primary" onclick="copyCode()">📋 Sao Chép Mã</button>
-                <button class="btn-studio btn-studio-secondary" onclick="closeModal()">Đóng Cửa Sổ</button>
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+                <button type="button" class="btn-studio btn-studio-primary" id="btn-copy-code">📋 Sao Chép Mã</button>
+                <button type="button" class="btn-studio btn-studio-secondary" id="btn-close-modal">Đóng</button>
             </div>
         </div>
     </div>
 
+    <div id="studio-toast" class="studio-toast"></div>
+
     <script src="./cars_data.js"></script>
     <script>
-        let currentCars = [...(window.staticCarsData || [])];
+        (function () {
+            'use strict';
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderCarsList();
-            setupFormListeners();
-        });
+            const CLOUDINARY_CLOUD = 'dvh4hnwsy';
+            const CLOUDINARY_PRESET_KEY = 'auto28_cloudinary_unsigned_preset';
+            const DEFAULT_PREVIEW_IMG = 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg';
 
-        function renderCarsList() {
-            const container = document.getElementById('cars-list-container');
-            document.getElementById('cars-count').innerText = currentCars.length;
-            container.innerHTML = '';
+            let currentCars = [...(window.staticCarsData || [])];
+            let isLocalServer = false;
+            let hasUnsavedChanges = false;
 
-            currentCars.forEach((car, index) => {
-                const item = document.createElement('div');
-                item.className = 'car-row-card';
-                item.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 1rem;">
-                        <img src="${car.image_url}" class="car-thumb-img" alt="${car.name}">
-                        <div>
-                            <div style="font-weight: 800; font-size: 0.9375rem; color: #0F172A;">${car.name} (${car.year || 2024})</div>
-                            <div style="font-size: 0.75rem; color: #64748B; margin-top: 0.15rem;">
-                                ${car.color || ''} • ${car.odo ? car.odo.toLocaleString('vi-VN') + ' km' : ''} • ${car.battery_type || ''}
-                                ${car.image_position ? ` • <span style="color:#2563EB; font-weight:600;">Pos: ${car.image_position}</span>` : ''}
+            const $ = (id) => document.getElementById(id);
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function showToast(msg, type = 'info') {
+                const toast = $('studio-toast');
+                toast.textContent = msg;
+                toast.className = 'studio-toast show ' + type;
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(() => toast.classList.remove('show'), 4200);
+            }
+
+            function setDirty(dirty) {
+                hasUnsavedChanges = dirty;
+                $('unsaved-pill').style.display = dirty ? 'inline-flex' : 'none';
+            }
+
+            function detectModelSlug(name) {
+                const n = String(name || '').toLowerCase();
+                if (n.includes('vf 3') || n.includes('vf3')) return 'vf3';
+                if (n.includes('vf 5') || n.includes('vf5')) return 'vf5';
+                if (n.includes('vf 6') || n.includes('vf6')) return 'vf6';
+                if (n.includes('vf 7') || n.includes('vf7')) return 'vf7';
+                if (n.includes('vf 8') || n.includes('vf8')) return 'vf8';
+                if (n.includes('vf 9') || n.includes('vf9')) return 'vf9';
+                if (n.includes('e34') || n.includes('vfe34')) return 'vfe34';
+                if (n.includes('limo')) return 'limo';
+                if (n.includes('mpv')) return 'mpv';
+                if (n.includes('lux sa') || n.includes('luxsa')) return 'lux-sa';
+                if (n.includes('lux a') || n.includes('luxa')) return 'lux-a';
+                if (n.includes('fadil')) return 'fadil';
+                return 'gas';
+            }
+
+            function isElectricModel(name) {
+                const n = String(name || '').toLowerCase();
+                return n.includes('vf') || n.includes('e34') || n.includes('điện') || n.includes('limo') || n.includes('mpv');
+            }
+
+            function formatPriceVnd(priceVnd) {
+                const m = priceVnd && priceVnd > 0 ? Math.round(priceVnd / 1000000) : 0;
+                if (m >= 1000) return (m / 1000).toFixed(2).replace('.00', '').replace(/0+$/, '') + ' Tỷ';
+                if (m > 0) return m + ' Triệu';
+                return 'Liên hệ';
+            }
+
+            function parseDetailImageUrls(raw) {
+                return String(raw || '')
+                    .split(/[\n,]+/)
+                    .map((s) => s.trim())
+                    .filter((s) => /^https?:\/\//i.test(s) || s.startsWith('./') || s.startsWith('/'));
+            }
+
+            async function detectLocalBackend() {
+                try {
+                    const res = await fetch('/api/local/health', { cache: 'no-store' });
+                    if (!res.ok) throw new Error('offline');
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        isLocalServer = true;
+                        $('studio-mode-pill').textContent = '🟢 Local Auto-Build Sẵn Sàng';
+                        $('studio-mode-pill').className = 'mode-pill local';
+                        $('btn-save-disk').style.display = 'inline-flex';
+                        $('btn-submit-and-build').style.display = 'inline-flex';
+                        const carsRes = await fetch('/api/local/cars', { cache: 'no-store' });
+                        if (carsRes.ok) {
+                            const carsPayload = await carsRes.json();
+                            if (carsPayload && Array.isArray(carsPayload.cars)) {
+                                currentCars = carsPayload.cars;
+                                renderCarsList();
+                            }
+                        }
+                        return;
+                    }
+                } catch (e) {
+                    // Fallback online mode
+                }
+                isLocalServer = false;
+                $('studio-mode-pill').textContent = '🌐 Chế Độ Online (Xuất Mã)';
+                $('studio-mode-pill').className = 'mode-pill';
+            }
+
+            async function saveAllToDiskAndBuild() {
+                if (!isLocalServer) {
+                    exportCode();
+                    return;
+                }
+                const btn = $('btn-save-disk');
+                const btn2 = $('btn-submit-and-build');
+                btn.disabled = true;
+                btn2.disabled = true;
+                const oldLabel = btn.textContent;
+                btn.textContent = '⏳ Đang lưu & build 13 trang...';
+                try {
+                    const res = await fetch('/api/local/save-cars', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ cars: currentCars })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.ok) {
+                        throw new Error(data.error || 'Lỗi lưu file cars_data.js');
+                    }
+                    setDirty(false);
+                    showToast(`✅ Đã lưu ${data.activeCars} xe đang bán (${data.soldCars} đã bán) & build ${data.builtPages} trang SEO! Sẵn sàng git push.`, 'success');
+                } catch (err) {
+                    showToast('❌ ' + err.message, 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn2.disabled = false;
+                    btn.textContent = oldLabel;
+                }
+            }
+
+            function renderGalleryThumbs() {
+                const grid = $('gallery-thumbs-grid');
+                const coverUrl = $('car-image-url').value.trim();
+                const urls = parseDetailImageUrls($('car-detail-images').value);
+                if (!urls.length) {
+                    grid.innerHTML = '';
+                    return;
+                }
+                grid.innerHTML = urls.map((url, idx) => {
+                    const isCover = url === coverUrl;
+                    return `
+                        <div class="thumb-tile ${isCover ? 'is-cover' : ''}">
+                            <img src="${escapeHtml(url)}" alt="Ảnh ${idx + 1}" loading="lazy">
+                            <div class="thumb-actions">
+                                <button type="button" data-thumb-cover="${idx}" title="Đặt làm ảnh bìa">${isCover ? '★ Bìa' : '☆ Bìa'}</button>
+                                <button type="button" data-thumb-del="${idx}" title="Xóa ảnh">✕</button>
                             </div>
                         </div>
-                    </div>
-                    <div style="display: flex; gap: 0.5rem;">
-                        <button class="btn-studio btn-studio-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem;" onclick="editCar(${index})">✏ Sửa & Căn Ảnh</button>
-                        <button class="btn-studio btn-studio-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem; color: #DC2626;" onclick="deleteCar(${index})">🗑 Xóa</button>
-                    </div>
-                `;
-                container.appendChild(item);
-            });
-        }
+                    `;
+                }).join('');
+            }
 
-        function setupFormListeners() {
-            const form = document.getElementById('car-form');
-            const inputs = ['car-name', 'car-year', 'car-odo', 'car-color', 'car-battery', 'car-image-url', 'car-img-position'];
+            function updatePreview() {
+                const name = $('car-name').value.trim() || 'VinFast VF 5';
+                const year = $('car-year').value || '2025';
+                const odo = parseInt($('car-odo').value, 10) || 0;
+                const colorRaw = $('car-color').value.trim() || 'Trắng';
+                const colorClean = colorRaw.replace(/^Màu\s+/i, '');
+                const isEV = isElectricModel(name);
+                const battSelect = $('car-battery').value;
+                const battLabel = isEV ? (battSelect === 'Xe thuê pin' ? 'Xe thuê pin' : 'Xe mua pin') : 'Xăng';
+                const priceM = Math.max(0, parseInt($('car-price-million').value, 10) || 0);
+                const status = $('car-status').value;
+                const imgUrl = $('car-image-url').value.trim() || DEFAULT_PREVIEW_IMG;
+                const imgPos = $('car-img-position').value.trim() || 'center 50%';
 
-            inputs.forEach(id => {
-                document.getElementById(id).addEventListener('input', updatePreview);
-            });
+                $('preview-type').textContent = isEV ? '⚡ XE ĐIỆN' : '⛽ XE XĂNG';
+                $('preview-year').textContent = 'Đời ' + year;
+                $('preview-name').textContent = name;
+                $('preview-odo').textContent = '⏱ ' + (odo > 0 ? odo.toLocaleString('vi-VN') + ' km' : 'Siêu lướt');
+                $('preview-color').textContent = '🎯 ' + colorClean;
+                $('preview-battery').textContent = (isEV ? '🔋 ' : '⛽ ') + battLabel;
+                $('preview-price-label').textContent = priceM > 0 ? 'Báo giá lăn bánh' : 'Liên hệ báo giá';
+                $('preview-price-value').textContent = formatPriceVnd(priceM * 1000000);
+                $('preview-status-badge').textContent = status === 'SOLD' ? '🔴 Đã bán (Sẽ ẩn khỏi web)' : '🟢 Hiển thị công khai';
+                $('preview-status-badge').style.color = status === 'SOLD' ? '#B91C1C' : '#059669';
 
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                saveCar();
-            });
+                const previewImg = $('preview-img');
+                previewImg.src = imgUrl;
+                previewImg.style.objectPosition = imgPos;
 
-            document.getElementById('btn-reset-form').addEventListener('click', resetForm);
-            document.getElementById('btn-export-code').addEventListener('click', exportCode);
-        }
+                document.querySelectorAll('.btn-pos-item').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.pos === imgPos);
+                });
+                renderGalleryThumbs();
+            }
 
-        function updatePreview() {
-            const name = document.getElementById('car-name').value || 'VinFast VF';
-            const year = document.getElementById('car-year').value || '2024';
-            const odo = document.getElementById('car-odo').value || '0';
-            const color = document.getElementById('car-color').value || 'Màu Trắng';
-            const battery = document.getElementById('car-battery').value || 'Xe mua pin';
-            const imgUrl = document.getElementById('car-image-url').value || 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg';
-            const imgPos = document.getElementById('car-img-position').value || 'center 30%';
+            function renderCarsList() {
+                const container = $('cars-list-container');
+                const query = $('inventory-search').value.trim().toLowerCase();
+                const filterModel = $('inventory-filter-model').value;
+                const filterStatus = $('inventory-filter-status').value;
 
-            document.getElementById('preview-name').innerText = name;
-            document.getElementById('preview-year').innerText = 'Đời ' + year;
-            document.getElementById('preview-odo').innerText = '⏱ ' + (parseInt(odo) || 0).toLocaleString('vi-VN') + ' km';
-            document.getElementById('preview-color').innerText = '🎯 ' + color;
-            document.getElementById('preview-battery').innerText = '🔋 ' + battery;
-            
-            const previewImg = document.getElementById('preview-img');
-            previewImg.src = imgUrl;
-            previewImg.style.objectPosition = imgPos;
+                const activeCount = currentCars.filter((c) => c.status !== 'SOLD').length;
+                const soldCount = currentCars.length - activeCount;
+                $('cars-active-count').textContent = activeCount;
+                $('cars-sold-count').textContent = soldCount;
 
-            // Update active state on position buttons
-            document.querySelectorAll('.btn-pos-item').forEach(btn => {
-                const text = btn.innerText;
-                if ((imgPos === 'center 15%' && text.includes('15%')) ||
-                    (imgPos === 'center 25%' && text.includes('25%')) ||
-                    (imgPos === 'center 35%' && text.includes('35%')) ||
-                    (imgPos === 'center 45%' && text.includes('45%')) ||
-                    (imgPos === 'center 60%' && text.includes('60%')) ||
-                    (imgPos === 'center 75%' && text.includes('75%'))) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
+                const indexed = currentCars.map((car, index) => ({ car, index }));
+                const filtered = indexed.filter(({ car }) => {
+                    const st = car.status === 'SOLD' ? 'SOLD' : 'IN_STOCK';
+                    if (filterStatus !== 'all' && st !== filterStatus) return false;
+                    if (filterModel !== 'all' && detectModelSlug(car.name) !== filterModel) return false;
+                    if (query) {
+                        const hay = `${car.name} ${car.year} ${car.color} ${car.notes || ''}`.toLowerCase();
+                        if (!hay.includes(query)) return false;
+                    }
+                    return true;
+                });
+
+                if (!filtered.length) {
+                    container.innerHTML = '<div style="text-align:center; padding:2rem; color:#64748B; font-size:0.85rem;">Không tìm thấy xe phù hợp bộ lọc.</div>';
+                    return;
                 }
-            });
-        }
 
-        function setPos(posValue) {
-            document.getElementById('car-img-position').value = posValue;
-            updatePreview();
-        }
+                container.innerHTML = filtered.map(({ car, index }) => {
+                    const isSold = car.status === 'SOLD';
+                    const isEV = isElectricModel(car.name);
+                    const battText = isEV ? (car.battery_type === 'Xe thuê pin' ? 'Xe thuê pin' : 'Xe mua pin') : 'Xe xăng';
+                    const priceText = formatPriceVnd(car.sale_price);
+                    return `
+                        <div class="car-row-card ${isSold ? 'is-sold' : ''}">
+                            <div style="display:flex; align-items:center; gap:0.75rem; min-width:220px; flex:1;">
+                                <img src="${escapeHtml(car.image_url)}" class="car-thumb-img" alt="${escapeHtml(car.name)}" loading="lazy" style="${car.image_position ? `object-position:${escapeHtml(car.image_position)};` : ''}">
+                                <div style="min-width:0;">
+                                    <div style="font-weight:800; font-size:0.9rem; color:#0F172A;">
+                                        ${escapeHtml(car.name)} (${escapeHtml(car.year || 2024)})
+                                        ${isSold ? '<span class="sold-tag">ĐÃ BÁN</span>' : ''}
+                                    </div>
+                                    <div style="font-size:0.73rem; color:#64748B; margin-top:0.15rem;">
+                                        ${escapeHtml(car.color || '')} • ${car.odo ? Number(car.odo).toLocaleString('vi-VN') + ' km' : 'Siêu lướt'} • ${escapeHtml(battText)} • <strong>${escapeHtml(priceText)}</strong>
+                                    </div>
+                                    ${car.notes ? `<div style="font-size:0.7rem; color:#2563EB; margin-top:0.12rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:340px;">🎁 ${escapeHtml(car.notes)}</div>` : ''}
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                                <button type="button" class="btn-studio btn-studio-secondary btn-sm" data-action="edit" data-index="${index}">✏ Sửa</button>
+                                <button type="button" class="btn-studio btn-studio-secondary btn-sm" data-action="clone" data-index="${index}" title="Nhân bản làm xe mới">📋 Nhân bản</button>
+                                <button type="button" class="btn-studio btn-studio-secondary btn-sm" data-action="toggle-sold" data-index="${index}">${isSold ? '🟢 Mở bán' : '🏷️ Đã bán'}</button>
+                                <button type="button" class="btn-studio btn-studio-secondary btn-sm" style="color:#DC2626;" data-action="delete" data-index="${index}" title="Xóa hẳn">🗑</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
-        function editCar(index) {
-            const car = currentCars[index];
-            document.getElementById('car-id').value = index;
-            document.getElementById('form-mode-title').innerText = '✏ Tinh Chỉnh Xe: ' + car.name;
-            
-            document.getElementById('car-name').value = car.name || '';
-            document.getElementById('car-year').value = car.year || 2024;
-            document.getElementById('car-odo').value = car.odo || 0;
-            document.getElementById('car-color').value = car.color || 'Màu Trắng';
-            document.getElementById('car-battery').value = car.battery_type || 'Xe mua pin';
-            document.getElementById('car-image-url').value = car.image_url || '';
-            document.getElementById('car-img-position').value = car.image_position || 'center 30%';
-            document.getElementById('car-detail-images').value = car.detail_images_list || '';
+            function loadCarIntoForm(index, isClone = false) {
+                const car = currentCars[index];
+                if (!car) return;
+                $('car-edit-index').value = isClone ? '' : String(index);
+                $('car-existing-id').value = isClone ? '' : String(car.id || '');
+                $('form-mode-title').textContent = isClone ? `📋 Nhân Bản Từ: ${car.name}` : `✏ Sửa Xe: ${car.name}`;
+                $('btn-submit-car').textContent = isClone ? '💾 Thêm Bản Nhân Bản' : '✅ Cập Nhật Xe Này';
 
-            updatePreview();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+                $('car-name').value = car.name || '';
+                $('car-year').value = car.year || 2025;
+                $('car-odo').value = car.odo || 0;
+                $('car-color').value = car.color || '';
+                const isEV = isElectricModel(car.name);
+                $('car-battery').value = isEV ? (car.battery_type === 'Xe thuê pin' ? 'Xe thuê pin' : 'Xe mua pin') : '';
+                $('car-price-million').value = car.sale_price && car.sale_price > 0 ? Math.round(car.sale_price / 1000000) : 0;
+                $('car-status').value = isClone ? 'IN_STOCK' : (car.status === 'SOLD' ? 'SOLD' : 'IN_STOCK');
+                $('car-notes').value = car.notes || '';
+                $('car-image-url').value = car.image_url || '';
+                $('car-img-position').value = car.image_position || 'center 50%';
+                $('car-detail-images').value = parseDetailImageUrls(car.detail_images_list).join('\n');
 
-        function deleteCar(index) {
-            if (confirm(`Bạn có chắc chắn muốn xóa xe "${currentCars[index].name}" khỏi danh sách?`)) {
-                currentCars.splice(index, 1);
+                updatePreview();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function resetForm() {
+                $('car-edit-index').value = '';
+                $('car-existing-id').value = '';
+                $('form-mode-title').textContent = 'Thêm Xe Mới Vào Kho';
+                $('btn-submit-car').textContent = '💾 Lưu Xe Vào Danh Sách';
+                $('car-form').reset();
+                $('car-year').value = new Date().getFullYear();
+                $('car-price-million').value = '0';
+                $('car-img-position').value = 'center 50%';
+                $('car-status').value = 'IN_STOCK';
+                document.querySelectorAll('.btn-preset').forEach((b) => b.classList.remove('active'));
+                updatePreview();
+            }
+
+            function buildCarObjectFromForm() {
+                const name = $('car-name').value.trim();
+                const detailUrls = parseDetailImageUrls($('car-detail-images').value);
+                let imageUrl = $('car-image-url').value.trim();
+                if (!imageUrl && detailUrls.length > 0) {
+                    imageUrl = detailUrls[0];
+                    $('car-image-url').value = imageUrl;
+                }
+                if (!name) throw new Error('Vui lòng nhập tên dòng xe VinFast!');
+                if (!imageUrl) throw new Error('Vui lòng nhập hoặc upload ít nhất 1 ảnh đại diện!');
+
+                const isEV = isElectricModel(name);
+                const batteryVal = isEV ? ($('car-battery').value === 'Xe thuê pin' ? 'Xe thuê pin' : 'Xe mua pin') : '';
+                const priceMillion = Math.max(0, parseInt($('car-price-million').value, 10) || 0);
+                const editIdx = $('car-edit-index').value;
+                const existingId = $('car-existing-id').value;
+
+                const carObj = {
+                    id: editIdx !== '' && existingId ? Number(existingId) : Date.now(),
+                    name,
+                    year: parseInt($('car-year').value, 10) || new Date().getFullYear(),
+                    odo: Math.max(0, parseInt($('car-odo').value, 10) || 0),
+                    color: $('car-color').value.trim() || 'Màu Trắng',
+                    battery_type: batteryVal,
+                    sale_price: priceMillion * 1000000,
+                    status: $('car-status').value === 'SOLD' ? 'SOLD' : 'IN_STOCK',
+                    image_url: imageUrl,
+                    image_position: $('car-img-position').value.trim() || 'center 50%',
+                    notes: $('car-notes').value.trim(),
+                    detail_images_list: detailUrls.join(', ')
+                };
+
+                return { editIdx, carObj };
+            }
+
+            function commitFormToList() {
+                const { editIdx, carObj } = buildCarObjectFromForm();
+                if (editIdx !== '') {
+                    currentCars[Number(editIdx)] = carObj;
+                    showToast(`✅ Đã cập nhật "${carObj.name}" trong danh sách.`, 'success');
+                } else {
+                    currentCars.unshift(carObj);
+                    showToast(`✅ Đã thêm "${carObj.name}" lên đầu kho xe!`, 'success');
+                }
+                setDirty(true);
                 renderCarsList();
-            }
-        }
-
-        function resetForm() {
-            document.getElementById('car-id').value = '';
-            document.getElementById('form-mode-title').innerText = 'Thêm Xe Mới Vào Kho';
-            document.getElementById('car-form').reset();
-            updatePreview();
-        }
-
-        function saveCar() {
-            const editId = document.getElementById('car-id').value;
-            const carObj = {
-                id: editId !== '' ? currentCars[editId].id : Date.now(),
-                name: document.getElementById('car-name').value,
-                year: parseInt(document.getElementById('car-year').value) || 2024,
-                odo: parseInt(document.getElementById('car-odo').value) || 0,
-                color: document.getElementById('car-color').value,
-                battery_type: document.getElementById('car-battery').value,
-                sale_price: 0,
-                status: "IN_STOCK",
-                image_url: document.getElementById('car-image-url').value,
-                image_position: document.getElementById('car-img-position').value || "center 30%",
-                notes: "",
-                detail_images_list: document.getElementById('car-detail-images').value
-            };
-
-            if (editId !== '') {
-                currentCars[editId] = carObj;
-            } else {
-                currentCars.unshift(carObj);
+                resetForm();
+                return true;
             }
 
-            renderCarsList();
-            resetForm();
-            alert('✅ Đã cập nhật xe thành công!');
-        }
+            async function uploadFilesToCloudinary(files) {
+                const fileList = Array.from(files || []).filter((f) => f.type.startsWith('image/'));
+                if (!fileList.length) return;
 
-        function exportCode() {
-            const code = 'window.staticCarsData = ' + JSON.stringify(currentCars, null, 2) + ';';
-            document.getElementById('code-textarea').value = code;
-            document.getElementById('code-modal').style.display = 'flex';
-        }
+                let preset = localStorage.getItem(CLOUDINARY_PRESET_KEY) || $('cloudinary-preset-input').value.trim();
+                if (!preset) {
+                    $('cloudinary-preset-row').classList.add('open');
+                    $('cloudinary-preset-input').focus();
+                    showToast('⚙️ Nhập Unsigned Upload Preset của Cloudinary (chỉ cần nhập 1 lần) trước khi upload!', 'error');
+                    return;
+                }
 
-        function closeModal() {
-            document.getElementById('code-modal').style.display = 'none';
-        }
+                const statusEl = $('upload-status-text');
+                const uploadedUrls = [];
+                for (let i = 0; i < fileList.length; i++) {
+                    statusEl.textContent = `⏳ Đang upload ảnh ${i + 1}/${fileList.length} lên Cloudinary...`;
+                    const fd = new FormData();
+                    fd.append('file', fileList[i]);
+                    fd.append('upload_preset', preset);
+                    fd.append('folder', 'inventory');
+                    try {
+                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+                            method: 'POST',
+                            body: fd
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.secure_url) {
+                            throw new Error((data.error && data.error.message) || 'Upload thất bại');
+                        }
+                        uploadedUrls.push(data.secure_url);
+                    } catch (err) {
+                        statusEl.textContent = '❌ Lỗi upload: ' + err.message;
+                        showToast('❌ Upload Cloudinary lỗi: ' + err.message, 'error');
+                        return;
+                    }
+                }
 
-        function copyCode() {
-            const textarea = document.getElementById('code-textarea');
-            textarea.select();
-            document.execCommand('copy');
-            alert('📋 Đã sao chép toàn bộ mã cars_data.js!');
-        }
+                if (uploadedUrls.length) {
+                    if (!$('car-image-url').value.trim()) {
+                        $('car-image-url').value = uploadedUrls[0];
+                    }
+                    const existing = parseDetailImageUrls($('car-detail-images').value);
+                    const merged = [...existing, ...uploadedUrls.filter((u) => !existing.includes(u))];
+                    $('car-detail-images').value = merged.join('\n');
+                    statusEl.textContent = `✅ Đã upload xong ${uploadedUrls.length} ảnh lên Cloudinary!`;
+                    updatePreview();
+                    showToast(`☁️ Đã upload thành công ${uploadedUrls.length} ảnh!`, 'success');
+                }
+            }
+
+            function exportCode() {
+                const code = 'window.staticCarsData = ' + JSON.stringify(currentCars, null, 2) + ';\n';
+                $('code-textarea').value = code;
+                $('code-modal').style.display = 'flex';
+            }
+
+            function setupEventListeners() {
+                // Model Presets
+                $('model-presets').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.btn-preset');
+                    if (!btn) return;
+                    document.querySelectorAll('.btn-preset').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    $('car-name').value = btn.dataset.name;
+                    $('car-battery').value = btn.dataset.gas === '1' ? '' : 'Xe mua pin';
+                    updatePreview();
+                });
+
+                // Live Preview bindings
+                ['car-name', 'car-year', 'car-odo', 'car-color', 'car-battery', 'car-price-million', 'car-status', 'car-image-url', 'car-img-position', 'car-detail-images'].forEach((id) => {
+                    $(id).addEventListener('input', updatePreview);
+                    $(id).addEventListener('change', updatePreview);
+                });
+
+                // Position buttons
+                document.querySelectorAll('.btn-pos-item').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        $('car-img-position').value = btn.dataset.pos;
+                        updatePreview();
+                    });
+                });
+
+                // Gallery thumbs interactions
+                $('gallery-thumbs-grid').addEventListener('click', (e) => {
+                    const coverBtn = e.target.closest('[data-thumb-cover]');
+                    const delBtn = e.target.closest('[data-thumb-del]');
+                    const urls = parseDetailImageUrls($('car-detail-images').value);
+                    if (coverBtn) {
+                        const idx = Number(coverBtn.dataset.thumbCover);
+                        if (urls[idx]) {
+                            $('car-image-url').value = urls[idx];
+                            updatePreview();
+                        }
+                    } else if (delBtn) {
+                        const idx = Number(delBtn.dataset.thumbDel);
+                        urls.splice(idx, 1);
+                        $('car-detail-images').value = urls.join('\n');
+                        updatePreview();
+                    }
+                });
+
+                // Cloudinary Upload UI
+                const savedPreset = localStorage.getItem(CLOUDINARY_PRESET_KEY) || '';
+                $('cloudinary-preset-input').value = savedPreset;
+                $('btn-toggle-preset').addEventListener('click', () => {
+                    $('cloudinary-preset-row').classList.toggle('open');
+                });
+                $('btn-save-preset').addEventListener('click', () => {
+                    const val = $('cloudinary-preset-input').value.trim();
+                    localStorage.setItem(CLOUDINARY_PRESET_KEY, val);
+                    $('cloudinary-preset-row').classList.remove('open');
+                    showToast(val ? '✅ Đã lưu Cloudinary Upload Preset!' : 'Đã xóa Upload Preset.', 'success');
+                });
+                const dz = $('cloudinary-dropzone');
+                const fileInput = $('cloudinary-file-input');
+                dz.addEventListener('click', () => fileInput.click());
+                fileInput.addEventListener('change', () => {
+                    uploadFilesToCloudinary(fileInput.files);
+                    fileInput.value = '';
+                });
+                dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+                dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+                dz.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dz.classList.remove('dragover');
+                    uploadFilesToCloudinary(e.dataTransfer.files);
+                });
+
+                // Form submit
+                $('car-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    try { commitFormToList(); } catch (err) { showToast('❌ ' + err.message, 'error'); }
+                });
+                $('btn-submit-and-build').addEventListener('click', async () => {
+                    try {
+                        commitFormToList();
+                        await saveAllToDiskAndBuild();
+                    } catch (err) {
+                        showToast('❌ ' + err.message, 'error');
+                    }
+                });
+
+                $('btn-reset-form').addEventListener('click', resetForm);
+                $('btn-reset-form-top').addEventListener('click', resetForm);
+                $('btn-save-disk').addEventListener('click', saveAllToDiskAndBuild);
+                $('btn-export-code').addEventListener('click', exportCode);
+                $('btn-close-modal').addEventListener('click', () => { $('code-modal').style.display = 'none'; });
+                $('btn-copy-code').addEventListener('click', async () => {
+                    const text = $('code-textarea').value;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                    } catch (e) {
+                        $('code-textarea').select();
+                        document.execCommand('copy');
+                    }
+                    showToast('📋 Đã sao chép toàn bộ mã cars_data.js!', 'success');
+                });
+
+                // Inventory filters & row actions
+                ['inventory-search', 'inventory-filter-model', 'inventory-filter-status'].forEach((id) => {
+                    $(id).addEventListener('input', renderCarsList);
+                    $(id).addEventListener('change', renderCarsList);
+                });
+                $('cars-list-container').addEventListener('click', (e) => {
+                    const btn = e.target.closest('button[data-action]');
+                    if (!btn) return;
+                    const idx = Number(btn.dataset.index);
+                    const action = btn.dataset.action;
+                    if (action === 'edit') {
+                        loadCarIntoForm(idx, false);
+                    } else if (action === 'clone') {
+                        loadCarIntoForm(idx, true);
+                    } else if (action === 'toggle-sold') {
+                        const car = currentCars[idx];
+                        car.status = car.status === 'SOLD' ? 'IN_STOCK' : 'SOLD';
+                        setDirty(true);
+                        renderCarsList();
+                        showToast(car.status === 'SOLD' ? `🏷️ Đã ẩn "${car.name}" (Đã bán). Bấm Lưu & Build để áp dụng.` : `🟢 Đã mở bán lại "${car.name}".`, 'info');
+                    } else if (action === 'delete') {
+                        if (confirm(`Xóa hẳn xe "${currentCars[idx].name}" khỏi danh sách?`)) {
+                            currentCars.splice(idx, 1);
+                            setDirty(true);
+                            renderCarsList();
+                            showToast('🗑 Đã xóa xe khỏi danh sách.', 'info');
+                        }
+                    }
+                });
+
+                window.addEventListener('beforeunload', (e) => {
+                    if (hasUnsavedChanges) {
+                        e.preventDefault();
+                        e.returnValue = '';
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                setupEventListeners();
+                renderCarsList();
+                updatePreview();
+                detectLocalBackend();
+            });
+        })();
     </script>
 </body>
 </html>

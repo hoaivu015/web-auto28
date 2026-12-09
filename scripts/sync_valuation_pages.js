@@ -86,7 +86,7 @@ const MODELS = {
     criteria: [
       'Phân biệt chính xác phiên bản VF 6 Eco và VF 6 Plus (công suất 201 mã lực, gói trợ lái ADAS, màn hình HUD, cửa sổ trời).',
       'Kiểm tra hoạt động cảm biến radar, camera 360, hệ thống giữ làn ADAS và phiên bản phần mềm (Firmware) mới nhất.',
-      'Đo dung lượng pin SOH thực tế từ hệ thống BMS, kiểm tra lịch sử sạc nhanh DC và tình trạng bảo hành pin 10 năm chính hãng.',
+      'Đo dung lượng pin SOH thực tế từ hệ thống BMS, kiểm tra lịch sử sạc nhanh DC và tình trạng bảo hành pin 8 năm / 160.000 km chính hãng trên Sổ bảo hành điện tử.',
       'Tình trạng sơn zin, nội thất da và lốp nguyên bản theo xe; xe ODO dưới 15.000 km, chưa sơn dặm luôn được trả mức giá cao nhất khung.'
     ],
     faqs: [

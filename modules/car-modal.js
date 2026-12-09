@@ -111,6 +111,25 @@
         };
     }
 
+    function getActiveStaticVehicles() {
+        return (window.staticCarsData || []).filter(car => car && car.status !== 'SOLD');
+    }
+
+    function getVinFastWarrantyInfo(modelType, isElectric, batteryTypeLabel) {
+        if (!isElectric) {
+            return {
+                warranty: 'Hãng 10 năm / 200k km',
+                battery: 'Xe xăng · Full lịch sử hãng'
+            };
+        }
+        const isFlagshipEv = modelType === 'vf8' || modelType === 'vf9';
+        const warranty = isFlagshipEv ? 'Hãng 10 năm / 200k km' : 'Hãng 7 năm / 160k km';
+        const battery = batteryTypeLabel === 'Xe thuê pin'
+            ? 'Thuê pin · SOH < 70% đổi mới'
+            : (isFlagshipEv ? 'Bảo hành pin 10 năm / 200k km' : 'Bảo hành pin 8 năm / 160k km');
+        return { warranty, battery };
+    }
+
     function hydrateCarDetailsData() {
         const dateEl = document.getElementById('live-inventory-date');
         if (dateEl) {
@@ -121,10 +140,11 @@
             dateEl.textContent = `${day}/${month}/${year}`;
         }
 
-        const vehicles = window.staticCarsData || [];
-        window.carDetailsData = window.carDetailsData || {};
+        const vehicles = getActiveStaticVehicles();
+        window.carDetailsData = {};
         vehicles.forEach(car => {
             const m = getCarModelMeta(car);
+            const w = getVinFastWarrantyInfo(m.modelType, m.isElectric, m.batteryTypeLabel);
             window.carDetailsData[car.id] = {
                 id: car.id,
                 title: car.name,
@@ -135,8 +155,8 @@
                 odo: m.odoText,
                 color: m.colorText,
                 batteryType: m.batteryTypeLabel,
-                warranty: m.isElectric ? 'Tiếp nối bảo hành hãng' : 'Bao test 176 hạng mục',
-                battery: m.isElectric ? `${car.battery_type || 'Xe mua pin chính hãng'}, bảo hành pin 10 năm` : 'Động cơ xăng vận hành êm ái, full lịch sử hãng',
+                warranty: w.warranty,
+                battery: w.battery,
                 prepay: m.priceInMillions > 0 ? `${m.prepayEst} Triệu` : 'Liên hệ',
                 monthly: m.priceInMillions > 0 ? `${m.monthlyEst} Tr/tháng` : 'Liên hệ',
                 img: car.image_url || SVG_FALLBACK_CAR,
@@ -210,7 +230,7 @@
         const carsGrid = document.getElementById('cars-grid');
         if (!carsGrid) return;
         hydrateCarDetailsData();
-        const vehicles = window.staticCarsData || [];
+        const vehicles = getActiveStaticVehicles();
         if (!vehicles.length) return;
 
         const existingIds = new Set(
@@ -237,7 +257,7 @@
         const carsGrid = document.getElementById('cars-grid');
         if (!carsGrid) return;
 
-        const vehicles = window.staticCarsData || [];
+        const vehicles = getActiveStaticVehicles();
         if (!vehicles.length) {
             carsGrid.innerHTML = `
                 <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--color-text-secondary);">
@@ -322,7 +342,7 @@
             if (yearEl) yearEl.textContent = carInfo.year || '2023';
             if (batLabelEl) batLabelEl.textContent = isEV ? 'Hình thức Pin' : 'Loại động cơ';
             if (batTypeEl) batTypeEl.textContent = carInfo.batteryType || (isEV ? 'Xe mua pin' : 'Động cơ xăng');
-            if (warrantyEl) warrantyEl.textContent = carInfo.warranty || 'Hãng đến 2033';
+            if (warrantyEl) warrantyEl.textContent = carInfo.warranty || 'Bảo hành chính hãng';
             if (colorTagEl) colorTagEl.textContent = `🎨 Màu ${carInfo.color || 'Bạc'}`;
             if (batDetailTagEl) batDetailTagEl.textContent = `⚡ ${carInfo.battery || 'Xe mua pin chính hãng'}`;
 
@@ -812,8 +832,8 @@
                         odo: '15,000 km',
                         color: 'Bạc',
                         batteryType: 'Xe mua pin',
-                        warranty: 'Hãng đến 2033',
-                        battery: 'Xe mua pin chính hãng, bảo hành 10 năm',
+                        warranty: 'Bảo hành chính hãng',
+                        battery: 'Bảo hành pin 8–10 năm hãng',
                         prepay: '149 Triệu',
                         monthly: '7.5 Tr/tháng',
                         img: cardPreviewSrc || SVG_FALLBACK_CAR
@@ -835,8 +855,8 @@
                         odo: '15,000 km',
                         color: 'Bạc',
                         batteryType: 'Xe mua pin',
-                        warranty: 'Hãng đến 2033',
-                        battery: 'Xe mua pin chính hãng',
+                        warranty: 'Bảo hành chính hãng',
+                        battery: 'Bảo hành pin 10 năm / 200k km',
                         prepay: '149 Triệu',
                         monthly: '7.5 Tr/tháng',
                         img: SVG_FALLBACK_CAR

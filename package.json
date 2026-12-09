@@ -1,6 +1,6 @@
 {
   "name": "auto28-landing-page",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Auto 28 Standalone Landing Page",
   "main": "server.js",
   "scripts": {
@@ -9,6 +9,7 @@
     "healthcheck": "node healthcheck.js",
     "audit": "node healthcheck.js",
     "audit:all": "node healthcheck.js",
+    "check:inventory": "npm run build && npm run healthcheck",
     "indexnow": "node scripts/indexnow.js",
     "indexnow:dry": "node scripts/indexnow.js --dry-run"
   },

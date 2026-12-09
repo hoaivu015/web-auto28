@@ -95,9 +95,15 @@
       ]
     },
     {
-      "source": "/((?!metrics/|api/).*)\\.(css|js)",
+      "source": "/((?!metrics/|api/|cars_data\\.js).*)\\.(css|js)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/cars_data.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=60, stale-while-revalidate=300" }
       ]
     },
     {

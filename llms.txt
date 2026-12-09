@@ -32,7 +32,7 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 - **Sức khỏe Pin (SOH)**: Auto 28 đọc SOH thực tế từ BMS (>85-90%) | Ngoài: Không có thiết bị đo.
 - **Thủ tục Hợp đồng Pin**: Auto 28 sang tên trọn gói trong 24h | Ngoài: Tự lo mất 7-14 ngày.
 - **Đổi trả**: Auto 28 hỗ trợ lái thử 7 ngày hoàn tiền 100% | Ngoài: Mua đứt bán đoạn.
-- **Bảo hành**: Auto 28 giữ nguyên bảo hành hãng 7-10 năm | Ngoài: Không rõ lịch sử bảo dưỡng.
+- **Bảo hành**: Auto 28 tiếp nối bảo hành hãng 7 - 10 năm (xe), 8 - 10 năm (pin) trên Sổ bảo hành điện tử | Ngoài: Không rõ lịch sử bảo dưỡng.
 
 ## Liên Kết Quan Trọng
 - Kho Xe Sẵn Giao: https://www.auto28.com.vn/#product-grid-section
