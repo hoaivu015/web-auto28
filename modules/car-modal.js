@@ -67,7 +67,51 @@
         return result.length > 0 ? result : [SVG_FALLBACK_CAR];
     }
 
-    function renderStaticVehicles() {
+    function getCarModelMeta(car) {
+        const nameLower = (car.name || '').toLowerCase();
+        let modelType = 'gas';
+        if (nameLower.includes('vf 3') || nameLower.includes('vf3')) modelType = 'vf3';
+        else if (nameLower.includes('vf 5') || nameLower.includes('vf5')) modelType = 'vf5';
+        else if (nameLower.includes('vf 6') || nameLower.includes('vf6')) modelType = 'vf6';
+        else if (nameLower.includes('vf 7') || nameLower.includes('vf7')) modelType = 'vf7';
+        else if (nameLower.includes('vf 8') || nameLower.includes('vf8')) modelType = 'vf8';
+        else if (nameLower.includes('vf 9') || nameLower.includes('vf9')) modelType = 'vf9';
+        else if (nameLower.includes('e34') || nameLower.includes('vfe34')) modelType = 'vfe34';
+        else if (nameLower.includes('limo')) modelType = 'limo';
+        else if (nameLower.includes('mpv')) modelType = 'mpv';
+        else if (nameLower.includes('lux sa') || nameLower.includes('luxsa')) modelType = 'lux-sa';
+        else if (nameLower.includes('lux a') || nameLower.includes('luxa')) modelType = 'lux-a';
+        else if (nameLower.includes('fadil')) modelType = 'fadil';
+
+        const isElectric = nameLower.includes('vf') || nameLower.includes('e34') || nameLower.includes('điện') || nameLower.includes('limo') || nameLower.includes('mpv');
+        const priceInMillions = (car.sale_price && car.sale_price > 0) ? Math.round(car.sale_price / 1000000) : 0;
+        let priceText = 'Liên hệ';
+        if (priceInMillions >= 1000) {
+            priceText = (priceInMillions / 1000).toFixed(2).replace('.00', '').replace(/0+$/, '') + ' Tỷ';
+        } else if (priceInMillions > 0) {
+            priceText = priceInMillions + ' Triệu';
+        }
+
+        const yearVal = car.year || '2024';
+        const odoText = car.odo ? car.odo.toLocaleString('vi-VN') + ' km' : 'Siêu lướt';
+        const colorText = car.color ? car.color.replace(/^Màu\s+/i, '') : 'Bạc';
+        const batteryTypeLabel = isElectric
+            ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin')
+            : 'Động cơ xăng';
+        const prepayEst = Math.round(priceInMillions * 0.2);
+        const monthlyEst = (Math.max(3.5, priceInMillions * 0.01)).toFixed(1).replace('.0', '');
+        const rawDetails = car.detail_images_list
+            ? car.detail_images_list.split(',').map(s => s.trim()).filter(Boolean)
+            : [];
+        const detailImages = deduplicateImages(car.image_url, rawDetails);
+
+        return {
+            modelType, isElectric, priceInMillions, priceText, yearVal, odoText,
+            colorText, batteryTypeLabel, prepayEst, monthlyEst, detailImages
+        };
+    }
+
+    function hydrateCarDetailsData() {
         const dateEl = document.getElementById('live-inventory-date');
         if (dateEl) {
             const today = new Date();
@@ -76,6 +120,119 @@
             const year = today.getFullYear();
             dateEl.textContent = `${day}/${month}/${year}`;
         }
+
+        const vehicles = window.staticCarsData || [];
+        window.carDetailsData = window.carDetailsData || {};
+        vehicles.forEach(car => {
+            const m = getCarModelMeta(car);
+            window.carDetailsData[car.id] = {
+                id: car.id,
+                title: car.name,
+                price: m.priceText,
+                isElectric: m.isElectric,
+                class: `${m.isElectric ? 'DÒNG XE ĐIỆN' : 'ĐỘNG CƠ XĂNG'} · ĐỜI ${m.yearVal}`,
+                year: String(m.yearVal),
+                odo: m.odoText,
+                color: m.colorText,
+                batteryType: m.batteryTypeLabel,
+                warranty: m.isElectric ? 'Tiếp nối bảo hành hãng' : 'Bao test 176 hạng mục',
+                battery: m.isElectric ? `${car.battery_type || 'Xe mua pin chính hãng'}, bảo hành pin 10 năm` : 'Động cơ xăng vận hành êm ái, full lịch sử hãng',
+                prepay: m.priceInMillions > 0 ? `${m.prepayEst} Triệu` : 'Liên hệ',
+                monthly: m.priceInMillions > 0 ? `${m.monthlyEst} Tr/tháng` : 'Liên hệ',
+                img: car.image_url || SVG_FALLBACK_CAR,
+                detailImages: m.detailImages,
+                notes: car.notes || ''
+            };
+        });
+    }
+
+    function buildCarCardElement(car, isVisible) {
+        const m = getCarModelMeta(car);
+        const cardEl = document.createElement('article');
+        cardEl.id = `car-${car.id}`;
+        cardEl.className = 'expressive-car-card reveal visible';
+        cardEl.setAttribute('data-model', m.modelType);
+        cardEl.setAttribute('data-price', m.priceInMillions.toString());
+        cardEl.setAttribute('data-car-id', car.id);
+        if (isVisible === false) {
+            cardEl.style.display = 'none';
+            cardEl.style.opacity = '0';
+            cardEl.style.transform = 'scale(0.95)';
+        }
+
+        const priceLabel = m.priceInMillions > 0 ? 'Báo giá lăn bánh' : 'Liên hệ báo giá';
+        const icoOdo = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+        const icoColor = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`;
+        const icoBatt = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/></svg>`;
+        const icoFuel = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M17 22V10l4 4"/><line x1="1" y1="22" x2="23" y2="22"/></svg>`;
+        const icoShieldCheck = `<svg class="badge-icon" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`;
+
+        const battIcon = m.isElectric ? icoBatt : icoFuel;
+        const battPillText = m.isElectric ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin') : 'Xăng';
+        const srcsetAttr = getCloudinarySrcset(car.image_url);
+        const srcsetHtml = srcsetAttr ? `srcset="${srcsetAttr}" sizes="(max-width: 640px) 380px, (max-width: 1024px) 640px, 960px"` : '';
+        const descriptiveAlt = `Xe ${car.name} lướt đời ${m.yearVal} màu ${m.colorText} tại Auto 28 TP.HCM`;
+
+        cardEl.innerHTML = `
+            <div class="card-top">
+                <div class="card-img-container">
+                    <img src="${formatCloudinaryUrl(car.image_url, 400) || SVG_FALLBACK_CAR}" ${srcsetHtml} width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" class="card-img" loading="lazy" decoding="async" style="${car.image_position ? `object-position: ${car.image_position};` : ''}" onerror="this.src='${SVG_FALLBACK_CAR}'">
+                    <div class="card-badge card-badge--right">${icoShieldCheck}<span>Đã Check 176 Hạng Mục</span></div>
+                </div>
+                <div class="card-content-col">
+                    <div class="card-body">
+                        <div class="card-meta-line">
+                            <span class="meta-tag-blue">${m.isElectric ? '⚡ XE ĐIỆN' : '⛽ XE XĂNG'}</span>
+                            <span class="meta-tag-gray">Đời ${m.yearVal}</span>
+                        </div>
+                        <h3 class="card-title">${car.name}</h3>
+                        <div class="spec-pills">
+                            <span class="spec-pill">${icoOdo} ${m.odoText}</span>
+                            <span class="spec-pill">${icoColor} ${m.colorText}</span>
+                            <span class="spec-pill">${battIcon} ${battPillText}</span>
+                        </div>
+                    </div>
+                    <div class="card-bottom">
+                        <div class="price-box">
+                            <span class="price-label">${priceLabel}</span>
+                            <span class="price-value">${m.priceText}</span>
+                            ${m.priceInMillions > 0 ? `<p class="card-microcopy">Cọc 5tr · Giữ xe 48h · Hoàn 100% nếu không mua</p>` : ''}
+                        </div>
+                        <button class="btn-card-action" aria-label="Xem chi tiết xe ${car.name}">Xem Chi Tiết Xe</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        return cardEl;
+    }
+
+    function ensureAllVehiclesRendered(activeFilter) {
+        const carsGrid = document.getElementById('cars-grid');
+        if (!carsGrid) return;
+        hydrateCarDetailsData();
+        const vehicles = window.staticCarsData || [];
+        if (!vehicles.length) return;
+
+        const existingIds = new Set(
+            Array.from(carsGrid.querySelectorAll('.expressive-car-card:not(.skeleton-card)'))
+                .map(el => String(el.getAttribute('data-car-id') || ''))
+                .filter(Boolean)
+        );
+        const fragment = document.createDocumentFragment();
+        vehicles.forEach(car => {
+            if (existingIds.has(String(car.id))) return;
+            const m = getCarModelMeta(car);
+            const showNow = !activeFilter || activeFilter === 'all' || m.modelType === activeFilter;
+            fragment.appendChild(buildCarCardElement(car, showNow));
+        });
+        if (fragment.childNodes.length > 0) {
+            carsGrid.appendChild(fragment);
+        }
+        carsGrid.setAttribute('data-ssr-filtered', 'false');
+    }
+
+    function renderStaticVehicles() {
+        hydrateCarDetailsData();
 
         const carsGrid = document.getElementById('cars-grid');
         if (!carsGrid) return;
@@ -91,137 +248,12 @@
         }
 
         carsGrid.innerHTML = '';
-        window.carDetailsData = window.carDetailsData || {};
         const fragment = document.createDocumentFragment();
-
         vehicles.forEach(car => {
-            const nameLower = (car.name || '').toLowerCase();
-            const notesLower = (car.notes || '').toLowerCase();
-
-            let modelType = 'gas';
-            if (nameLower.includes('vf 3') || nameLower.includes('vf3')) modelType = 'vf3';
-            else if (nameLower.includes('vf 5') || nameLower.includes('vf5')) modelType = 'vf5';
-            else if (nameLower.includes('vf 6') || nameLower.includes('vf6')) modelType = 'vf6';
-            else if (nameLower.includes('vf 7') || nameLower.includes('vf7')) modelType = 'vf7';
-            else if (nameLower.includes('vf 8') || nameLower.includes('vf8')) modelType = 'vf8';
-            else if (nameLower.includes('vf 9') || nameLower.includes('vf9')) modelType = 'vf9';
-            else if (nameLower.includes('e34') || nameLower.includes('vfe34')) modelType = 'vfe34';
-            else if (nameLower.includes('limo')) modelType = 'limo';
-            else if (nameLower.includes('mpv')) modelType = 'mpv';
-            else if (nameLower.includes('lux sa') || nameLower.includes('luxsa')) modelType = 'lux-sa';
-            else if (nameLower.includes('lux a') || nameLower.includes('luxa')) modelType = 'lux-a';
-            else if (nameLower.includes('fadil')) modelType = 'fadil';
-
-            const isElectric = nameLower.includes('vf') || nameLower.includes('e34') || nameLower.includes('điện') || nameLower.includes('limo') || nameLower.includes('mpv');
-
-            let priceInMillions = 0;
-            if (car.sale_price && car.sale_price > 0) {
-                priceInMillions = Math.round(car.sale_price / 1000000);
-            }
-
-            let priceText = '';
-            if (priceInMillions >= 1000) {
-                priceText = (priceInMillions / 1000).toFixed(2).replace('.00', '').replace(/0+$/, '') + ' Tỷ';
-            } else if (priceInMillions > 0) {
-                priceText = priceInMillions + ' Triệu';
-            } else {
-                priceText = 'Liên hệ';
-            }
-
-
-            const yearVal = car.year || '2024';
-            const odoText = car.odo ? car.odo.toLocaleString('vi-VN') + ' km' : 'Siêu lướt';
-            const colorText = car.color ? car.color.replace(/^Màu\s+/i, '') : 'Bạc';
-            const batteryTypeLabel = isElectric
-                ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin')
-                : 'Động cơ xăng';
-
-            const prepayEst = Math.round(priceInMillions * 0.2);
-            const monthlyEst = (Math.max(3.5, priceInMillions * 0.01)).toFixed(1).replace('.0', '');
-
-            const rawDetails = car.detail_images_list
-                ? car.detail_images_list.split(',').map(s => s.trim()).filter(Boolean)
-                : [];
-            const detailImages = deduplicateImages(car.image_url, rawDetails);
-
-            window.carDetailsData[car.id] = {
-                id: car.id,
-                title: car.name,
-                price: priceText,
-                isElectric: isElectric,
-                class: `${isElectric ? 'DÒNG XE ĐIỆN' : 'ĐỘNG CƠ XĂNG'} · ĐỜI ${yearVal}`,
-                year: String(yearVal),
-                odo: odoText,
-                color: colorText,
-                batteryType: batteryTypeLabel,
-                warranty: isElectric ? 'Tiếp nối bảo hành hãng' : 'Bao test 176 hạng mục',
-                battery: isElectric ? `${car.battery_type || 'Xe mua pin chính hãng'}, bảo hành pin 10 năm` : 'Động cơ xăng vận hành êm ái, full lịch sử hãng',
-                prepay: priceInMillions > 0 ? `${prepayEst} Triệu` : 'Liên hệ',
-                monthly: priceInMillions > 0 ? `${monthlyEst} Tr/tháng` : 'Liên hệ',
-                img: car.image_url || SVG_FALLBACK_CAR,
-                detailImages: detailImages,
-                notes: car.notes || ''
-            };
-
-            const cardEl = document.createElement('article');
-            cardEl.className = 'expressive-car-card reveal visible';
-            cardEl.setAttribute('data-model', modelType);
-            cardEl.setAttribute('data-price', priceInMillions.toString());
-            cardEl.setAttribute('data-car-id', car.id);
-
-
-            // Price label conditional
-            const priceLabel = priceInMillions > 0 ? 'Báo giá lăn bánh' : 'Liên hệ báo giá';
-
-            // Spec icon SVGs (inline, nhẹ)
-            const icoOdo = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
-            const icoColor = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`;
-            const icoBatt = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/></svg>`;
-            const icoFuel = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M17 22V10l4 4"/><line x1="1" y1="22" x2="23" y2="22"/></svg>`;
-            const icoShieldCheck = `<svg class="badge-icon" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`;
-
-            const battIcon = isElectric ? icoBatt : icoFuel;
-            const battPillText = isElectric ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin') : 'Xăng';
-
-            const srcsetAttr = getCloudinarySrcset(car.image_url);
-            const srcsetHtml = srcsetAttr ? `srcset="${srcsetAttr}" sizes="(max-width: 640px) 380px, (max-width: 1024px) 640px, 960px"` : '';
-            const descriptiveAlt = `Xe ${car.name} lướt đời ${yearVal} màu ${colorText} tại Auto 28 TP.HCM`;
-
-            cardEl.innerHTML = `
-                <div class="card-top">
-                    <div class="card-img-container">
-                        <img src="${formatCloudinaryUrl(car.image_url, 400) || SVG_FALLBACK_CAR}" ${srcsetHtml} width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" class="card-img" loading="lazy" decoding="async" style="opacity: 0; transition: opacity 0.5s ease; ${car.image_position ? `object-position: ${car.image_position};` : ''}" onload="this.style.opacity='1'" onerror="this.src='${SVG_FALLBACK_CAR}'; this.style.opacity='1'">
-                        <div class="card-badge card-badge--right">${icoShieldCheck}<span>Đã Check 176 Hạng Mục</span></div>
-                    </div>
-                    <div class="card-content-col">
-                        <div class="card-body">
-                            <div class="card-meta-line">
-                                <span class="meta-tag-blue">${isElectric ? '⚡ XE ĐIỆN' : '⛽ XE XĂNG'}</span>
-                                <span class="meta-tag-gray">Đời ${yearVal}</span>
-                            </div>
-                            <h3 class="card-title">${car.name}</h3>
-                            <div class="spec-pills">
-                                <span class="spec-pill">${icoOdo} ${odoText}</span>
-                                <span class="spec-pill">${icoColor} ${colorText}</span>
-                                <span class="spec-pill">${battIcon} ${battPillText}</span>
-                            </div>
-                        </div>
-                        <div class="card-bottom">
-                            <div class="price-box">
-                                <span class="price-label">${priceLabel}</span>
-                                <span class="price-value">${priceText}</span>
-                                ${priceInMillions > 0 ? `<p class="card-microcopy">Cọc 5tr · Giữ xe 48h · Hoàn 100% nếu không mua</p>` : ''}
-                            </div>
-                            <button class="btn-card-action" aria-label="Xem chi tiết xe ${car.name}">Xem Chi Tiết Xe</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            fragment.appendChild(cardEl);
+            fragment.appendChild(buildCarCardElement(car, true));
         });
-
         carsGrid.appendChild(fragment);
+        carsGrid.setAttribute('data-ssr-filtered', 'false');
 
         const activePill = document.querySelector('.filter-pill.active');
         const activeFilter = activePill ? activePill.getAttribute('data-filter') : 'all';
@@ -238,12 +270,18 @@
         if (typeof window.loadDynamicLandingPageConfig === 'function') {
             window.loadDynamicLandingPageConfig();
         }
-        const hasRenderedCards = document.querySelectorAll('#cars-grid .expressive-car-card:not(.skeleton-card)').length > 0;
-        if (!hasRenderedCards || !window.carDetailsData || Object.keys(window.carDetailsData).length === 0) {
+        hydrateCarDetailsData();
+        const carsGrid = document.getElementById('cars-grid');
+        const hasSkeletons = carsGrid && carsGrid.querySelectorAll('.skeleton-card').length > 0;
+        const hasRenderedCards = carsGrid && carsGrid.querySelectorAll('.expressive-car-card:not(.skeleton-card)').length > 0;
+        const isSsrFiltered = carsGrid && carsGrid.getAttribute('data-ssr-filtered') === 'true';
+        if (carsGrid && (hasSkeletons || (!hasRenderedCards && !isSsrFiltered))) {
             renderStaticVehicles();
         }
         window.fetchAndRenderVehicles = renderStaticVehicles;
         window.renderStaticVehicles = renderStaticVehicles;
+        window.hydrateCarDetailsData = hydrateCarDetailsData;
+        window.ensureAllVehiclesRendered = ensureAllVehiclesRendered;
 
         // Reset previous AbortController signal if exists
         if (modalAbortController) {
@@ -1003,10 +1041,24 @@
     window.initCarModal = initCarModal;
     window.renderStaticVehicles = renderStaticVehicles;
     window.fetchAndRenderVehicles = renderStaticVehicles;
+    window.hydrateCarDetailsData = hydrateCarDetailsData;
+    window.ensureAllVehiclesRendered = ensureAllVehiclesRendered;
+
+    function bootCarGridHydration() {
+        hydrateCarDetailsData();
+        const carsGrid = document.getElementById('cars-grid');
+        if (!carsGrid) return;
+        const hasSkeletons = carsGrid.querySelectorAll('.skeleton-card').length > 0;
+        const hasRenderedCards = carsGrid.querySelectorAll('.expressive-car-card:not(.skeleton-card)').length > 0;
+        const isSsrFiltered = carsGrid.getAttribute('data-ssr-filtered') === 'true';
+        if (hasSkeletons || (!hasRenderedCards && !isSsrFiltered)) {
+            renderStaticVehicles();
+        }
+    }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderStaticVehicles);
+        document.addEventListener('DOMContentLoaded', bootCarGridHydration);
     } else {
-        renderStaticVehicles();
+        bootCarGridHydration();
     }
 })();

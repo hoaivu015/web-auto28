@@ -23,6 +23,7 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const EVENT_MAP = {
+  PageView: { meta: 'PageView', tiktok: null },
   generate_lead: { meta: 'Lead', tiktok: 'CompleteRegistration' },
   Lead: { meta: 'Lead', tiktok: 'CompleteRegistration' },
   CompleteRegistration: { meta: 'Lead', tiktok: 'CompleteRegistration' },
@@ -42,17 +43,37 @@ function sha256Hex(value) {
   return crypto.createHash('sha256').update(String(value)).digest('hex');
 }
 
-const META_CITY_HASH = sha256Hex('hochiminh');
 const META_COUNTRY_HASH = sha256Hex('vn');
+const VERCEL_PREVIEW_REGEX = /^https:\/\/webauto28(?:-[a-z0-9-]+)?\.vercel\.app$/i;
 
 function isValidSha256(val) {
   return typeof val === 'string' && SHA256_HEX_REGEX.test(val);
 }
 
 function isAllowedOrigin(origin) {
-  if (!origin) return true; // Same-origin or sendBeacon without Origin header
+  if (!origin || typeof origin !== 'string') return false;
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  if (/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.vercel\.app$/i.test(origin)) return true;
+  if (VERCEL_PREVIEW_REGEX.test(origin)) return true;
+  return false;
+}
+
+function isAllowedRequest(req) {
+  const headers = (req && req.headers) || {};
+  const origin = headers.origin;
+  if (origin) return isAllowedOrigin(origin);
+
+  const secFetchSite = headers['sec-fetch-site'];
+  if (secFetchSite === 'same-origin') return true;
+
+  const referer = headers.referer;
+  if (typeof referer === 'string' && referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      return isAllowedOrigin(refOrigin);
+    } catch (e) {
+      return false;
+    }
+  }
   return false;
 }
 
@@ -137,13 +158,20 @@ function buildMetaPayload(input, context) {
   if (isValidSha256(input.user_data.email_sha256)) {
     userData.em = [input.user_data.email_sha256];
   }
-  if (isValidSha256(input.user_data.name_sha256)) {
+  if (isValidSha256(input.user_data.first_name_sha256)) {
+    userData.fn = [input.user_data.first_name_sha256];
+  } else if (isValidSha256(input.user_data.name_sha256)) {
     userData.fn = [input.user_data.name_sha256];
+  }
+  if (isValidSha256(input.user_data.last_name_sha256)) {
+    userData.ln = [input.user_data.last_name_sha256];
   }
   if (isValidSha256(input.user_data.external_id)) {
     userData.external_id = [input.user_data.external_id];
   }
-  userData.ct = [META_CITY_HASH];
+  if (isValidSha256(input.user_data.city_sha256)) {
+    userData.ct = [input.user_data.city_sha256];
+  }
   userData.country = [META_COUNTRY_HASH];
 
   if (context.clientIp) userData.client_ip_address = context.clientIp;
@@ -157,16 +185,19 @@ function buildMetaPayload(input, context) {
     event_id: input.eventId,
     action_source: 'website',
     event_source_url: context.sourceUrl,
-    user_data: userData,
-    custom_data: {
+    user_data: userData
+  };
+
+  if (input.mapped.meta !== 'PageView') {
+    eventPayload.custom_data = {
       content_name: input.contentName,
       content_category: 'VinFast Xe Lướt',
       content_ids: [input.contentId],
       content_type: 'product',
       value: input.value,
       currency: 'VND'
-    }
-  };
+    };
+  }
 
   const body = { data: [eventPayload] };
   const testCode = process.env.META_TEST_EVENT_CODE;
@@ -259,7 +290,7 @@ async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   const origin = req.headers && req.headers.origin;
-  if (!isAllowedOrigin(origin)) {
+  if (!isAllowedRequest(req)) {
     return res.status(403).json({ ok: false, error: 'forbidden_origin' });
   }
   if (origin) {
@@ -319,6 +350,9 @@ async function handler(req, res) {
       phone_e164_sha256: rawUserData.sha256_phone_number || rawUserData.phone_e164_sha256 || '',
       email_sha256: rawUserData.sha256_email_address || rawUserData.email_sha256 || '',
       name_sha256: rawUserData.name_sha256 || '',
+      first_name_sha256: rawUserData.first_name_sha256 || '',
+      last_name_sha256: rawUserData.last_name_sha256 || '',
+      city_sha256: rawUserData.city_sha256 || '',
       external_id: rawUserData.external_id || ''
     }
   };
@@ -365,7 +399,9 @@ async function handler(req, res) {
     tasks.push(Promise.resolve({ platform: 'meta', result: { ok: true, status: 0, detail: 'skipped_missing_token' } }));
   }
 
-  if (tiktokToken) {
+  if (!mapped.tiktok) {
+    tasks.push(Promise.resolve({ platform: 'tiktok', result: { ok: true, status: 0, detail: 'skipped_browser_only_event' } }));
+  } else if (tiktokToken) {
     const ttBody = buildTikTokPayload(input, context, tiktokPixelId);
     tasks.push(
       postJsonWithTimeout(
@@ -383,7 +419,8 @@ async function handler(req, res) {
   }
 
   const settled = await Promise.all(tasks);
-  const summary = { ok: true, event_id: eventId };
+  const allOk = settled.every((item) => item && item.result && item.result.ok);
+  const summary = { ok: allOk, event_id: eventId };
   for (let i = 0; i < settled.length; i++) {
     summary[settled[i].platform] = settled[i].result;
   }

@@ -1,0 +1,12 @@
+# Auto 28 — Vercel Deployment Exclusions (keeps package.json, build_*.js, src/, styles/, api/ intact for npm run build)
+*.pdf
+*.pptx
+test_telegram.js
+Baner AUTO 28.jpg
+Logo AUTO 28.jpg
+scratch/
+.agents/
+.agent/
+docs/
+healthcheck.js
+.DS_Store

@@ -18,7 +18,7 @@
 - **VinFast VF e34**: C-SUV gia đình tiện dụng từ 420 – 480 triệu VNĐ.
 - **VinFast VF 8 (Eco / Plus AWD)**: D-SUV cao cấp 2 cầu từ 590 – 780 triệu VNĐ.
 - **VinFast VF 9 (Plus)**: E-SUV full-size 7 chỗ / 6 chỗ chủ tịch từ 1.15 – 1.45 tỷ VNĐ.
-- **VinFast VF MPV 7**: MPV 7 chỗ đa dụng thế hệ mới từ 670 triệu VNĐ.
+- **VinFast MPV 7**: MPV 7 chỗ đa dụng thế hệ mới từ 670 triệu VNĐ.
 - **VinFast LIMO Green**: Dòng xe MPV 7 chỗ điện chuyên nghiệp từ 600 – 650 triệu VNĐ (Xe mua pin chính hãng).
 - **Dòng Xe Xăng**: VinFast Fadil (240 - 280tr), Lux A2.0 (490 - 570tr), Lux SA2.0 (560 - 640tr).
 
@@ -62,3 +62,11 @@ Quy trình kiểm định độc lập tại Auto 28 được chia thành 4 tr�
   *A: Có. Toàn bộ xe VinFast lướt bán ra đều được giữ nguyên quyền bảo hành chính hãng lên tới 7 - 10 năm hoặc 160.000 - 200.000 km tại tất cả xưởng dịch vụ VinFast trên cả nước.*
 - **Q: Tôi ở tỉnh (Bình Dương, Đồng Nai, Vũng Tàu...) có được giao xe tận nhà không?**
   *A: Có. Auto 28 cung cấp dịch vụ giao xe bằng xe cứu hộ chuyên dụng tận cửa nhà hoặc chung cư, hỗ trợ lái thử và kiểm tra xe trước khi thanh toán.*
+
+## 7. Danh Mục URL Chính Thức (Canonical Links)
+- Trang Chủ & Kho Xe Sẵn Giao: https://www.auto28.com.vn/
+- Trang Dòng Xe Lướt: https://www.auto28.com.vn/vf3 | https://www.auto28.com.vn/vf5 | https://www.auto28.com.vn/vf6 | https://www.auto28.com.vn/vf7 | https://www.auto28.com.vn/vfe34 | https://www.auto28.com.vn/vf8 | https://www.auto28.com.vn/vf9 | https://www.auto28.com.vn/limo | https://www.auto28.com.vn/mpv | https://www.auto28.com.vn/lux-a | https://www.auto28.com.vn/lux-sa | https://www.auto28.com.vn/fadil
+- Định Giá Thu Mua Xe Tận Nhà: https://www.auto28.com.vn/dinh-gia-ban-xe (và 12 trang chi tiết `/dinh-gia-vf3` … `/dinh-gia-fadil`)
+- Dự Toán Trả Góp Ngân Hàng: https://www.auto28.com.vn/tinh-tra-gop
+- Cẩm Nang Mua Xe Điện Lướt: https://www.auto28.com.vn/huong-dan-mua-xe-dien
+- Hướng Dẫn Pháp Lý & Sang Tên: https://www.auto28.com.vn/huong-dan-phap-ly

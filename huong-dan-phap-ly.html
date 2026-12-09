@@ -10,14 +10,14 @@
     <meta property="og:url" content="https://www.auto28.com.vn/huong-dan-phap-ly">
     <meta property="og:title" content="Hướng Dẫn Pháp Lý & Sang Tên Xe Ô Tô | Auto 28">
     <meta property="og:description" content="Hướng dẫn hồ sơ pháp lý bán xe ô tô lướt: cà vẹt gốc, sổ đăng kiểm, CCCD, giấy tờ hôn nhân, quy trình công chứng và chuyển nhượng pin VinFast nhanh.">
-    <meta property="og:image" content="https://www.auto28.com.vn/assets/logos/og-banner.jpg">
+    <meta property="og:image" content="https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg">
     <meta property="og:image:alt" content="Hướng Dẫn Pháp Lý & Sang Tên Xe Ô Tô | Auto 28">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="380">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hướng Dẫn Pháp Lý & Sang Tên Xe Ô Tô | Auto 28">
     <meta name="twitter:description" content="Hướng dẫn hồ sơ pháp lý bán xe ô tô lướt: cà vẹt gốc, sổ đăng kiểm, CCCD, giấy tờ hôn nhân, quy trình công chứng và chuyển nhượng pin VinFast nhanh.">
-    <meta name="twitter:image" content="https://www.auto28.com.vn/assets/logos/og-banner.jpg">
+    <meta name="twitter:image" content="https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg">
     <meta property="og:site_name" content="Auto 28">
     <meta property="og:locale" content="vi_VN">
     <meta name="application-name" content="Auto 28">
@@ -42,12 +42,23 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap">
     </noscript>
 
-    <link rel="preload" as="style" href="./style.css?v=2.7.6">
-    <link rel="stylesheet" href="./style.css?v=2.7.6" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="./style.css?v=2.8.0">
+    <link rel="stylesheet" href="./style.css?v=2.8.0" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="./style.css?v=2.7.6">
+        <link rel="stylesheet" href="./style.css?v=2.8.0">
     </noscript>
 
+    <!-- Google Consent Mode v2 (VN Market Default Granted) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'analytics_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted'
+      });
+    </script>
     <!-- Google Tag Manager (Google Tag Gateway First-Party Mode + Auto Fallback) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -63,6 +74,7 @@
 
     <link rel="icon" type="image/jpeg" href="./assets/logos/logo.jpg">
     <link rel="apple-touch-icon" href="./assets/logos/logo.jpg">
+    <link rel="manifest" href="./manifest.json">
 
     <!-- 📊 STRUCTURED DATA (SEO & AEO 2026) -->
     <script type="application/ld+json">
@@ -70,27 +82,83 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": ["AutoDealer", "LocalBusiness"],
+          "@id": "https://www.auto28.com.vn/#autodealer",
+          "name": "Auto 28 - Hệ Thống Xe VinFast Lướt Uy Tín TP.HCM & Lân Cận",
+          "alternateName": "Ô Tô Lướt Sài Gòn Auto 28",
+          "description": "Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe VinFast lướt uy tín hàng đầu tại TP.HCM và các tỉnh lân cận.",
+          "telephone": "+84888813838",
+          "url": "https://www.auto28.com.vn/",
+          "logo": "https://www.auto28.com.vn/assets/logos/logo.jpg",
+          "image": "https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg",
+          "priceRange": "$$",
+          "currenciesAccepted": "VND",
+          "paymentAccepted": "Tiền mặt, Chuyển khoản, Hỗ trợ trả góp ngân hàng",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "8F Đường Trịnh Hoài Đức",
+            "addressLocality": "Phường Hiệp Phú",
+            "addressRegion": "TP. Thủ Đức, TP. Hồ Chí Minh",
+            "postalCode": "700000",
+            "addressCountry": "VN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "10.843539",
+            "longitude": "106.776187"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "08:00",
+              "closes": "19:30"
+            }
+          ],
+          "sameAs": [
+            "https://auto28.bonbanh.com/",
+            "https://www.facebook.com/otoluotsaigon9/",
+            "https://www.tiktok.com/@auto.2828"
+          ],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "168",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "VN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.auto28.com.vn/#website",
+          "url": "https://www.auto28.com.vn/",
+          "name": "Auto 28",
+          "alternateName": [
+            "Auto28",
+            "Auto28.com.vn",
+            "Auto 28 - Mua Bán Xe VinFast Lướt",
+            "https://www.auto28.com.vn"
+          ],
+          "description": "Nền tảng mua bán, định giá và kiểm định xe VinFast lướt chất lượng cao.",
+          "publisher": { "@id": "https://www.auto28.com.vn/#autodealer" }
+        },
+        {
           "@type": "Article",
           "@id": "https://www.auto28.com.vn/huong-dan-phap-ly#article",
+          "inLanguage": "vi",
           "headline": "Hướng Dẫn Pháp Lý, Hồ Sơ Công Chứng & Sang Tên Xe Ô Tô Lướt",
           "description": "Hướng dẫn hồ sơ pháp lý bán xe ô tô lướt: cà vẹt gốc, sổ đăng kiểm, CCCD, giấy tờ hôn nhân, quy trình công chứng và chuyển nhượng pin VinFast nhanh.",
-          "image": "https://www.auto28.com.vn/assets/logos/og-banner.jpg",
+          "image": "https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg",
           "datePublished": "2026-08-01",
-          "dateModified": "2026-12-07",
-          "author": {
-            "@type": "Organization",
-            "@id": "https://www.auto28.com.vn/#autodealer",
-            "name": "Auto 28"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "@id": "https://www.auto28.com.vn/#autodealer",
-            "name": "Auto 28",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.auto28.com.vn/assets/logos/logo.jpg"
-            }
-          },
+          "dateModified": "2026-12-08",
+          "author": { "@id": "https://www.auto28.com.vn/#autodealer" },
+          "publisher": { "@id": "https://www.auto28.com.vn/#autodealer" },
           "mainEntityOfPage": "https://www.auto28.com.vn/huong-dan-phap-ly"
         },
         {
@@ -108,29 +176,6 @@
               "position": 2,
               "name": "Cẩm Nang Pháp Lý Bán Xe",
               "item": "https://www.auto28.com.vn/huong-dan-phap-ly"
-            }
-          ]
-        },
-        {
-          "@type": "HowTo",
-          "@id": "https://www.auto28.com.vn/huong-dan-phap-ly#howto",
-          "name": "Checklist Giấy Tờ & Thủ Tục Sang Tên Bán Xe Ô Tô Lướt",
-          "description": "Các bước chuẩn bị hồ sơ pháp lý, cà vẹt, đăng kiểm và chuyển nhượng hợp đồng thuê pin xe điện VinFast khi bán lại xe cũ.",
-          "step": [
-            {
-              "@type": "HowToStep",
-              "name": "Chuẩn bị hồ sơ về xe",
-              "text": "Giấy đăng ký xe (Cà vẹt) bản gốc, Sổ đăng kiểm còn hiệu lực, Bảo hiểm TNDS và Hợp đồng ủy quyền / Giải chấp ngân hàng (nếu có)."
-            },
-            {
-              "@type": "HowToStep",
-              "name": "Chuẩn bị hồ sơ cá nhân chủ xe",
-              "text": "CCCD gắn chip/Hộ chiếu còn hạn của bên bán và bên mua. Giấy đăng ký kết hôn (cả 2 vợ chồng ký) hoặc Giấy xác nhận độc thân trong vòng 6 tháng."
-            },
-            {
-              "@type": "HowToStep",
-              "name": "Chuyển nhượng hợp đồng thuê pin VinFast",
-              "text": "Phối hợp với trung tâm dịch vụ VinFast làm thủ tục chuyển đổi hợp đồng thuê pin cho chủ mới hoặc xử lý xe mua pin."
             }
           ]
         },
@@ -167,8 +212,9 @@
       ]
     }
     </script>
-    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CWV 2026 TBT OPTIMIZED) -->
+    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CWV 2026 TBT OPTIMIZED + CAPI PAGEVIEW DEDUP) -->
     <script>
+        window.__auto28_pv_id = window.__auto28_pv_id || ('pv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11));
         function loadThirdPartyPixels() {
             if (window._thirdPartyPixelsLoaded) return;
             window._thirdPartyPixelsLoaded = true;
@@ -186,7 +232,7 @@
             }(window, document, 'script',
                 'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '537471081061777');
-            fbq('track', 'PageView');
+            fbq('track', 'PageView', {}, { eventID: window.__auto28_pv_id });
 
             // TikTok Pixel Code (Official SDK Standard)
             !function (w, d, t) {
@@ -205,15 +251,21 @@
                     var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(c, a);
                 };
                 ttq.load('D802OM3C77UEKU3Q3HPG');
-                ttq.page();
+                ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
+
+            if (typeof window.__auto28_onPixelsLoaded === 'function') {
+                window.__auto28_onPixelsLoaded();
+            }
         }
 
         if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadThirdPartyPixels, { timeout: 1500 });
+            window.requestIdleCallback(loadThirdPartyPixels, { timeout: 600 });
         } else {
             window.addEventListener('DOMContentLoaded', loadThirdPartyPixels, { passive: true });
         }
+        window.addEventListener('pointerdown', loadThirdPartyPixels, { once: true, passive: true });
+        window.addEventListener('scroll', loadThirdPartyPixels, { once: true, passive: true });
     </script>
     <!-- Google tag được quản lý tập trung bởi GTM-PPKRWBPC -->
     <!-- GA4 (G-PM7K9CB73D) và Google Ads (AW-18153153954) cấu hình trong GTM Dashboard -->
@@ -725,10 +777,9 @@
         </div>
     </footer>
 
-    <script src="./cars_data.js?v=2.7.6" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.7.6" defer></script>
-    <script src="./modules/ui-effects.js?v=2.7.6" defer></script>
-    <script type="module" src="./main.js?v=2.7.6"></script>
+    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
+    <script type="module" src="./main.js?v=2.8.0"></script>
 
     <!-- 🛠️ INTERACTIVE CHECKLIST LOGIC -->
     <script>

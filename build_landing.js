@@ -156,6 +156,16 @@ function detectModelSlug(name) {
   return 'gas';
 }
 
+function formatOgImageUrl(url) {
+  const defaultOg = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
+  if (!url || url.includes('og-banner.jpg')) return defaultOg;
+  if (url.includes('cloudinary.com') && url.includes('/upload/')) {
+    const clean = url.replace(/\/upload\/(?:[^\/]+\/)?(v\d+\/)/, '/upload/$1');
+    return clean.replace('/upload/', '/upload/w_1200,h_630,c_fill,g_auto,f_jpg,q_auto/');
+  }
+  return url;
+}
+
 function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
   const safeVehicles = Array.isArray(vehicles) ? vehicles : [];
   const firstImgBySlug = {};
@@ -175,7 +185,7 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
           item: {
             '@type': 'Car',
             name: `${v.name} ${v.year || spec.year}`.trim(),
-            url: canonicalUrl,
+            url: `${canonicalUrl}#car-${v.id}`,
             brand: { '@type': 'Brand', name: 'VinFast' },
             model: spec.model,
             vehicleModelDate: String(v.year || spec.year),
@@ -187,7 +197,7 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
             vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
             fuelType: spec.fuel,
             itemCondition: 'https://schema.org/UsedCondition',
-            image: v.image_url || 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+            image: v.image_url || 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg'
           }
         }))
       : [{
@@ -206,7 +216,7 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
             vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
             fuelType: spec.fuel,
             itemCondition: 'https://schema.org/UsedCondition',
-            image: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+            image: 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg'
           }
         }];
     return {
@@ -240,7 +250,7 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
           vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
           fuelType: spec.fuel,
           itemCondition: 'https://schema.org/UsedCondition',
-          image: firstImgBySlug[slug] || 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+          image: firstImgBySlug[slug] || 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg'
         }
       };
     })
@@ -267,23 +277,14 @@ function buildSsrCarsGridHtml(modelSlug) {
       return clean.replace('/upload/', `/upload/w_${w},c_limit,f_auto,q_auto/`);
     };
 
-    let matchCount = 0;
-    const html = vehicles.map(car => {
-      const nameLower = (car.name || '').toLowerCase();
-      let modelType = 'gas';
-      if (nameLower.includes('vf 3') || nameLower.includes('vf3')) modelType = 'vf3';
-      else if (nameLower.includes('vf 5') || nameLower.includes('vf5')) modelType = 'vf5';
-      else if (nameLower.includes('vf 6') || nameLower.includes('vf6')) modelType = 'vf6';
-      else if (nameLower.includes('vf 7') || nameLower.includes('vf7')) modelType = 'vf7';
-      else if (nameLower.includes('vf 8') || nameLower.includes('vf8')) modelType = 'vf8';
-      else if (nameLower.includes('vf 9') || nameLower.includes('vf9')) modelType = 'vf9';
-      else if (nameLower.includes('e34') || nameLower.includes('vfe34')) modelType = 'vfe34';
-      else if (nameLower.includes('limo')) modelType = 'limo';
-      else if (nameLower.includes('mpv')) modelType = 'mpv';
-      else if (nameLower.includes('lux sa') || nameLower.includes('luxsa')) modelType = 'lux-sa';
-      else if (nameLower.includes('lux a') || nameLower.includes('luxa')) modelType = 'lux-a';
-      else if (nameLower.includes('fadil')) modelType = 'fadil';
+    const targetVehicles = (modelSlug && modelSlug !== 'all')
+      ? vehicles.filter(car => detectModelSlug(car.name) === modelSlug)
+      : vehicles;
+    const matchCount = targetVehicles.length;
 
+    const html = targetVehicles.map((car, idx) => {
+      const nameLower = (car.name || '').toLowerCase();
+      const modelType = detectModelSlug(car.name);
       const isElectric = nameLower.includes('vf') || nameLower.includes('e34') || nameLower.includes('điện') || nameLower.includes('limo') || nameLower.includes('mpv');
       const yearVal = car.year || '2024';
       const odoText = car.odo ? car.odo.toLocaleString('vi-VN') + ' km' : 'Siêu lướt';
@@ -291,14 +292,19 @@ function buildSsrCarsGridHtml(modelSlug) {
       const battIcon = isElectric ? icoBatt : icoFuel;
       const battPillText = isElectric ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin') : 'Xăng';
       const descriptiveAlt = `Xe ${car.name} lướt đời ${yearVal} màu ${colorText} tại Auto 28 TP.HCM`;
-      const isVisible = !modelSlug || modelSlug === 'all' || modelType === modelSlug;
-      if (isVisible) matchCount++;
-      const displayStyle = isVisible ? 'display: flex;' : 'display: none; opacity: 0; transform: scale(0.95);';
+      const priceInMillions = (car.sale_price && car.sale_price > 0) ? Math.round(car.sale_price / 1000000) : 0;
+      const priceLabel = priceInMillions > 0 ? 'Báo giá lăn bánh' : 'Liên hệ báo giá';
+      const priceText = priceInMillions >= 1000
+        ? (priceInMillions / 1000).toFixed(2).replace('.00', '').replace(/0+$/, '') + ' Tỷ'
+        : (priceInMillions > 0 ? `${priceInMillions} Triệu` : 'Liên hệ');
+      const imgLoadAttrs = idx === 0
+        ? 'loading="eager" fetchpriority="high" decoding="sync"'
+        : 'loading="lazy" decoding="async"';
 
-      return `            <article class="expressive-car-card reveal visible" data-model="${modelType}" data-price="0" data-car-id="${car.id}" style="${displayStyle}">
+      return `            <article id="car-${car.id}" class="expressive-car-card reveal visible" data-model="${modelType}" data-price="${priceInMillions}" data-car-id="${car.id}" style="display: flex;">
                 <div class="card-top">
                     <div class="card-img-container">
-                        <img src="${formatUrl(car.image_url, 400)}" width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" class="card-img" loading="lazy" decoding="async" style="${car.image_position ? `object-position: ${car.image_position};` : ''}">
+                        <img src="${formatUrl(car.image_url, 400)}" width="400" height="225" crossorigin="anonymous" alt="${descriptiveAlt}" class="card-img" ${imgLoadAttrs} style="${car.image_position ? `object-position: ${car.image_position};` : ''}">
                         <div class="card-badge card-badge--right">${icoShieldCheck}<span>Đã Check 176 Hạng Mục</span></div>
                     </div>
                     <div class="card-content-col">
@@ -316,8 +322,8 @@ function buildSsrCarsGridHtml(modelSlug) {
                         </div>
                         <div class="card-bottom">
                             <div class="price-box">
-                                <span class="price-label">Liên hệ báo giá</span>
-                                <span class="price-value">Liên hệ</span>
+                                <span class="price-label">${priceLabel}</span>
+                                <span class="price-value">${priceText}</span>
                             </div>
                             <button class="btn-card-action" aria-label="Xem chi tiết xe ${car.name}">Xem Chi Tiết Xe</button>
                         </div>
@@ -338,10 +344,8 @@ function generateShowroomHtml(modelSlug) {
   const pageTitle = routeMeta ? routeMeta.pageTitle : 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM';
   const metaDesc = routeMeta ? routeMeta.metaDesc : 'Auto 28 chuyên mua bán & định giá xe VinFast lướt uy tín tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, đo pin SOH thực tế, giao xe 24h.';
   const canonicalUrl = routeMeta ? `https://www.auto28.com.vn/${modelSlug}` : 'https://www.auto28.com.vn/';
-  const ogImage = routeMeta ? routeMeta.ogImage : 'https://www.auto28.com.vn/assets/logos/og-banner.jpg';
-  const ogImageDimensionsMeta = ogImage.includes('og-banner.jpg')
-    ? `    <meta property="og:image:width" content="1024">\n    <meta property="og:image:height" content="380">`
-    : '';
+  const ogImage = formatOgImageUrl(routeMeta ? routeMeta.ogImage : 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg');
+  const ogImageDimensionsMeta = `    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">`;
 
   // Read component partials
   const navHtml = fs.readFileSync(path.join(compDir, 'nav.html'), 'utf8');
@@ -350,7 +354,9 @@ function generateShowroomHtml(modelSlug) {
     heroHtml = heroHtml
       .replace(/<h1 id="hero-headline-title"[^>]*>[\s\S]*?<\/h1>/, `<h1 id="hero-headline-title" class="hero__headline" style="font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.15; text-align: center; letter-spacing: -0.04em;">\n                    ${routeMeta.heroHeadlineHtml}\n                </h1>`)
       .replace(/<p id="hero-direct-answer"[^>]*>[\s\S]*?<\/p>/, `<p id="hero-direct-answer" class="hero__sub" style="text-align: center; max-width: 48rem; margin-bottom: 1rem; font-size: 16px; line-height: 1.6;">\n                    ${routeMeta.heroDirectAnswer}\n                </p>`)
-      .replace(`<option value="${modelSlug}">`, `<option value="${modelSlug}" selected>`);
+      .replace(`<option value="${modelSlug}">`, `<option value="${modelSlug}" selected>`)
+      .replace('href="/dinh-gia-ban-xe"', `href="/dinh-gia-${modelSlug}"`)
+      .replace('💰 BẠN CẦN BÁN XE CŨ? ĐỊNH GIÁ NHANH TRONG 2 PHÚT ➜', `💰 BẠN CẦN BÁN XE ${routeMeta.modelName.toUpperCase()} CŨ? ĐỊNH GIÁ NHANH TRONG 2 PHÚT ➜`);
   }
   const commitmentsHtml = fs.readFileSync(path.join(compDir, 'commitments.html'), 'utf8');
   const comparisonMatrixHtml = fs.existsSync(path.join(compDir, 'comparison_matrix.html')) ? fs.readFileSync(path.join(compDir, 'comparison_matrix.html'), 'utf8') : '';
@@ -372,8 +378,10 @@ function generateShowroomHtml(modelSlug) {
             </div>
             <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>
         </div>`;
-  if (ssrCarsHtml) {
-    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid">\n${ssrCarsHtml}\n        </div>\n${emptyStateHtml}\n    </section>`);
+  if (ssrCarsResult !== null) {
+    const ssrFilteredAttr = routeMeta ? 'true' : 'false';
+    const gridInner = ssrCarsHtml ? `\n${ssrCarsHtml}\n        ` : '';
+    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n    </section>`);
   }
   if (routeMeta) {
     const dynamicH2Title = matchCount > 0 ? `${routeMeta.h2Title} (${matchCount} Xe)` : routeMeta.h2Title;
@@ -431,19 +439,35 @@ ${ogImageDimensionsMeta}
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
-    <link rel="preload" as="script" href="./cars_data.js?v=2.7.6">
-    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.7.6">
-    <link rel="modulepreload" href="./main.js?v=2.7.6">
+    <link rel="preload" as="script" href="./cars_data.js?v=2.8.0">
+    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.0">
+    <link rel="modulepreload" href="./main.js?v=2.8.0">
+    <link rel="preload" as="style" href="./style.css?v=2.8.0">
     
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
+    <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
+    </noscript>
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=2.7.6">
+    <link rel="stylesheet" href="./style.css?v=2.8.0">
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
         </style>
     </noscript>
     
+    <!-- Google Consent Mode v2 (VN Market Default Granted) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'analytics_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted'
+      });
+    </script>
     <!-- Google Tag Manager (Google Tag Gateway First-Party Mode + Auto Fallback) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -457,9 +481,10 @@ ${ogImageDimensionsMeta}
     })(window,document,'script','dataLayer','GTM-PPKRWBPC');</script>
     <!-- End Google Tag Manager -->
     
-    <!-- 🌐 FAVICON & BRAND ICON -->
+    <!-- 🌐 FAVICON, BRAND ICON & WEB MANIFEST -->
     <link rel="icon" type="image/jpeg" href="./assets/logos/logo.jpg">
     <link rel="apple-touch-icon" href="./assets/logos/logo.jpg">
+    <link rel="manifest" href="./manifest.json">
     
     <!-- 📊 STRUCTURED DATA (SEO & AEO 2026) -->
     <script type="application/ld+json">
@@ -475,7 +500,7 @@ ${ogImageDimensionsMeta}
           "telephone": "+84888813838",
           "url": "https://www.auto28.com.vn/",
           "logo": "https://www.auto28.com.vn/assets/logos/logo.jpg",
-          "image": "https://www.auto28.com.vn/assets/logos/og-banner.jpg",
+          "image": "https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg",
           "priceRange": "$$",
           "currenciesAccepted": "VND",
           "paymentAccepted": "Tiền mặt, Chuyển khoản, Hỗ trợ trả góp ngân hàng",
@@ -609,33 +634,6 @@ ${ogImageDimensionsMeta}
           ]
         },
         {
-          "@type": "HowTo",
-          "@id": "${canonicalUrl}#howto-buy",
-          "name": "Quy trình mua xe VinFast lướt 3 bước tại Auto 28",
-          "description": "3 bước mua xe VinFast lướt an toàn, bảo đảm test hãng 176 hạng mục và bàn giao tận nhà trong 24h.",
-          "totalTime": "P1D",
-          "step": [
-            {
-              "@type": "HowToStep",
-              "position": 1,
-              "name": "Lựa chọn dòng xe & Nhận tư vấn",
-              "text": "Khách hàng chọn mẫu xe VinFast (VF3, VF5, VF6, VF7, VF8, VF9) theo nhu cầu ngân sách và nhận báo giá chi tiết qua Hotline/Zalo 0888.81.38.38."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 2,
-              "name": "Kiểm tra 176 hạng mục & Lái thử",
-              "text": "Nhận biên bản kiểm định 176 hạng mục độc lập và đo dung lượng pin SOH thực tế; bao test tại xưởng dịch vụ chính hãng VinFast."
-            },
-            {
-              "@type": "HowToStep",
-              "position": 3,
-              "name": "Ký hợp đồng, Sang tên pin & Giao xe",
-              "text": "Hoàn tất thủ tục sang tên chính chủ và chuyển đổi hợp đồng pin trong 24h; hỗ trợ trả góp ngân hàng 80% và giao xe tận nhà kèm chính sách đổi trả 7 ngày."
-            }
-          ]
-        },
-        {
           "@type": "FAQPage",
           "@id": "${canonicalUrl}#faq",
           "mainEntity": [
@@ -701,8 +699,9 @@ ${inventoryItemListJson}
       ]
     }
     </script>
-    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CWV 2026 TBT OPTIMIZED) -->
+    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CWV 2026 TBT OPTIMIZED + CAPI PAGEVIEW DEDUP) -->
     <script>
+        window.__auto28_pv_id = window.__auto28_pv_id || ('pv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11));
         function loadThirdPartyPixels() {
             if (window._thirdPartyPixelsLoaded) return;
             window._thirdPartyPixelsLoaded = true;
@@ -717,7 +716,7 @@ ${inventoryItemListJson}
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '537471081061777');
-            fbq('track', 'PageView');
+            fbq('track', 'PageView', {}, { eventID: window.__auto28_pv_id });
 
             // TikTok Pixel Code (Official SDK Standard)
             !function (w, d, t) {
@@ -736,15 +735,21 @@ ${inventoryItemListJson}
                     var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(c, a);
                 };
                 ttq.load('D802OM3C77UEKU3Q3HPG');
-                ttq.page();
+                ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
+
+            if (typeof window.__auto28_onPixelsLoaded === 'function') {
+                window.__auto28_onPixelsLoaded();
+            }
         }
 
         if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadThirdPartyPixels, { timeout: 1500 });
+            window.requestIdleCallback(loadThirdPartyPixels, { timeout: 600 });
         } else {
             window.addEventListener('DOMContentLoaded', loadThirdPartyPixels, { passive: true });
         }
+        window.addEventListener('pointerdown', loadThirdPartyPixels, { once: true, passive: true });
+        window.addEventListener('scroll', loadThirdPartyPixels, { once: true, passive: true });
     </script>
     <!-- Google tag được quản lý tập trung bởi GTM-PPKRWBPC -->
     <!-- GA4 (G-PM7K9CB73D) và Google Ads (AW-18153153954) cấu hình trong GTM Dashboard -->
@@ -793,14 +798,14 @@ ${inventoryItemListJson}
     ${exitModalHtml}
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
-    <script src="./cars_data.js?v=2.7.6" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.7.6" defer></script>
-    <script src="./modules/hero-slideshow.js?v=2.7.6" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.7.6" defer></script>
-    <script src="./modules/car-filter.js?v=2.7.6" defer></script>
-    <script src="./modules/ui-effects.js?v=2.7.6" defer></script>
-    <script src="./modules/car-modal.js?v=2.7.6" defer></script>
-    <script type="module" src="./main.js?v=2.7.6"></script>
+    <script src="./cars_data.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.8.0" defer></script>
+    <script src="./modules/car-filter.js?v=2.8.0" defer></script>
+    <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
+    <script src="./modules/car-modal.js?v=2.8.0" defer></script>
+    <script type="module" src="./main.js?v=2.8.0"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const dateBadge = document.getElementById('promo-date-badge');
@@ -836,6 +841,16 @@ ${inventoryItemListJson}
             if (exitForm) {
                 exitForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
+                    const hpField = exitForm.querySelector('input[name="confirm_website_user_trap"]');
+                    if (hpField && hpField.value !== '') {
+                        if (exitModal) exitModal.style.display = 'none';
+                        return;
+                    }
+                    const focusTime = parseInt(exitForm.getAttribute('data-focus-time') || '0', 10);
+                    if (focusTime > 0 && ((Date.now() - focusTime) / 1000) < 1.5) {
+                        alert('Thao tác quá nhanh! Vui lòng kiểm tra lại số điện thoại.');
+                        return;
+                    }
                     const submitBtn = exitForm.querySelector('button[type="submit"]');
                     const rawPhone = document.getElementById('showroom-exit-phone')?.value || '';
                     const phoneCheck = typeof window.validateVNPhoneNumber === 'function'
@@ -895,15 +910,6 @@ ${inventoryItemListJson}
                 });
             }
         });
-    </script>
-
-    <!-- ⚡ SW Registration -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
-        }
     </script>
 
     <!-- ⚡ Speculation Rules API (CWV 2026 Instant Prefetch) -->

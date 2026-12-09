@@ -1,50 +1,98 @@
+# Auto 28 — Robots.txt Standard (RFC 9309 Compliant + GEO/AEO 2026 3-Tier AI Crawlers)
+# Note: Every User-agent group explicitly repeats Disallow rules because RFC 9309 does NOT inherit from User-agent: *
+
 User-agent: *
 Allow: /
 Disallow: /scratch/
 Disallow: /.agents/
+Disallow: /.agent/
 Disallow: /node_modules/
+Disallow: /api/
+Disallow: /metrics/
+Disallow: /scripts/
+Disallow: /src/
+Disallow: /styles/
+Disallow: /server.js
+Disallow: /build_landing.js
+Disallow: /build_css.js
+Disallow: /healthcheck.js
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /*.pdf$
+Disallow: /*.pptx$
 
 # 🤖 GEO & AEO 2026 — Tier 1: Search & AI Retrieval Indexers
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
+Disallow: /scratch/
+Disallow: /.agents/
+Disallow: /.agent/
+Disallow: /node_modules/
+Disallow: /api/
+Disallow: /metrics/
+Disallow: /scripts/
+Disallow: /src/
+Disallow: /styles/
+Disallow: /server.js
+Disallow: /build_landing.js
+Disallow: /build_css.js
+Disallow: /healthcheck.js
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /*.pdf$
+Disallow: /*.pptx$
 
 # 🤖 GEO & AEO 2026 — Tier 2: Live User-Triggered AI Fetchers
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: Claude-User
-Allow: /
-
 User-agent: Perplexity-User
 Allow: /
+Disallow: /scratch/
+Disallow: /.agents/
+Disallow: /.agent/
+Disallow: /node_modules/
+Disallow: /api/
+Disallow: /metrics/
+Disallow: /scripts/
+Disallow: /src/
+Disallow: /styles/
+Disallow: /server.js
+Disallow: /build_landing.js
+Disallow: /build_css.js
+Disallow: /healthcheck.js
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /*.pdf$
+Disallow: /*.pptx$
 
 # 🤖 GEO & AEO 2026 — Tier 3: Training Crawlers & Control Tokens
 User-agent: GPTBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
 User-agent: Amazonbot
-Allow: /
-
 User-agent: Google-Extended
 Allow: /
+Disallow: /scratch/
+Disallow: /.agents/
+Disallow: /.agent/
+Disallow: /node_modules/
+Disallow: /api/
+Disallow: /metrics/
+Disallow: /scripts/
+Disallow: /src/
+Disallow: /styles/
+Disallow: /server.js
+Disallow: /build_landing.js
+Disallow: /build_css.js
+Disallow: /healthcheck.js
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /*.pdf$
+Disallow: /*.pptx$
 
 # Sitemaps & LLM Context
 Sitemap: https://www.auto28.com.vn/sitemap.xml

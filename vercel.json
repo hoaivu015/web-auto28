@@ -71,6 +71,18 @@
       ]
     },
     {
+      "source": "/((?!.*\\.|metrics(?:/|$)|api(?:/|$)).*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(auto28-studio(?:\\.html)?|404(?:\\.html)?|server\\.js|build_landing\\.js|build_css\\.js|package\\.json|package-lock\\.json|scripts/.*|src/.*|styles/.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }

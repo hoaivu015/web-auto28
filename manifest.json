@@ -1,0 +1,18 @@
+{
+  "name": "Auto 28 - Hệ Thống Xe VinFast Lướt TP.HCM",
+  "short_name": "Auto 28",
+  "description": "Mua bán, kiểm định 176 hạng mục và định giá xe VinFast lướt uy tín tại TP.HCM & các tỉnh lân cận.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6FC",
+  "theme_color": "#2563EB",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/assets/logos/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

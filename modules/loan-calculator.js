@@ -373,6 +373,7 @@
         });
 
         updateUI();
+        trackLoanInteraction();
       });
     }
 
@@ -383,6 +384,7 @@
         state.loanTermMonths = parseInt(this.value, 10);
         updateQuickButtons(".quick-term-btn", state.loanTermMonths);
         updateUI();
+        trackLoanInteraction();
       });
     }
 
@@ -394,6 +396,7 @@
         if (sliderTerm) sliderTerm.value = val;
         updateQuickButtons(".quick-term-btn", val);
         updateUI();
+        trackLoanInteraction();
       });
     });
 
@@ -404,6 +407,7 @@
         state.fixedRateYear = parseFloat(this.value);
         document.querySelectorAll(".bank-select-btn").forEach(b => b.classList.remove("active"));
         updateUI();
+        trackLoanInteraction();
       });
     }
 
@@ -413,6 +417,7 @@
       sliderFloating.addEventListener("input", function () {
         state.floatingRateYear = parseFloat(this.value);
         updateUI();
+        trackLoanInteraction();
       });
     }
 
@@ -435,6 +440,7 @@
           if (sliderFloating) sliderFloating.value = floatingRate;
         }
         updateUI();
+        trackLoanInteraction();
       });
     });
 

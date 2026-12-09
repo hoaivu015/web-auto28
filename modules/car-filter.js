@@ -86,7 +86,7 @@
         'limo': {
             title: 'Kho Xe Điện VinFast LIMO Lướt Sẵn Giao Ngay',
             desc: 'Xe mua pin chính hãng, odo siêu lướt từ 2.000 km • Hồ sơ pháp lý sẵn sàng sang tên ngay trong ngày.',
-            pageTitle: 'Xe VinFast LIMO Lướt Giá Tốt TP.HCM | Auto 28',
+            pageTitle: 'Xe VinFast LIMO Lướt Giá Tốt TP.HCM (Xe Mua Pin) | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast LIMO Green Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin, Odo Từ 2.000 Km Sẵn Giao Ngay.</span>',
             heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast LIMO lướt đời 2025 (xe mua pin chính hãng, odo chỉ từ 2.000 – 6.000 km) tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và sang tên trọn gói trong ngày.'
         },
@@ -201,18 +201,31 @@
             const url = new URL(window.location.href);
             url.searchParams.delete('filter');
             url.searchParams.delete('model');
+            let canonicalHref = null;
             if (!filterVal || filterVal === 'all') {
                 window.history.replaceState(null, '', '/' + (url.search ? url.search : '') + url.hash);
+                canonicalHref = 'https://www.auto28.com.vn/';
             } else if (STATIC_MODEL_SLUGS.has(filterVal)) {
                 window.history.replaceState(null, '', '/' + filterVal + (url.search ? url.search : ''));
+                canonicalHref = 'https://www.auto28.com.vn/' + filterVal;
             } else {
                 url.searchParams.set('filter', filterVal);
                 window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+            }
+            if (canonicalHref) {
+                const canonicalEl = document.querySelector('link[rel="canonical"]');
+                if (canonicalEl) canonicalEl.setAttribute('href', canonicalHref);
             }
         } catch (e) { }
     }
 
     function applyFilter(filterVal, shouldScroll, skipUrlUpdate) {
+        const carsGrid = document.getElementById('cars-grid');
+        const initialSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '').toLowerCase() || 'all';
+        if (carsGrid && carsGrid.getAttribute('data-ssr-filtered') === 'true' && (filterVal || 'all') !== initialSlug && typeof window.ensureAllVehiclesRendered === 'function') {
+            window.ensureAllVehiclesRendered(filterVal);
+        }
+
         const filterPills = document.querySelectorAll('.filter-pill');
         if (filterPills.length > 0) {
             const targets = (filterVal || 'all').split(',').map(s => s.trim());
@@ -241,6 +254,14 @@
 
         if (!skipUrlUpdate) {
             updateUrlFilterParam(filterVal);
+            if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
+                const meta = MODEL_SEO_META[filterVal] || MODEL_SEO_META['all'];
+                window.Auto28Tracking.trackEvent('view_item_list', {
+                    item_list_id: filterVal || 'all',
+                    item_list_name: meta ? meta.title : 'Kho Xe VinFast Lướt',
+                    item_count: matchCount
+                });
+            }
         }
 
         if (shouldScroll) {

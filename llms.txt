@@ -17,7 +17,7 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 - **VinFast VF 8 (Eco / Plus AWD)**: D-SUV cao cấp 2 cầu từ 590 – 780 triệu VNĐ.
 - **VinFast VF 9 (Plus)**: E-SUV full-size 7 chỗ / 6 chỗ chủ tịch từ 1.15 – 1.45 tỷ VNĐ.
 - **VinFast LIMO Green**: MPV 7 chỗ điện thế hệ mới từ 600 – 650 triệu VNĐ (Xe mua pin chính hãng).
-- **VinFast VF MPV 7**: MPV 7 chỗ đa dụng thế hệ mới từ 670 triệu VNĐ.
+- **VinFast MPV 7**: MPV 7 chỗ đa dụng thế hệ mới từ 670 triệu VNĐ.
 - **Dòng Xe Xăng**: VinFast Fadil (240 - 280tr), Lux A2.0 (490 - 570tr), Lux SA2.0 (560 - 640tr).
 
 ## Chính Sách & Cam Kết Vàng
@@ -48,7 +48,19 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 - Xe Điện VinFast VF 9 Lướt: https://www.auto28.com.vn/vf9
 - Xe Điện VinFast LIMO Green Lướt: https://www.auto28.com.vn/limo
 - Xe Điện VinFast MPV 7 Lướt: https://www.auto28.com.vn/mpv
-- Định Giá & Bán Xe: https://www.auto28.com.vn/dinh-gia-ban-xe
+- Định Giá & Bán Xe (Tổng Hợp): https://www.auto28.com.vn/dinh-gia-ban-xe
+- Định Giá Thu Mua VF 3: https://www.auto28.com.vn/dinh-gia-vf3
+- Định Giá Thu Mua VF 5 Plus: https://www.auto28.com.vn/dinh-gia-vf5
+- Định Giá Thu Mua VF 6: https://www.auto28.com.vn/dinh-gia-vf6
+- Định Giá Thu Mua VF 7: https://www.auto28.com.vn/dinh-gia-vf7
+- Định Giá Thu Mua VF e34: https://www.auto28.com.vn/dinh-gia-vfe34
+- Định Giá Thu Mua VF 8: https://www.auto28.com.vn/dinh-gia-vf8
+- Định Giá Thu Mua VF 9: https://www.auto28.com.vn/dinh-gia-vf9
+- Định Giá Thu Mua LIMO Green: https://www.auto28.com.vn/dinh-gia-limo
+- Định Giá Thu Mua MPV 7: https://www.auto28.com.vn/dinh-gia-mpv
+- Định Giá Thu Mua Lux A2.0: https://www.auto28.com.vn/dinh-gia-lux-a
+- Định Giá Thu Mua Lux SA2.0: https://www.auto28.com.vn/dinh-gia-lux-sa
+- Định Giá Thu Mua Fadil: https://www.auto28.com.vn/dinh-gia-fadil
 - Dự Toán Trả Góp Ngân Hàng: https://www.auto28.com.vn/tinh-tra-gop
 - Hướng Dẫn Mua Xe Điện: https://www.auto28.com.vn/huong-dan-mua-xe-dien
 - Hướng Dẫn Pháp Lý & Pin: https://www.auto28.com.vn/huong-dan-phap-ly

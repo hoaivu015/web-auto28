@@ -111,7 +111,7 @@ console.log(failed === 0 ? `✅ ${files.length}/${files.length} trang PASS kiể
 |---|---|---|---|
 | **Google Ads Enhanced Conversions** | **Strict E.164 — BẮT BUỘC CÓ dấu `+`** | `+84888813838` → SHA-256 hex lowercase | `user_data.sha256_phone_number` (hoặc `phone_number` raw E.164 nếu GTM tự băm) |
 | **Meta Pixel Advanced Matching & CAPI** | **Digits-only — BẮT BUỘC BỎ dấu `+`** | `84888813838` → SHA-256 hex lowercase | `ph` |
-| **TikTok Pixel (`ttq.identify`) & Events API 2.0** | **Strict E.164 — BẮT BUỘC CÓ dấu `+`** | `+84888813838` → SHA-256 hex lowercase | `phone_number` (raw E.164 để SDK tự hash) hoặc `sha256_phone_number` / EAPI `user.phone` (đã hash từ `+84...`) |
+| **TikTok Pixel (`ttq.identify`) & Events API 2.0** | **Strict E.164 — BẮT BUỘC CÓ dấu `+`** | `+84888813838` → SHA-256 hex lowercase | `ttq.identify({ phone_number, email, external_id })` (truyền chuỗi SHA-256 hex lowercase vào đúng tên key `phone_number`/`email` của TikTok Web SDK) và EAPI `user.phone` (đã hash từ `+84...`) |
 
 **Quy chuẩn Code khi băm trong `modules/tracking-pipeline.js`:**
 - Luôn tách rõ 2 biến:
