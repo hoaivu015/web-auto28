@@ -11,98 +11,98 @@
             desc: 'Hồ sơ pháp lý đầy đủ, bao test hãng 176 hạng mục, bàn giao và giao xe tận hầm chung cư.',
             pageTitle: 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM',
             heroHeadlineHtml: 'Sở Hữu Xe VinFast Lướt Như Mới – <br><span class="text-gradient">Cam Kết 5 Tiêu Chuẩn Vàng Khi Bàn Giao.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe VinFast lướt chính hãng (VF3, VF5, VF6, VF7, VF8, VF9, Lux A, Lux SA, Fadil) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 triệu. Bao test hãng 176 hạng mục, cam kết xe nguyên bản 100%, hỗ trợ vay trả góp 80%, giao xe tận nhà 24h.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe VinFast lướt chính hãng (VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, LIMO, MPV 7, Lux A, Lux SA, Fadil) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới (cập nhật linh hoạt theo ưu đãi hãng). Bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80%, giao xe tận nhà 24h.'
         },
         'lux-a': {
             title: 'Kho Xe VinFast Lux A2.0 Lướt Sẵn Giao Ngay',
             desc: 'Đủ phiên bản Base, Plus, Premium đời 2019–2022 • Odo chuẩn từ 6.000 km, sơn zin • Động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, kiểm tra khung gầm 176 hạng mục.',
             pageTitle: 'Xe VinFast Lux A2.0 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe VinFast Lux A2.0 Lướt Tuyển Chọn – <br><span class="text-gradient">Odo Chuẩn, Bao Test Hãng 176 Hạng Mục.</span>',
-            heroDirectAnswer: 'Auto 28 chuyên cung cấp xe VinFast Lux A lướt (đủ 3 bản Base, Plus, Premium đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 490 – 570 triệu. Odo chuẩn từ 6.000 km, động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, hỗ trợ trả góp 70%, giao xe tận nhà 24h.'
+            heroDirectAnswer: 'Auto 28 chuyên cung cấp xe VinFast Lux A2.0 lướt (đủ 3 bản Base, Plus, Premium đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 45% – 55% so với giá lăn bánh ban đầu. Odo chuẩn, động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, hỗ trợ trả góp 70%, giao xe tận nhà 24h.'
         },
         'lux-sa': {
             title: 'Kho Xe VinFast Lux SA2.0 Lướt Sẵn Giao Ngay',
             desc: 'SUV 7 chỗ gầm cao máy 2.0L Turbo BMW N20 • Đủ bản Base, Plus, Full đời 2019–2022 • Odo chuẩn, kiểm tra khung gầm và bao test hãng 176 hạng mục.',
             pageTitle: 'Xe VinFast Lux SA2.0 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu SUV 7 Chỗ VinFast Lux SA2.0 Lướt – <br><span class="text-gradient">Khung Gầm Chuẩn Đức, Bao Test Hãng Toàn Quốc.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Lux SA2.0 lướt 7 chỗ (bản Base, Plus, Full đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 560 – 640 triệu. Cam kết odo chuẩn, sơn zin, kiểm tra khung gầm 176 hạng mục chính hãng, sang tên trọn gói trong ngày.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Lux SA2.0 lướt 7 chỗ (bản Base, Plus, Full đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 50% – 60% so với giá lăn bánh ban đầu. Cam kết odo chuẩn, sơn zin, kiểm tra khung gầm 176 hạng mục chính hãng, sang tên trọn gói trong ngày.'
         },
         'fadil': {
             title: 'Kho Xe VinFast Fadil Lướt Sẵn Giao Ngay',
             desc: 'Hatchback đô thị máy 1.4L bền bỉ • Đời 2020–2022 odo chuẩn, sơn zin, bao test hãng 176 hạng mục, sang tên trọn gói trong ngày.',
             pageTitle: 'Xe VinFast Fadil Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe VinFast Fadil Lướt Nguyên Bản – <br><span class="text-gradient">Máy 1.4L Bền Bỉ, Sang Tên Ngay Trong Ngày.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Fadil lướt (Base, Nâng Cao, Cao Cấp đời 2020–2022) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 – 280 triệu. Cam kết odo chuẩn, không đâm đụng ngập nước, bao test hãng 176 hạng mục và hỗ trợ trả góp 70%.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Fadil lướt (Base, Nâng Cao, Cao Cấp đời 2020–2022) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 35% – 45% so với giá lăn bánh ban đầu. Cam kết odo chuẩn, không đâm đụng ngập nước, bao test hãng 176 hạng mục và hỗ trợ trả góp 70%.'
         },
         'vf3': {
             title: 'Kho Xe Điện VinFast VF 3 Lướt Sẵn Giao Ngay',
             desc: 'Mini e-SUV đô thị siêu lướt • Xe mua pin chính hãng, odo chuẩn từ 1.200 km, sẵn xe giao ngay trong ngày tại TP.HCM.',
             pageTitle: 'Xe VinFast VF 3 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 3 Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin Chính Hãng, Sẵn Xe Giao Ngay.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 3 lướt (xe mua pin, đã lên sẵn phụ kiện cao cấp) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 – 310 triệu. Odo siêu lướt từ 1.200 km, đo SOH pin thực tế, bao test hãng 176 hạng mục, giao xe tận nhà 24h.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 3 lướt (xe mua pin, nhiều xe đã lên sẵn phụ kiện) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, giao xe tận nhà 24h.'
         },
         'vf5': {
             title: 'Kho Xe Điện VinFast VF 5 Plus Lướt Sẵn Giao Ngay',
             desc: 'A-SUV điện kinh tế tối ưu • Xe mua pin & xe thuê pin, đo SOH pin thực tế > 92%, bao test hãng 176 hạng mục.',
             pageTitle: 'Xe VinFast VF 5 Plus Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 5 Plus Lướt – <br><span class="text-gradient">Xe Mua Pin, SOH > 92%, Kinh Tế Tối Ưu.</span>',
-            heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast VF 5 Plus lướt đời 2024–2025 (xe mua pin & xe thuê pin) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 350 – 460 triệu. Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.'
+            heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast VF 5 Plus lướt (xe mua pin & xe thuê pin) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.'
         },
         'vf6': {
             title: 'Kho Xe Điện VinFast VF 6 Lướt Sẵn Giao Ngay',
             desc: 'B-SUV gia đình hiện đại (Eco / Plus) • Odo chuẩn, bảo hành chính hãng dài hạn, hỗ trợ trả góp 80% giá trị xe.',
             pageTitle: 'Xe VinFast VF 6 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 6 Lướt (Eco/Plus) – <br><span class="text-gradient">Odo Chuẩn, Bảo Hành Chính Hãng Dài Hạn.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 6 lướt (bản Eco & Plus đời 2024–2025) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 565 – 630 triệu. Xe mua pin chính hãng, odo từ 13.000 km, bao test hãng 176 hạng mục, hỗ trợ sang tên trọn gói trong ngày.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 6 lướt (Eco & Plus) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Xe mua pin chính hãng, odo chuẩn, bao test hãng 176 hạng mục, hỗ trợ sang tên trọn gói trong ngày.'
         },
         'vf7': {
             title: 'Kho Xe Điện VinFast VF 7 Lướt Sẵn Giao Ngay',
             desc: 'C-SUV thể thao mạnh mẽ (Eco / Plus / Hỏa Long) • Odo siêu lướt từ 181 km, cam kết nguyên bản 100%, bao test hãng.',
             pageTitle: 'Xe VinFast VF 7 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
             heroHeadlineHtml: 'Sở Hữu C-SUV VinFast VF 7 Siêu Lướt – <br><span class="text-gradient">Odo Từ 181 Km, Nguyên Bản 100% Như Mới.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 7 lướt (bản Eco, Plus AWD và bản giới hạn Hỏa Long) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 740 – 850 triệu. Odo siêu lướt từ 181 km, cam kết SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 7 lướt (Eco, Plus AWD và bản giới hạn Hỏa Long) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.'
         },
         'vfe34': {
             title: 'Kho Xe Điện VinFast VF e34 Lướt Sẵn Giao Ngay',
             desc: 'C-SUV điện rộng rãi, tiết kiệm • Kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.',
             pageTitle: 'Xe VinFast VF e34 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF e34 Lướt – <br><span class="text-gradient">Kiểm Định Pin SOH Thực Tế, Sang Tên 24h.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF e34 lướt tại TP.HCM, Bình Dương, Đồng Nai với giá từ 420 – 480 triệu. Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin chính chủ trong 24 giờ.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF e34 lướt tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 25% – 35% so với giá lăn bánh ban đầu. Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin chính chủ trong 24 giờ.'
         },
         'vf8': {
             title: 'Kho Xe Điện VinFast VF 8 Lướt Sẵn Giao Ngay',
             desc: 'D-SUV 2 cầu AWD cao cấp (Eco / Plus) • Cam kết dung lượng pin SOH thực tế, bao test hãng 176 hạng mục toàn quốc.',
             pageTitle: 'Xe VinFast VF 8 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
             heroHeadlineHtml: 'Sở Hữu D-SUV Điện VinFast VF 8 Lướt – <br><span class="text-gradient">2 Cầu AWD Mạnh Mẽ, Bảo Hành Chính Hãng 10 Năm.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 8 lướt (Eco & Plus AWD) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 590 – 780 triệu. Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 80% và đổi trả trong 7 ngày.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 8 lướt (Eco & Plus AWD) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 20% – 30% so với giá lăn bánh xe mới. Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 80% và đổi trả trong 7 ngày.'
         },
         'vf9': {
             title: 'Kho Xe Điện VinFast VF 9 Lướt Sẵn Giao Ngay',
             desc: 'E-SUV Full-size 6 chỗ / 7 chỗ chủ tịch • Odo chuẩn, tiếp nối bảo hành chính hãng 10 năm, bàn giao tận nhà.',
             pageTitle: 'Xe VinFast VF 9 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu E-SUV Chủ Tịch VinFast VF 9 Lướt – <br><span class="text-gradient">Đẳng Cấp 6 Chỗ Captain, Giao Xe Tận Nhà.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 9 lướt (Eco & Plus 6 chỗ / 7 chỗ) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 1.15 – 1.45 tỷ. Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.'
+            heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 9 lướt (Eco & Plus 6 chỗ / 7 chỗ) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.'
         },
         'limo': {
             title: 'Kho Xe Điện VinFast LIMO Lướt Sẵn Giao Ngay',
             desc: 'Xe mua pin chính hãng, odo siêu lướt từ 2.000 km • Hồ sơ pháp lý sẵn sàng sang tên ngay trong ngày.',
             pageTitle: 'Xe VinFast LIMO Lướt Giá Tốt TP.HCM (Xe Mua Pin) | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast LIMO Green Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin, Odo Từ 2.000 Km Sẵn Giao Ngay.</span>',
-            heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast LIMO lướt đời 2025 (xe mua pin chính hãng, odo chỉ từ 2.000 – 6.000 km) tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và sang tên trọn gói trong ngày.'
+            heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast LIMO Green lướt (xe mua pin chính hãng, odo siêu lướt) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và sang tên trọn gói trong ngày.'
         },
         'mpv': {
             title: 'Kho Xe Điện VinFast MPV 7 Lướt Sẵn Giao Ngay',
             desc: 'MPV 7 chỗ đa dụng thế hệ mới • Bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.',
             pageTitle: 'Xe VinFast MPV 7 Lướt Giá Tốt TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Điện 7 Chỗ VinFast MPV 7 Lướt – <br><span class="text-gradient">Rộng Rãi Đa Dụng, Bao Test Hãng 176 Hạng Mục.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp dòng xe điện 7 chỗ VinFast MPV 7 lướt tại TP.HCM, Bình Dương, Đồng Nai với giá từ 670 triệu. Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe tận nhà 24h.'
+            heroDirectAnswer: 'Auto 28 cung cấp dòng xe điện 7 chỗ VinFast MPV 7 lướt tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe tận nhà 24h.'
         },
         'gas': {
             title: 'Kho Xe Xăng VinFast Lướt (Lux A, Lux SA, Fadil)',
             desc: 'Tuyển chọn dòng xe xăng VinFast lướt (Lux A2.0, Lux SA2.0, Fadil) • Odo chuẩn, máy móc & hộp số nguyên bản, bao test hãng 176 hạng mục.',
             pageTitle: 'Xe Xăng VinFast Lướt (Lux A, Lux SA, Fadil) TP.HCM | Auto 28',
             heroHeadlineHtml: 'Sở Hữu Xe Xăng VinFast Lướt Tuyển Chọn – <br><span class="text-gradient">Lux A, Lux SA & Fadil Nguyên Bản 100%.</span>',
-            heroDirectAnswer: 'Auto 28 cung cấp các dòng xe xăng VinFast lướt (Lux A2.0, Lux SA2.0, Fadil) tại TP.HCM, Bình Dương, Đồng Nai với giá từ 240 – 640 triệu. Cam kết odo chuẩn, động cơ & hộp số nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng.'
+            heroDirectAnswer: 'Auto 28 cung cấp các dòng xe xăng VinFast lướt (Lux A2.0, Lux SA2.0, Fadil) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 35% – 55% so với giá lăn bánh ban đầu. Cam kết odo chuẩn, động cơ & hộp số nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng.'
         }
     };
 

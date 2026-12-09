@@ -3,7 +3,7 @@
  * Strategy: Stale-While-Revalidate with Cache Quota Safety & Search Normalization
  */
 
-const CACHE_NAME = 'auto28-v2.8.1-cache';
+const CACHE_NAME = 'auto28-v2.8.2-cache';
 const MAX_IMAGE_CACHE_ITEMS = 30;
 const PRECACHE_ASSETS = [
     '/',
@@ -12,7 +12,7 @@ const PRECACHE_ASSETS = [
     '/modules/tracking-pipeline.js?v=2.8.0',
     '/modules/hero-slideshow.js?v=2.8.0',
     '/modules/ai-valuation.js?v=2.8.0',
-    '/modules/car-filter.js?v=2.8.0',
+    '/modules/car-filter.js?v=2.8.2',
     '/modules/ui-effects.js?v=2.8.0',
     '/modules/car-modal.js?v=2.8.1',
     '/assets/logos/logo.jpg',
