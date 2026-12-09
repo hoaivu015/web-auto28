@@ -352,7 +352,7 @@
                     monthlyEstEl.innerHTML = `💳 Trả trước từ <strong style="color: var(--color-accent-blue);">${carInfo.prepay}</strong> (${carInfo.monthly || ''})`;
                 } else {
                     monthlyEstEl.style.display = 'block';
-                    monthlyEstEl.innerHTML = `⚡ <strong>Nhận báo giá lăn bánh trọn gói tốt nhất</strong> • Hỗ trợ sang tên 24h`;
+                    monthlyEstEl.innerHTML = `⚡ <strong>Nhận báo giá lăn bánh trọn gói tốt nhất</strong> • Hỗ trợ sang tên`;
                 }
             }
 

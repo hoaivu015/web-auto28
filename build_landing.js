@@ -108,7 +108,7 @@ const SEO_ROUTES_CONFIG = {
     metaDesc: 'Mua bán xe điện VinFast VF e34 lướt tại Auto 28 TP.HCM. Kiểm định SOH pin thực tế, sang tên hợp đồng pin trọn gói 24h, bao test hãng 176 hạng mục.',
     h2Title: 'Kho Xe Điện VinFast VF e34 Lướt Sẵn Giao Ngay',
     h2Desc: 'C-SUV điện rộng rãi, tiết kiệm • Kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF e34 Lướt – <br><span class="text-gradient">Kiểm Định Pin SOH Thực Tế, Sang Tên 24h.</span>',
+    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF e34 Lướt – <br><span class="text-gradient">Kiểm Định Pin SOH Thực Tế, Hỗ Trợ Sang Tên.</span>',
     heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF e34 lướt tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 25% – 35% so với giá lăn bánh ban đầu. Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin chính chủ trong 24 giờ.',
     ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   },
@@ -453,7 +453,7 @@ ${ogImageDimensionsMeta}
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
     <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
-    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.1">
+    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.3">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
     <link rel="preload" as="style" href="./style.css?v=2.8.0">
     
@@ -815,9 +815,9 @@ ${inventoryItemListJson}
     <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
     <script src="./modules/ai-valuation.js?v=2.8.0" defer></script>
-    <script src="./modules/car-filter.js?v=2.8.2" defer></script>
+    <script src="./modules/car-filter.js?v=2.8.3" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
-    <script src="./modules/car-modal.js?v=2.8.1" defer></script>
+    <script src="./modules/car-modal.js?v=2.8.3" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -881,7 +881,7 @@ ${inventoryItemListJson}
                     }
                     const tgToken = window.activeTelegramToken || '8354150269:AAF2da1-GZAXNgDVplWot053UDETG7CX5ss';
                     const tgChatId = window.activeTelegramChatId || '2117317097';
-                    const tgMsg = '<b>🎁 YÊU CẦU VOUCHER 5 TRIỆU (EXIT POPUP)</b>\\n📞 SĐT: <a href="tel:' + cleanPhone + '">' + cleanPhone + '</a>\\n⏰ Lúc: ' + new Date().toLocaleString('vi-VN');
+                    const tgMsg = '<b>📋 YÊU CẦU BẢNG GIÁ LĂN BÁNH (EXIT POPUP)</b>\\n📞 SĐT: <a href="tel:' + cleanPhone + '">' + cleanPhone + '</a>\\n⏰ Lúc: ' + new Date().toLocaleString('vi-VN');
                     const tgParams = new URLSearchParams({ chat_id: tgChatId, text: tgMsg, parse_mode: 'HTML', disable_web_page_preview: true });
                     let submittedOk = false;
                     try {
@@ -901,10 +901,10 @@ ${inventoryItemListJson}
                     if (window.Auto28Tracking && typeof window.Auto28Tracking.dispatchLeadTracking === 'function') {
                         window.Auto28Tracking.dispatchLeadTracking({
                             phone: cleanPhone,
-                            carName: 'Voucher 5 Triệu Showroom',
+                            carName: 'Bảng Giá Lăn Bánh Showroom',
                             formId: 'showroom-exit-form',
                             formType: 'showroom_exit_lead',
-                            leadType: 'Exit_Intent_Voucher',
+                            leadType: 'Exit_Intent_Quote',
                             value: 0
                         });
                     } else {
@@ -913,7 +913,7 @@ ${inventoryItemListJson}
                         window.dataLayer.push({ 'event': 'generate_lead', 'event_id': eventId, 'form_id': 'showroom-exit-form', 'form_type': 'showroom_exit_lead', 'timestamp': new Date().toISOString() });
                         window.dataLayer.push({ 'event': 'form_lead_success', 'event_id': eventId, 'cro_event': 'showroom_exit_lead' });
                     }
-                    alert('🎉 Cảm ơn bạn! Auto28 đã ghi nhận SĐT ' + rawPhone + ' để gửi bảng giá lăn bánh ưu đãi và Voucher +5 Triệu qua Zalo!');
+                    alert('🎉 Cảm ơn bạn! Auto 28 đã ghi nhận SĐT ' + rawPhone + ' và sẽ gửi bảng giá lăn bánh mới nhất qua Zalo trong ít phút!');
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.textContent = originalText;
