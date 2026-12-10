@@ -1,5 +1,117 @@
 window.staticCarsData = [
   {
+    "id": 1796904291324,
+    "name": "VinFast LIMO",
+    "year": 2025,
+    "odo": 50000,
+    "color": "Bạc",
+    "battery_type": "Xe mua pin",
+    "sale_price": 530000000,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904274/inventory/fe8lji2zk21a0r6lklfo.jpg",
+    "notes": "Phim cách nhiệt, Lót sàn,",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904274/inventory/fe8lji2zk21a0r6lklfo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904276/inventory/vxxlxcvevcnd57mfsd4f.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904276/inventory/ejurgniydc8fgjvhivru.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904277/inventory/osbpjojcxjdofxiauc8x.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904278/inventory/jdsquwynu35puq9g0fhc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904279/inventory/hccjk7fe6dainvd4mljn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904280/inventory/rfmhmcvkqfs2suusylsf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904281/inventory/t8zwdrhfec9rsbrmsjqa.jpg",
+    "image_position": "center 60%"
+  },
+  {
+    "id": 1796904217634,
+    "name": "VinFast LUX A Pre",
+    "year": 2019,
+    "odo": 106000,
+    "color": "Xám Wrap Trắng",
+    "battery_type": "",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904179/inventory/cdixerznaol9vbkjjzcv.jpg",
+    "notes": "Phim cách nhiệt 3M, Lót sàn 5D,...",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904178/inventory/yxfhsqrytzlukwsbdi1z.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904179/inventory/cdixerznaol9vbkjjzcv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904180/inventory/fsl8lk5fbnpx0cautr6r.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904181/inventory/mharovhwy1anppjsvkbk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904182/inventory/fz62eatokontos5gandp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904183/inventory/z48tgwvbfygnuws57gtf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904184/inventory/fvljkud5asnxnoeqz0ne.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904185/inventory/d518gvop1ydzyg3hzysi.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904186/inventory/waftqvayqp4dmyj2esmv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904188/inventory/cdpti0pfhjz8ribuily9.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904189/inventory/vj0bqefdfjdwi9furok2.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904190/inventory/qrwmy0g8xn9suachwjnr.jpg",
+    "image_position": "center 50%"
+  },
+  {
+    "id": 1796904122457,
+    "name": "VinFast LUX A Pre",
+    "year": 2022,
+    "odo": 36000,
+    "color": "Màu Đỏ",
+    "battery_type": "",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904084/inventory/cfh9azq8mclmq4bzphyd.jpg",
+    "notes": "Phim cách nhiệt 3M, Lót sàn, Mâm phay CNC, 4 lốp Runflat, sub gầm, đèn bi led, áp suất lốp, lẫy số vô lăng...",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904082/inventory/pxqmxxna1j2mzzvsqhqw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904084/inventory/cfh9azq8mclmq4bzphyd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904084/inventory/npuoqqnpiorbobdjik3s.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904085/inventory/z3yngpstnlnmtzndr6gw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904086/inventory/ggvmwop8uyi0pl3vllum.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904087/inventory/cvzwupyqldqdfiti6t1r.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904088/inventory/x1iv7p0qluvqpxfdkvb1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904089/inventory/cyfnzq0xdcur1ciipsdf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904090/inventory/zegr97gluufciqnazgf5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904091/inventory/qqcfqwidlmhw1tqg8hw2.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904092/inventory/yz4krzyq8lvfxrclzcbb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904093/inventory/iv2rklnwzmiaukkl8gpp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904093/inventory/y2d47umpheguuglgrvih.jpg",
+    "image_position": "center 75%"
+  },
+  {
+    "id": 1796904029190,
+    "name": "VinFast LUX A Plus",
+    "year": 2019,
+    "odo": 45000,
+    "color": "Màu Trắng",
+    "battery_type": "",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904012/inventory/m3cwqastuencmbflbjyp.jpg",
+    "notes": "Phim cách nhiệt 3M, Lót sàn,..",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904011/inventory/pcie41wtmfu7aa7gua9g.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904012/inventory/m3cwqastuencmbflbjyp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904013/inventory/fykccyogmbclp7ey8oqs.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904014/inventory/so9go856vcdyj6xxjoqe.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904015/inventory/mxn14oueco7jwuolweif.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904016/inventory/li4u1hwic3wstnftypyb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904017/inventory/lovfqh9fd4srckobvxeh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904018/inventory/fke4xsunn2rpfnh7qhyj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904019/inventory/z4j1uafbpfyauouw1zux.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904020/inventory/szeql9ikth4ocmdbgvxd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904020/inventory/e3g26ukiq6biuao47scz.jpg",
+    "image_position": "center 50%"
+  },
+  {
+    "id": 1796903975511,
+    "name": "VinFast VF 5 Plus",
+    "year": 2025,
+    "odo": 67000,
+    "color": "Màu Đỏ",
+    "battery_type": "Xe mua pin",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903960/inventory/zohht47xktc1nuvk66wj.jpg",
+    "notes": "Phim cách nhiệt, Lót sàn, Ốp Pin, ...",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903959/inventory/seugnki4aq2pohnydare.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903960/inventory/zohht47xktc1nuvk66wj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903960/inventory/g7weeqmcv8yttuocvvje.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903961/inventory/zndsndhfxgajsprhvryd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903962/inventory/aohwtjnal7cz80zmvfqj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903963/inventory/kw6y35fi6mt1hs6uxphk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903964/inventory/ejrbogy57ssuimmuxioj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903965/inventory/hponzvxlwzufx0ivuyij.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903965/inventory/zpamxczlqmnggteudvzs.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903966/inventory/plnjodqqlvb1amkhe8ub.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903968/inventory/dap3tdtrpgo265gioajw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903968/inventory/yrgevmzzwpctyxa0itjh.jpg",
+    "image_position": "center 50%"
+  },
+  {
+    "id": 1796903912821,
+    "name": "VinFast LUX A Pre",
+    "year": 2020,
+    "odo": 67000,
+    "color": "Màu Đen",
+    "battery_type": "",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903899/inventory/d5s54pe3l63zbonpedoo.jpg",
+    "notes": "Phim cách nhiệt 3M, Lót sàn, Camera hành trình,..",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903899/inventory/ldqzgiq8fvcgxesyudic.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903899/inventory/d5s54pe3l63zbonpedoo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903900/inventory/mqaqhamboiiymq1pdk15.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903901/inventory/x6fnn4tkjssflkokkz5i.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903902/inventory/jwzbmcuho9yxx6f1ie38.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903903/inventory/bczjvwllfzzfm07aox9h.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903904/inventory/nzlwecwaykuy4fz2i3nh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903905/inventory/uhlcopk6k5m2mn1ls6x8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903905/inventory/lcwwcqvubgg04k7hkium.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903906/inventory/wgurt4zegrutfts9r7s5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903907/inventory/eu5nxt9noxmcmo80we3a.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903908/inventory/vnmcxhszptlfusctlvg3.jpg",
+    "image_position": "center 50%"
+  },
+  {
+    "id": 1796903822038,
+    "name": "VinFast VF 3",
+    "year": 2025,
+    "odo": 26000,
+    "color": "Màu Trắng",
+    "battery_type": "Xe mua pin",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903802/inventory/xfpdh66pvpyun2uq1rj6.jpg",
+    "notes": "Lót Sàn, dán phim, Áo ghế, Camera lùi,...",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903802/inventory/uozf7gnk6fq1iyzbw6y8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903802/inventory/xfpdh66pvpyun2uq1rj6.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903803/inventory/xmx9bficwlvsghld7cjd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903804/inventory/wqtutkmy7dea3rsd5dxp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903805/inventory/ts4dy7igqbd00xog3kzk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903805/inventory/bgamg5nrjetadmsnyund.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903806/inventory/jqe7ezsyhhdviw4ikdor.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903807/inventory/aze3dr5yiaxzevyowdhu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903808/inventory/ouiyjbpwo55xlropone2.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903808/inventory/rqsbdl1ay82telssthug.jpg",
+    "image_position": "center 50%"
+  },
+  {
+    "id": 1796903707091,
+    "name": "VinFast VF 3",
+    "year": 2025,
+    "odo": 12000,
+    "color": "Màu Xám",
+    "battery_type": "Xe mua pin",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903672/inventory/bsa6ntpkwcrtqjpn8kvl.jpg",
+    "notes": "",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903671/inventory/meswfagmjrvcxk18lsyk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903672/inventory/bsa6ntpkwcrtqjpn8kvl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903673/inventory/tegr7csytw0qjxb6ocn5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903674/inventory/g0n2gxibywxvewriheve.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903675/inventory/ib8k7cmyys22ypukvk7t.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903676/inventory/c9wglr8bi4b2p6ccid9d.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903677/inventory/c4zf7xvxw2ok1wtmkfm0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903678/inventory/gpg8015897xs8evsuflc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903679/inventory/nwn8icb73hiu5vooqcfo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796903679/inventory/qm1tpnrcj3kov4ebd49q.jpg",
+    "image_position": "center 50%"
+  },
+  {
     "id": 1781709575829,
     "name": "VinFast VF 5",
     "year": 2024,
@@ -22,9 +134,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709448/inventory/ewa3yyqts4rhldte2buv.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709464/inventory/dwfhbq3rbe0ddjtvhps5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709465/inventory/bz6k33uqwy76sjfs5fei.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709464/inventory/jnwuke0vmc3gvscmrpmw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709464/inventory/h5hizhkjglhiaoku02na.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709476/inventory/lykvzgynfgmameqsg62a.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/xodagxugc1a5lfee6uw9.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709476/inventory/h6iydw57m0qcnyfrmijq.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/dso1pkkkr5430nk7flmg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/oxbcupuekz401fudipcj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/rhbzhth3azyjips4olza.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709464/inventory/dwfhbq3rbe0ddjtvhps5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709465/inventory/bz6k33uqwy76sjfs5fei.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709464/inventory/jnwuke0vmc3gvscmrpmw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709464/inventory/h5hizhkjglhiaoku02na.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709476/inventory/lykvzgynfgmameqsg62a.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/xodagxugc1a5lfee6uw9.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709476/inventory/h6iydw57m0qcnyfrmijq.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/dso1pkkkr5430nk7flmg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/oxbcupuekz401fudipcj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709477/inventory/rhbzhth3azyjips4olza.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781709386412,
@@ -36,9 +148,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709366/inventory/gehgz48kyrfao336efyb.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709377/inventory/zdxy0ggs9arswfea9qhx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709377/inventory/hs6xtevbklnf0tkj1bqp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709378/inventory/kfhrdmyryjeyso6olpdj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709378/inventory/rqu2xgxmsgciq5txag3x.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709379/inventory/qrvuzucyx31erknxdnju.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709378/inventory/aryjms2ln7wlp5yftzb1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709379/inventory/faoihrzqeeh4yz4511fb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709379/inventory/bylmskeppjqbrkqy1wol.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709377/inventory/zdxy0ggs9arswfea9qhx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709377/inventory/hs6xtevbklnf0tkj1bqp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709378/inventory/kfhrdmyryjeyso6olpdj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709378/inventory/rqu2xgxmsgciq5txag3x.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709379/inventory/qrvuzucyx31erknxdnju.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709378/inventory/aryjms2ln7wlp5yftzb1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709379/inventory/faoihrzqeeh4yz4511fb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709379/inventory/bylmskeppjqbrkqy1wol.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781709295145,
@@ -63,9 +175,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709177/inventory/ci5f0omtx7mjovhtvya8.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709182/inventory/jwbakh50bbaklikdgbia.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709183/inventory/u1m82sggfjcmqcjqghlq.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709183/inventory/mv2jhxkwcpmnz7ed6bre.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709182/inventory/idfoufqraljlqtfmrysb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709182/inventory/htnihx36letonbnu5jwr.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709183/inventory/rimfnr7lnv8njpzndvxh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/zuwewyxhxu10xrh52ouu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/fhktkgoe8ffdpqeurfn3.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/xzxpu8byzm6mnblr6rjj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/oh0vovh8l4xd0sfzjzii.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709185/inventory/osptkstsrqwupbctxd11.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709182/inventory/jwbakh50bbaklikdgbia.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709183/inventory/u1m82sggfjcmqcjqghlq.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709183/inventory/mv2jhxkwcpmnz7ed6bre.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709182/inventory/idfoufqraljlqtfmrysb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709182/inventory/htnihx36letonbnu5jwr.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709183/inventory/rimfnr7lnv8njpzndvxh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/zuwewyxhxu10xrh52ouu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/fhktkgoe8ffdpqeurfn3.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/xzxpu8byzm6mnblr6rjj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709184/inventory/oh0vovh8l4xd0sfzjzii.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709185/inventory/osptkstsrqwupbctxd11.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781709112735,
@@ -77,9 +189,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709092/inventory/rwubuzxz8gja6b8cauqh.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/iujazpvynxrrp67ndez4.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/n9k9xfwhoq13ysriy1hw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709103/inventory/vhuldacyqzeapfftg1fn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709103/inventory/icyxputi3nhqaj5dglcb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/x22ydauarvj3qju9nt6r.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/m9fxjaryjspbce4ztgyh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/otmjlpbqno8apyyaof2n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/vhlw4osimzbray55gixg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/lj8omahorn1gocsoa7nh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/cctw3jrn1wgxvh8ytigx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/f2jdyhxcau3f8vcbykww.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/iujazpvynxrrp67ndez4.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/n9k9xfwhoq13ysriy1hw.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709103/inventory/vhuldacyqzeapfftg1fn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709103/inventory/icyxputi3nhqaj5dglcb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/x22ydauarvj3qju9nt6r.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709102/inventory/m9fxjaryjspbce4ztgyh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/otmjlpbqno8apyyaof2n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/vhlw4osimzbray55gixg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/lj8omahorn1gocsoa7nh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/cctw3jrn1wgxvh8ytigx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709104/inventory/f2jdyhxcau3f8vcbykww.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781709020285,
@@ -104,9 +216,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/oxqcdqoorcxhqtwh3ldw.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708927/inventory/rci9pmsfvn60zxibgj62.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708923/inventory/uweczombgay5j1hskoeg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708924/inventory/sqcg2m7dw9f0cwvxzgi6.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708924/inventory/hlo7tqenxdqalbhsk7rg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708924/inventory/m4xfflvxwel0dolbmh9n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/xyf9jy7gewnfzr8ndcwp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/jzl2twt9ipvozqhmd4d7.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/a7jfnve0oqpleqgeb4xb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/hsmxgcx2cq7j7bzzslbc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/boojcguo4ni3lhilw0rd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/ijeloozaqppprmefbuvf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/e6jgabet9spampixjmar.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708927/inventory/mp6hcmq1p8mkea4hhbfw.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708927/inventory/rci9pmsfvn60zxibgj62.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708923/inventory/uweczombgay5j1hskoeg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708924/inventory/sqcg2m7dw9f0cwvxzgi6.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708924/inventory/hlo7tqenxdqalbhsk7rg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708924/inventory/m4xfflvxwel0dolbmh9n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/xyf9jy7gewnfzr8ndcwp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/jzl2twt9ipvozqhmd4d7.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/a7jfnve0oqpleqgeb4xb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708925/inventory/hsmxgcx2cq7j7bzzslbc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/boojcguo4ni3lhilw0rd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/ijeloozaqppprmefbuvf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708926/inventory/e6jgabet9spampixjmar.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708927/inventory/mp6hcmq1p8mkea4hhbfw.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781708830645,
@@ -144,9 +256,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708596/inventory/es90jtyqysmmnulp98be.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/c9wptd0chricnc3obwqu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708602/inventory/uzhenvh0ogvcetd1mrxf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/uqnnxvanakttmvoczsap.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708602/inventory/osnprzkotk7apfej4dbk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708602/inventory/mufcbsfzl6gbeqsho68e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/f2a3lip7jlfwswt9qmtk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/yowq6cf7zokodoeelf5n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/y0gxhctnonnc8fs5smfs.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/odsusle83ohvy5zdgeya.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/hthmip61uwc3bxhbciwh.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/c9wptd0chricnc3obwqu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708602/inventory/uzhenvh0ogvcetd1mrxf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/uqnnxvanakttmvoczsap.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708602/inventory/osnprzkotk7apfej4dbk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708602/inventory/mufcbsfzl6gbeqsho68e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/f2a3lip7jlfwswt9qmtk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/yowq6cf7zokodoeelf5n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/y0gxhctnonnc8fs5smfs.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/odsusle83ohvy5zdgeya.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708603/inventory/hthmip61uwc3bxhbciwh.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781708536967,
@@ -171,9 +283,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708428/inventory/oteggo6zalcmq0q6h5ry.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/q0yuk1xoifhuswcidxwv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/xe9gapi62jluyon9autl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708433/inventory/eguh2vxxk0cfrpexxbeb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/l0au79vfv1nnmrmu8f0e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708433/inventory/jz6eph1nvgqejxl1ibbu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708433/inventory/wzzvnpda8vicye7pwsw1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/d7irhvyuqa0sdf6wktnf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/ypuhhbq868wmt6yybxno.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/yoogrvggka5uklxwe8m1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/ekautbk0ovopz8vxtdye.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/uzctkgc5ps23hlcox4xo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/rkymehubr9n4ia3jamb5.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/q0yuk1xoifhuswcidxwv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/xe9gapi62jluyon9autl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708433/inventory/eguh2vxxk0cfrpexxbeb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/l0au79vfv1nnmrmu8f0e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708433/inventory/jz6eph1nvgqejxl1ibbu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708433/inventory/wzzvnpda8vicye7pwsw1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/d7irhvyuqa0sdf6wktnf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708434/inventory/ypuhhbq868wmt6yybxno.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/yoogrvggka5uklxwe8m1.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/ekautbk0ovopz8vxtdye.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/uzctkgc5ps23hlcox4xo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708435/inventory/rkymehubr9n4ia3jamb5.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781708397310,
@@ -198,9 +310,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708250/inventory/z3eduifxi3mxppun4daw.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/hp7owwcff7zxioydknwn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/tkxzjka93fpjy89uhg6l.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/rutgcmxy8zlv5xsnii1e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/j8fysg73oblzgesmqiko.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/tkz8xznpry2freol5fkq.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/wta5qox7ofh1ctesgq6j.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/oorrddtbcia8utfop2cn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/q5hgnkfah2l423hb6b4o.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/lm3lr8azdjjwt5w6x05j.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708258/inventory/e3qxcpxwis42tbseie9i.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/o21s96wd2dw3gggvowgh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/ymrin0zcpss091hsxq9i.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/hp7owwcff7zxioydknwn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/tkxzjka93fpjy89uhg6l.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/rutgcmxy8zlv5xsnii1e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/j8fysg73oblzgesmqiko.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/tkz8xznpry2freol5fkq.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708256/inventory/wta5qox7ofh1ctesgq6j.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/oorrddtbcia8utfop2cn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/q5hgnkfah2l423hb6b4o.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/lm3lr8azdjjwt5w6x05j.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708258/inventory/e3qxcpxwis42tbseie9i.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/o21s96wd2dw3gggvowgh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708257/inventory/ymrin0zcpss091hsxq9i.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781708164808,
@@ -212,9 +324,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708156/inventory/oddwy2utgaljy7ak4ubu.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/bptuokllttjq8zjxg6u4.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/wqt3txwfvrxgw4xciltl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/klrxp15czislxp3yzafe.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/y1fun6necwb8jh8oioyg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/uygy4jinl8xf0csfzfjy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/v4jbud6hqbx4hhzhdnlc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708163/inventory/rvpjsrbj8vfhdqrtqini.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708163/inventory/ujmbg2worh2cqxy8rx4q.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/bptuokllttjq8zjxg6u4.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/wqt3txwfvrxgw4xciltl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/klrxp15czislxp3yzafe.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/y1fun6necwb8jh8oioyg.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/uygy4jinl8xf0csfzfjy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708162/inventory/v4jbud6hqbx4hhzhdnlc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708163/inventory/rvpjsrbj8vfhdqrtqini.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708163/inventory/ujmbg2worh2cqxy8rx4q.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781708039302,
@@ -226,9 +338,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708030/inventory/jqdikmalpmawqnz4l9sy.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708036/inventory/jtljfyf1eydrnqbea4tb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708034/inventory/n4sr7hxwqdjupmyvkjxi.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/ffhvaot4guba6qs2duze.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708033/inventory/zlej15a85ojah7lkcpz3.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708033/inventory/fc9airsjpo8cdiadb2i0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/xgnyxgg9kt7gi0lpqn7i.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708034/inventory/dfft89mxlopkgq6dczte.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708035/inventory/szhkqdxcizlnx5rderlo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708035/inventory/srdbh3epeyeplz1hnqbd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708035/inventory/um9orqpaksqs6fyxiepz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708036/inventory/rzmjjaqjwnsinnqauxuf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/fcdpzmmsnthcqu9x50qo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/w5o1fuwv8fmcrfjrnuwg.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708036/inventory/jtljfyf1eydrnqbea4tb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708034/inventory/n4sr7hxwqdjupmyvkjxi.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/ffhvaot4guba6qs2duze.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708033/inventory/zlej15a85ojah7lkcpz3.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708033/inventory/fc9airsjpo8cdiadb2i0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/xgnyxgg9kt7gi0lpqn7i.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708034/inventory/dfft89mxlopkgq6dczte.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708035/inventory/szhkqdxcizlnx5rderlo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708035/inventory/srdbh3epeyeplz1hnqbd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708035/inventory/um9orqpaksqs6fyxiepz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708036/inventory/rzmjjaqjwnsinnqauxuf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/fcdpzmmsnthcqu9x50qo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708037/inventory/w5o1fuwv8fmcrfjrnuwg.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781707960015,
@@ -318,9 +430,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707006/inventory/y0sws5gdgrysdhn7efxt.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707014/inventory/o14mc0fgleut8tkmn1al.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/eeaevtquzk6rdsjfw6pr.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/fe2u49i1ynrw0nkowsyj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/bamw8butrqrd5srq2wrk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/ym08e1lhe6kaygjh6ajo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/ibdgpduna0uz7okxde0n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707015/inventory/rleuxzsbsh57bf8gswaz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/zgzyqnkhyjlbjbxlmqab.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707017/inventory/gpx0hlz1rsmnyyhbp16v.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707017/inventory/jczn6b0wvpvwldh6rxzi.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707014/inventory/o14mc0fgleut8tkmn1al.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/eeaevtquzk6rdsjfw6pr.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/fe2u49i1ynrw0nkowsyj.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/bamw8butrqrd5srq2wrk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/ym08e1lhe6kaygjh6ajo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/ibdgpduna0uz7okxde0n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707015/inventory/rleuxzsbsh57bf8gswaz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707016/inventory/zgzyqnkhyjlbjbxlmqab.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707017/inventory/gpx0hlz1rsmnyyhbp16v.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707017/inventory/jczn6b0wvpvwldh6rxzi.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781706936777,
@@ -345,9 +457,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706824/inventory/cfqymykabahmmjgtor72.jpg",
-    "image_position": "center 60%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/llnk5h1wboafv7avvutf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706831/inventory/tw36pmetdtkkmaw26hj9.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706831/inventory/pbucndneqzpw5es8dbpy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/lifhwiwuye0s94q5hhq3.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/qb3pgoipt6oyihue3bcz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/dgbwursksyg4egi4mffl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/yo4uhc2vfcqlinoorsxz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706833/inventory/jcbpnodtjyvxexrzwl0r.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706833/inventory/mspqxofzpssu9kmj4ffa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706833/inventory/g7ahlm9omadqkklufjxt.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/llnk5h1wboafv7avvutf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706831/inventory/tw36pmetdtkkmaw26hj9.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706831/inventory/pbucndneqzpw5es8dbpy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/lifhwiwuye0s94q5hhq3.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/qb3pgoipt6oyihue3bcz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/dgbwursksyg4egi4mffl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706832/inventory/yo4uhc2vfcqlinoorsxz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706833/inventory/jcbpnodtjyvxexrzwl0r.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706833/inventory/mspqxofzpssu9kmj4ffa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706833/inventory/g7ahlm9omadqkklufjxt.jpg",
+    "image_position": "center 60%"
   },
   {
     "id": 1781706735899,
@@ -372,9 +484,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706619/inventory/ionsjm0u7rsg71gmrepx.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/rxw9zzlqxgsz1jdplg9z.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/tpughwvadwlpvwosfp6l.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/mj1htamrbd6inlw40qib.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/e3rddihbsfs8oyldvzmv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/wnbzsih1d8jqjgbue52v.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/puc2zjb1mgpcswmqfm9d.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/onm2ydwyzbn7guuqfhws.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/hig0vmyznzlr79x4jb4c.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/lbadewhjjok1zvlmlhwx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706629/inventory/gf10safgbm770drhgynp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706629/inventory/obel6wc9yjas4dyqcawa.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/rxw9zzlqxgsz1jdplg9z.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/tpughwvadwlpvwosfp6l.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/mj1htamrbd6inlw40qib.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/e3rddihbsfs8oyldvzmv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/wnbzsih1d8jqjgbue52v.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706627/inventory/puc2zjb1mgpcswmqfm9d.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/onm2ydwyzbn7guuqfhws.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/hig0vmyznzlr79x4jb4c.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706628/inventory/lbadewhjjok1zvlmlhwx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706629/inventory/gf10safgbm770drhgynp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706629/inventory/obel6wc9yjas4dyqcawa.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781706520528,
@@ -399,9 +511,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705989/inventory/xmf1rcnfgxqcbypk3awz.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/bxgzmbpw1jii7a2ckw1p.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705999/inventory/eymflw7kllfikhzd84mt.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706003/inventory/rmwaevpeiyso6svxhxun.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/fawua623zdmo7lgjuxp7.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/q1arh7zsb2luhr7ninzt.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/jmlnm6fpw5ghhml9atdf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705999/inventory/fq5oj50g93ih52fxqbkn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706000/inventory/y2nk8tccdqrxpxcwfwjl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706000/inventory/tn7kr1awfigfzljhut7n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706000/inventory/zi6yukkuogjxctdk8f7w.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/bxgzmbpw1jii7a2ckw1p.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705999/inventory/eymflw7kllfikhzd84mt.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706003/inventory/rmwaevpeiyso6svxhxun.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/fawua623zdmo7lgjuxp7.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/q1arh7zsb2luhr7ninzt.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705997/inventory/jmlnm6fpw5ghhml9atdf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705999/inventory/fq5oj50g93ih52fxqbkn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706000/inventory/y2nk8tccdqrxpxcwfwjl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706000/inventory/tn7kr1awfigfzljhut7n.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781706000/inventory/zi6yukkuogjxctdk8f7w.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781705895674,
@@ -413,9 +525,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705881/inventory/doemuvqdsfsvypusudl4.jpg",
-    "image_position": "center 45%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/gtnmpythgikve8mxufaf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/rt5pzrltb4alvrbcxj6m.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705889/inventory/ibsp4cinrbawwyp2ld7v.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705889/inventory/ctfqkhishes7xqfrmvoi.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/zc0hd1lmv0gxbc5vuz0q.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/etm9uub7yzyiwj8lbrpa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/lcmfsmmk0ylehmwfmhgx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/cpzijthgevltvnmnmsic.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/ki4llgvecfoubkwyhom8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/jtyv2oxtmn21fccwkhdr.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705891/inventory/jlxacxyuifmne9h8ewoc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705892/inventory/ltwvpirfgtvehtlc9v5l.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705893/inventory/mo8gaj9ba9vq6nxkoyz0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705893/inventory/j9ln40ezooklmgoa6ehc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705893/inventory/posmtyz63mlbk4wcq7pq.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/gtnmpythgikve8mxufaf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/rt5pzrltb4alvrbcxj6m.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705889/inventory/ibsp4cinrbawwyp2ld7v.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705889/inventory/ctfqkhishes7xqfrmvoi.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/zc0hd1lmv0gxbc5vuz0q.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705888/inventory/etm9uub7yzyiwj8lbrpa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/lcmfsmmk0ylehmwfmhgx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/cpzijthgevltvnmnmsic.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/ki4llgvecfoubkwyhom8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705890/inventory/jtyv2oxtmn21fccwkhdr.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705891/inventory/jlxacxyuifmne9h8ewoc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705892/inventory/ltwvpirfgtvehtlc9v5l.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705893/inventory/mo8gaj9ba9vq6nxkoyz0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705893/inventory/j9ln40ezooklmgoa6ehc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705893/inventory/posmtyz63mlbk4wcq7pq.jpg",
+    "image_position": "center 45%"
   },
   {
     "id": 1781705826670,
@@ -427,9 +539,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705814/inventory/fmcrczhlcbfuvzj10uni.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/vkusigrbgnqyubpkaz6h.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/xf9mys3o6u1y7caajrtd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/wjk4r0g5qhafluixaruz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/tz64uqpqezblsgq9mbjp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/baf8jsavany2oqj8vlui.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/xfuwtqs9xcpt2vajtfl5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705822/inventory/dpnfsxzbqyurpqwfmypv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705822/inventory/girisi083qaoaoqq5e9e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705823/inventory/tachctazixoh79yhah1f.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705823/inventory/eizhhglw87sbe9q6nvmv.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/vkusigrbgnqyubpkaz6h.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/xf9mys3o6u1y7caajrtd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/wjk4r0g5qhafluixaruz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/tz64uqpqezblsgq9mbjp.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/baf8jsavany2oqj8vlui.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705820/inventory/xfuwtqs9xcpt2vajtfl5.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705822/inventory/dpnfsxzbqyurpqwfmypv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705822/inventory/girisi083qaoaoqq5e9e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705823/inventory/tachctazixoh79yhah1f.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705823/inventory/eizhhglw87sbe9q6nvmv.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781705599388,
@@ -441,9 +553,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705589/inventory/ghvb8frd1svar9fwk8hx.jpg",
-    "image_position": "center 45%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705595/inventory/fit6hvrjv90mcfk2aic7.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/o2h1ufn6nmkqi86xq92e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/yhdwpme6odxz3d5jkw9x.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/k8hxscfaucjrhw4pcq7e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705597/inventory/dk7jlg3xxhoeci7e28p8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/omnthnibc79qossr7iyd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705595/inventory/y9wnpsucexmv2m60oypy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705597/inventory/aazmyqujhounukiawajv.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705595/inventory/fit6hvrjv90mcfk2aic7.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/o2h1ufn6nmkqi86xq92e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/yhdwpme6odxz3d5jkw9x.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/k8hxscfaucjrhw4pcq7e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705597/inventory/dk7jlg3xxhoeci7e28p8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705594/inventory/omnthnibc79qossr7iyd.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705595/inventory/y9wnpsucexmv2m60oypy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705597/inventory/aazmyqujhounukiawajv.jpg",
+    "image_position": "center 45%"
   },
   {
     "id": 1781705509913,
@@ -455,9 +567,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705449/inventory/gnm6omdjpq7lzfz00ip9.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705477/inventory/zdi1jlz6nazbxtefj0iz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705494/inventory/nk49oii8swo9w5q9r5mb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/xojy3o4ivv8hbbxewrlf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/ip1zudqkbrywarwd6kuo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/md5qlb8wcpwb0dg8vefm.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/uimhfe5yc5recvprkysa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/culmffjmv3msvjrdw1ub.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/wiv1olu2hqqeivv7leyu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/qayyn9rjkueze7k3pbmn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/isfjg4ta1icop9crlidf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/hjtlbgx44igridecy8ir.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/qs4zguydhiaqzbvpx9tn.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705477/inventory/zdi1jlz6nazbxtefj0iz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705494/inventory/nk49oii8swo9w5q9r5mb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/xojy3o4ivv8hbbxewrlf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/ip1zudqkbrywarwd6kuo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/md5qlb8wcpwb0dg8vefm.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/uimhfe5yc5recvprkysa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705492/inventory/culmffjmv3msvjrdw1ub.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/wiv1olu2hqqeivv7leyu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/qayyn9rjkueze7k3pbmn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/isfjg4ta1icop9crlidf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/hjtlbgx44igridecy8ir.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705493/inventory/qs4zguydhiaqzbvpx9tn.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1781705396088,
@@ -469,9 +581,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705340/inventory/tl7tsmarzbziksrjwpbb.jpg",
-    "image_position": "center 75%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/atnmb5qc2x9zbl22mdbk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705348/inventory/ttermp0qqdkfr3uhfjqo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705348/inventory/et84b0gs0zfqavcrqyw0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705348/inventory/bwzmgtlzoz9ioddzq4tu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/qviekap21qww5myse6tx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/cfqbu9iiescmuv09p7fv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/iq2nqxc08pblwogbn45e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/gl3codtwt4dak1soai1k.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/cayirqypsf3czhf6efqt.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/ag6g9zxu4brypcakjrra.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/newm2k9ncpwnrs5zgpv6.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/atnmb5qc2x9zbl22mdbk.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705348/inventory/ttermp0qqdkfr3uhfjqo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705348/inventory/et84b0gs0zfqavcrqyw0.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705348/inventory/bwzmgtlzoz9ioddzq4tu.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/qviekap21qww5myse6tx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/cfqbu9iiescmuv09p7fv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/iq2nqxc08pblwogbn45e.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705349/inventory/gl3codtwt4dak1soai1k.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/cayirqypsf3czhf6efqt.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/ag6g9zxu4brypcakjrra.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705350/inventory/newm2k9ncpwnrs5zgpv6.jpg",
+    "image_position": "center 75%"
   },
   {
     "id": 1,
@@ -496,9 +608,9 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705726/inventory/gbion3mjmekg4tdjacuv.jpg",
-    "image_position": "center 35%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/jban68hchdecspmv9ibn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/tllueqk7k7tdvvijol7t.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/mtodktemxlgndd9ppicz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/dhkc4llil5v4qjkh24nl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/cyvsztqmdl6e0agxb8yf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/gazne04zlkfm18thnttf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705733/inventory/i5ldlgwffzw6hjszrzwa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/ze1pnxiqnhfrq4cuihem.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/wicpnjpdtpqcqjib89al.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/c8hqh8uxwsznpzoe9yfn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/ljb4ntzxkf8rxofdzwzy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705736/inventory/jszp5qrfmjcnhtgzzqzl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/pkrxdi2x8q11y76nemf2.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/jban68hchdecspmv9ibn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/tllueqk7k7tdvvijol7t.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/mtodktemxlgndd9ppicz.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/dhkc4llil5v4qjkh24nl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/cyvsztqmdl6e0agxb8yf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705732/inventory/gazne04zlkfm18thnttf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705733/inventory/i5ldlgwffzw6hjszrzwa.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/ze1pnxiqnhfrq4cuihem.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/wicpnjpdtpqcqjib89al.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/c8hqh8uxwsznpzoe9yfn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/ljb4ntzxkf8rxofdzwzy.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705736/inventory/jszp5qrfmjcnhtgzzqzl.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705734/inventory/pkrxdi2x8q11y76nemf2.jpg",
+    "image_position": "center 35%"
   },
   {
     "id": 5,
@@ -510,8 +622,8 @@ window.staticCarsData = [
     "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705660/inventory/pbrfecxsfpgsfinmzwon.jpg",
-    "image_position": "center 45%",
     "notes": "",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/iyprbjnix9cyp25ytkvv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/aridjy5ugcwv27dd3z3t.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705670/inventory/awrq8fnjfkvzswdcgypx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/xxp7otdxlj67kw7imxcv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705670/inventory/p8eitlbfzaymvcbeyxgn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705672/inventory/ujlmj1vajkdkdu8onfkn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/mvk0hyaacefo8bufetpb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/gdeyheuw96kmekvdt2lh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705673/inventory/d83zz190awp0d9xgwvq8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705673/inventory/qwzpme6p9wubdkk5f5do.jpg"
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/iyprbjnix9cyp25ytkvv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/aridjy5ugcwv27dd3z3t.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705670/inventory/awrq8fnjfkvzswdcgypx.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/xxp7otdxlj67kw7imxcv.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705670/inventory/p8eitlbfzaymvcbeyxgn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705672/inventory/ujlmj1vajkdkdu8onfkn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/mvk0hyaacefo8bufetpb.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705671/inventory/gdeyheuw96kmekvdt2lh.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705673/inventory/d83zz190awp0d9xgwvq8.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705673/inventory/qwzpme6p9wubdkk5f5do.jpg",
+    "image_position": "center 45%"
   }
 ];
