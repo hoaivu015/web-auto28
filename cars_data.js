@@ -6,7 +6,7 @@ window.staticCarsData = [
     "odo": 50000,
     "color": "Bạc",
     "battery_type": "Xe mua pin",
-    "sale_price": 530000000,
+    "sale_price": 0,
     "status": "IN_STOCK",
     "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904274/inventory/fe8lji2zk21a0r6lklfo.jpg",
     "notes": "Phim cách nhiệt, Lót sàn,",
