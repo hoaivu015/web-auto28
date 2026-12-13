@@ -68,5 +68,6 @@ Quy trình kiểm định độc lập tại Auto 28 được chia thành 4 tr�
 - Trang Dòng Xe Lướt: https://www.auto28.com.vn/vf3 | https://www.auto28.com.vn/vf5 | https://www.auto28.com.vn/vf6 | https://www.auto28.com.vn/vf7 | https://www.auto28.com.vn/vfe34 | https://www.auto28.com.vn/vf8 | https://www.auto28.com.vn/vf9 | https://www.auto28.com.vn/limo | https://www.auto28.com.vn/mpv | https://www.auto28.com.vn/lux-a | https://www.auto28.com.vn/lux-sa | https://www.auto28.com.vn/fadil
 - Định Giá Thu Mua Xe Tận Nhà: https://www.auto28.com.vn/dinh-gia-ban-xe (và 12 trang chi tiết `/dinh-gia-vf3` … `/dinh-gia-fadil`)
 - Dự Toán Trả Góp Ngân Hàng: https://www.auto28.com.vn/tinh-tra-gop
+- So Sánh Phiên Bản Xe VinFast (Tổng Hợp & 8 Bảng Chi Tiết): https://www.auto28.com.vn/so-sanh-xe | https://www.auto28.com.vn/so-sanh-lux-a | https://www.auto28.com.vn/so-sanh-lux-sa | https://www.auto28.com.vn/so-sanh-fadil | https://www.auto28.com.vn/so-sanh-vf6 | https://www.auto28.com.vn/so-sanh-vf7 | https://www.auto28.com.vn/so-sanh-vf8 | https://www.auto28.com.vn/so-sanh-vf9 | https://www.auto28.com.vn/so-sanh-limo-mpv7
 - Cẩm Nang Mua Xe Điện Lướt: https://www.auto28.com.vn/huong-dan-mua-xe-dien
 - Hướng Dẫn Pháp Lý & Sang Tên: https://www.auto28.com.vn/huong-dan-phap-ly

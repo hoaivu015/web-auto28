@@ -149,6 +149,69 @@ const MODEL_SCHEMA_SPECS = {
   'fadil':  { name: 'VinFast Fadil Lướt', model: 'Fadil', bodyType: 'Hatchback', doors: 5, seats: 5, fuel: 'Gasoline', engine: '1.4L I4', year: '2021' }
 };
 
+const COMPARE_BANNER_CONFIG = {
+  'all': {
+    url: '/so-sanh-xe',
+    title: 'Đang phân vân giữa các phiên bản & dòng xe VinFast?',
+    desc: 'Xem bảng so sánh chi tiết Eco/Plus, Base/Plus/Premium và công cụ ghép so sánh chéo 2–3 mẫu xe bất kỳ.',
+    cta: 'So Sánh Phiên Bản Xe ➜'
+  },
+  'lux-a': {
+    url: '/so-sanh-lux-a',
+    title: 'Đang phân vân Lux A2.0 Base, Plus hay Premium?',
+    desc: 'So sánh chi tiết 14 hạng mục: 174 vs 228 HP, ghế da Nappa, camera 360°, đá cốp & kinh nghiệm chọn xe lướt.',
+    cta: 'So Sánh Phiên Bản Lux A2.0 ➜'
+  },
+  'lux-sa': {
+    url: '/so-sanh-lux-sa',
+    title: 'Đang phân vân Lux SA2.0 Base, Plus hay Full AWD?',
+    desc: 'Đối chiếu cầu sau RWD vs 2 cầu AWD, treo khí nén sau, mâm 20 inch, 13 loa và ghế da Nappa.',
+    cta: 'So Sánh Phiên Bản Lux SA2.0 ➜'
+  },
+  'fadil': {
+    url: '/so-sanh-fadil',
+    title: 'Đang phân vân Fadil Tiêu Chuẩn, Nâng Cao hay Cao Cấp?',
+    desc: 'So sánh 2 vs 6 túi khí, màn hình 7 inch Apple CarPlay, camera lùi và điều hòa tự động.',
+    cta: 'So Sánh Phiên Bản Fadil ➜'
+  },
+  'vf6': {
+    url: '/so-sanh-vf6',
+    title: 'Đang phân vân VF 6 Eco hay VF 6 Plus?',
+    desc: 'So sánh công suất 174 vs 201 HP, gói ADAS cấp độ 2, màn hình HUD kính lái, camera 360° và 8 túi khí.',
+    cta: 'So Sánh VF 6 Eco & Plus ➜'
+  },
+  'vf7': {
+    url: '/so-sanh-vf7',
+    title: 'Đang phân vân VF 7 Eco, Plus AWD hay Hỏa Long?',
+    desc: 'Đối chiếu 1 cầu 174 HP vs 2 cầu 349 HP, pin 59.6 vs 75.3 kWh, ADAS 25 tính năng và trần kính toàn cảnh.',
+    cta: 'So Sánh Phiên Bản VF 7 ➜'
+  },
+  'vf8': {
+    url: '/so-sanh-vf8',
+    title: 'Đang phân vân VF 8 Eco hay VF 8 Plus AWD?',
+    desc: 'So sánh 349 vs 402 HP, cửa sổ trời toàn cảnh, làm mát 2 hàng ghế, mâm 20 inch và pin SDI/CATL.',
+    cta: 'So Sánh VF 8 Eco & Plus ➜'
+  },
+  'vf9': {
+    url: '/so-sanh-vf9',
+    title: 'Đang phân vân VF 9 Eco hay Plus (6 chỗ / 7 chỗ)?',
+    desc: 'Đối chiếu 6 chỗ Captain massage, màn hình sau 8 inch, điều hòa 3 vùng HEPA và pin 92 vs 123 kWh.',
+    cta: 'So Sánh VF 9 Eco & Plus ➜'
+  },
+  'limo': {
+    url: '/so-sanh-limo-mpv7',
+    title: 'Đang phân vân VinFast LIMO Green hay MPV 7?',
+    desc: 'So sánh trực tiếp 2 mẫu MPV điện 7 chỗ: cấu hình tối ưu dịch vụ vs bản gia đình cao cấp, pin & bảo hành.',
+    cta: 'So Sánh LIMO Green & MPV 7 ➜'
+  },
+  'mpv': {
+    url: '/so-sanh-limo-mpv7',
+    title: 'Đang phân vân VinFast MPV 7 hay LIMO Green?',
+    desc: 'So sánh trực tiếp 2 mẫu MPV điện 7 chỗ: trang bị gia đình cao cấp vs bản tối ưu chi phí vận hành.',
+    cta: 'So Sánh MPV 7 & LIMO Green ➜'
+  }
+};
+
 function detectModelSlug(name) {
   const n = (name || '').toLowerCase();
   if (n.includes('vf 3') || n.includes('vf3')) return 'vf3';
@@ -391,10 +454,18 @@ function generateShowroomHtml(modelSlug) {
             </div>
             <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>
         </div>`;
+  const compareBannerCfg = COMPARE_BANNER_CONFIG[modelSlug] || COMPARE_BANNER_CONFIG['all'];
+  const compareBannerHtml = `        <div id="showroom-compare-banner" class="showroom-compare-banner">
+            <div class="showroom-compare-text">
+                <strong id="showroom-compare-title">⚖️ ${compareBannerCfg.title}</strong>
+                <span id="showroom-compare-desc">${compareBannerCfg.desc}</span>
+            </div>
+            <a id="showroom-compare-link" href="${compareBannerCfg.url}" class="compare-btn-primary">${compareBannerCfg.cta}</a>
+        </div>`;
   if (ssrCarsResult !== null) {
     const ssrFilteredAttr = routeMeta ? 'true' : 'false';
     const gridInner = ssrCarsHtml ? `\n${ssrCarsHtml}\n        ` : '';
-    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n    </section>`);
+    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n${compareBannerHtml}\n    </section>`);
   }
   if (routeMeta) {
     const dynamicH2Title = matchCount > 0 ? `${routeMeta.h2Title} (${matchCount} Xe)` : routeMeta.h2Title;
@@ -455,7 +526,7 @@ ${ogImageDimensionsMeta}
     <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
     <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.3">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
-    <link rel="preload" as="style" href="./style.css?v=2.8.0">
+    <link rel="preload" as="style" href="./style.css?v=2.9.0">
     
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -463,7 +534,7 @@ ${ogImageDimensionsMeta}
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     </noscript>
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=2.8.0">
+    <link rel="stylesheet" href="./style.css?v=2.9.0">
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
@@ -577,6 +648,10 @@ ${ogImageDimensionsMeta}
             "VinFast VF 7",
             "VinFast VF 8",
             "VinFast VF 9",
+            "VinFast VF e34",
+            "VinFast LIMO Green",
+            "VinFast MPV 7",
+            "So sánh phiên bản xe VinFast",
             "Xe mua pin",
             "Định giá xe điện VinFast",
             "Kiểm định xe cũ 176 hạng mục",
@@ -814,8 +889,8 @@ ${inventoryItemListJson}
     <script src="./cars_data.js?v=${carsDataHash}" defer></script>
     <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.8.0" defer></script>
-    <script src="./modules/car-filter.js?v=2.8.3" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
+    <script src="./modules/car-filter.js?v=2.9.0" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/car-modal.js?v=2.8.3" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>

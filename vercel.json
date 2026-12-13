@@ -47,7 +47,16 @@
     { "source": "/dinh-gia-mpv", "destination": "/dinh-gia-mpv.html" },
     { "source": "/dinh-gia-lux-a", "destination": "/dinh-gia-lux-a.html" },
     { "source": "/dinh-gia-lux-sa", "destination": "/dinh-gia-lux-sa.html" },
-    { "source": "/dinh-gia-fadil", "destination": "/dinh-gia-fadil.html" }
+    { "source": "/dinh-gia-fadil", "destination": "/dinh-gia-fadil.html" },
+    { "source": "/so-sanh-xe", "destination": "/so-sanh-xe.html" },
+    { "source": "/so-sanh-lux-a", "destination": "/so-sanh-lux-a.html" },
+    { "source": "/so-sanh-lux-sa", "destination": "/so-sanh-lux-sa.html" },
+    { "source": "/so-sanh-fadil", "destination": "/so-sanh-fadil.html" },
+    { "source": "/so-sanh-vf6", "destination": "/so-sanh-vf6.html" },
+    { "source": "/so-sanh-vf7", "destination": "/so-sanh-vf7.html" },
+    { "source": "/so-sanh-vf8", "destination": "/so-sanh-vf8.html" },
+    { "source": "/so-sanh-vf9", "destination": "/so-sanh-vf9.html" },
+    { "source": "/so-sanh-limo-mpv7", "destination": "/so-sanh-limo-mpv7.html" }
   ],
   "headers": [
     {

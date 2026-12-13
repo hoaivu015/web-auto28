@@ -21,17 +21,31 @@
         'president': { min: 1800, max: 2200 }
     };
 
+    const modelLifecycleMatrix = {
+        'vf3':       { years: ['2026', '2025', '2024'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94 } },
+        'vf5':       { years: ['2026', '2025', '2024', '2023'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88 } },
+        'vf6':       { years: ['2026', '2025', '2024', '2023'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88 } },
+        'vf7':       { years: ['2026', '2025', '2024'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94 } },
+        'vf8':       { years: ['2026', '2025', '2024', '2023', '2022'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88, 2022: 0.82 } },
+        'vf9':       { years: ['2026', '2025', '2024', '2023'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88 } },
+        'vfe34':     { years: ['2024', '2023', '2022', '2021'], defaultYear: '2024', subtitle: 'Áp dụng xe đời 2021 – 2024, ODO dưới 10.000 km', mults: { 2024: 1.0, 2023: 0.94, 2022: 0.88, 2021: 0.82 } },
+        'limo':      { years: ['2026', '2025'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0 } },
+        'mpv':       { years: ['2026'], defaultYear: '2026', subtitle: 'Áp dụng xe đời 2026, ODO dưới 10.000 km', mults: { 2026: 1.0 } },
+        'lux-a':     { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
+        'lux-sa':    { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
+        'fadil':     { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
+        'president': { years: ['2022', '2021', '2020'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2020 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90 } }
+    };
+
+    function getModelLifecycle(modelKey) {
+        return modelLifecycleMatrix[modelKey] || modelLifecycleMatrix['vf8'];
+    }
+
     function updateYearOptions(modelKey, preserveYear) {
         const yearSelect = document.getElementById('year');
         if (!yearSelect) return;
 
-        const isGasModel = ['lux-a', 'lux-sa', 'fadil', 'president'].includes(modelKey);
-        const gasYears = ['2022', '2021', '2020', '2019'];
-        const evYears = ['2026', '2025', '2024', '2023', '2022'];
-
-        const targetYears = isGasModel ? gasYears : evYears;
-        const defaultYear = isGasModel ? '2022' : '2025';
-
+        const { years: targetYears, defaultYear } = getModelLifecycle(modelKey);
         const currentOptions = [...yearSelect.options].map(o => o.value || o.text);
         const isMatch = currentOptions.length === targetYears.length && currentOptions.every((v, i) => v === targetYears[i]);
 
@@ -41,6 +55,10 @@
                 const isSelected = (currentSelected === y) || (!targetYears.includes(currentSelected) && y === defaultYear);
                 return `<option value="${y}"${isSelected ? ' selected' : ''}>${y}</option>`;
             }).join('');
+        } else if (preserveYear && targetYears.includes(preserveYear)) {
+            yearSelect.value = preserveYear;
+        } else if (!targetYears.includes(yearSelect.value)) {
+            yearSelect.value = defaultYear;
         }
     }
 
@@ -53,36 +71,21 @@
         if (!aiPriceRangeVal || !carModelSelect || !yearSelect || !kmSelect) return;
 
         const modelKey = carModelSelect.value || 'vf8';
-        const isGasModel = ['lux-a', 'lux-sa', 'fadil', 'president'].includes(modelKey);
-        const defaultYear = isGasModel ? 2022 : 2025;
-        const yearVal = parseInt(yearSelect.value, 10) || defaultYear;
+        const lifecycle = getModelLifecycle(modelKey);
+        const yearVal = parseInt(yearSelect.value, 10) || parseInt(lifecycle.defaultYear, 10);
         const kmText = kmSelect.value || '';
 
         const base = baseValuationMatrix[modelKey] || { min: 500, max: 700 };
 
-        // 🎯 Cập nhật ghi chú phụ đề huy hiệu theo phân loại xe Xăng vs xe Điện
+        // 🎯 Mốc chuẩn cơ sở theo đúng vòng đời sản xuất thực tế của từng dòng xe VinFast
+        const yearMult = lifecycle.mults[yearVal] != null ? lifecycle.mults[yearVal] : 1.0;
+
+        // 🎯 Cập nhật ghi chú phụ đề huy hiệu khớp vòng đời dòng xe và lựa chọn ODO/đời xe
         const aiPriceSubtitle = document.getElementById('ai-price-subtitle');
         if (aiPriceSubtitle) {
-            aiPriceSubtitle.textContent = isGasModel
-                ? 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km'
-                : 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km';
-        }
-
-        // 🎯 Mốc chuẩn cơ sở:
-        // - Xe điện: Đời 2025 – 2026, ODO dưới 10.000 km (Hệ số = 1.0)
-        // - Xe xăng: Đời 2019 – 2022 (VinFast dừng sản xuất xe xăng từ 2022, chuẩn 2022 = 1.0)
-        let yearMult = 1.0;
-        if (isGasModel) {
-            if (yearVal === 2022) yearMult = 1.0;
-            else if (yearVal === 2021) yearMult = 0.95;
-            else if (yearVal === 2020) yearMult = 0.90;
-            else if (yearVal <= 2019) yearMult = 0.85;
-            else yearMult = 1.0;
-        } else {
-            if (yearVal >= 2025) yearMult = 1.0;
-            else if (yearVal === 2024) yearMult = 0.94;
-            else if (yearVal === 2023) yearMult = 0.88;
-            else if (yearVal <= 2022) yearMult = 0.82;
+            aiPriceSubtitle.textContent = (yearMult === 1.0 && (!kmText || kmText.includes('Dưới 10.000')))
+                ? lifecycle.subtitle
+                : `Áp dụng xe đời ${yearVal}, ODO ${kmText.toLowerCase()}`;
         }
 
         let kmMult = 1.0;
@@ -135,7 +138,7 @@
                 qKm = urlParams.get('km');
             } catch (e) {}
 
-            // Đồng bộ năm sản xuất theo dòng xe (Xe xăng: 2019-2022, Xe điện: 2022-2026)
+            // Đồng bộ năm sản xuất theo đúng vòng đời từng dòng xe VinFast
             updateYearOptions(currentModel, qYear);
 
             if (qKm && [...kmSelect.options].some(o => o.value === qKm || o.text === qKm)) {
@@ -150,7 +153,11 @@
             // 🎯 Đảm bảo CHỈ KHI chọn trong bảng chọn dòng xe thì mới chuyển sang link chuyên biệt
             carModelSelect.addEventListener('change', () => {
                 const selectedModel = carModelSelect.value;
-                updateYearOptions(selectedModel);
+                const previousYear = yearSelect ? yearSelect.value : '';
+                const targetLifecycle = getModelLifecycle(selectedModel);
+                const validYear = targetLifecycle.years.includes(previousYear) ? previousYear : targetLifecycle.defaultYear;
+
+                updateYearOptions(selectedModel, validYear);
                 updateAIPriceEstimate();
 
                 if (selectedModel && availableValuationModels.includes(selectedModel)) {
@@ -161,19 +168,10 @@
 
                     // Chỉ chuyển trang nếu model được chọn khác với trang hiện tại
                     if (currentFile !== targetFile && currentFile !== targetSlug) {
-                        const isTargetGas = ['lux-a', 'lux-sa', 'fadil', 'president'].includes(selectedModel);
-                        let currentYear = yearSelect ? yearSelect.value : '';
-                        if (isTargetGas && parseInt(currentYear, 10) > 2022) {
-                            currentYear = '2022';
-                        } else if (!isTargetGas && parseInt(currentYear, 10) < 2022) {
-                            currentYear = '2025';
-                        }
-                        const defaultYearForModel = isTargetGas ? '2022' : '2025';
-
                         const currentKm = kmSelect ? kmSelect.value : '';
                         const params = new URLSearchParams();
-                        if (currentYear && currentYear !== defaultYearForModel) {
-                            params.set('year', currentYear);
+                        if (validYear && validYear !== targetLifecycle.defaultYear) {
+                            params.set('year', validYear);
                         }
                         if (currentKm && !currentKm.includes('Dưới 10.000')) {
                             params.set('km', currentKm);

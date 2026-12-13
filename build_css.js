@@ -20,7 +20,8 @@ function bundleCss() {
         'footer.css',
         'responsive.css',
         'guide.css',
-        'loan-calculator.css'
+        'loan-calculator.css',
+        'compare.css'
     ];
 
     let bundledContent = `/* ==========================================================================

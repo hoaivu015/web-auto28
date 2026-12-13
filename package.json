@@ -1,11 +1,12 @@
 {
   "name": "auto28-landing-page",
-  "version": "2.8.3",
+  "version": "2.9.0",
   "description": "Auto 28 Standalone Landing Page",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "node build_css.js && node build_landing.js",
+    "build": "node build_css.js && node build_landing.js && node scripts/build_compare_pages.js",
+    "build:compare": "node scripts/build_compare_pages.js",
     "healthcheck": "node healthcheck.js",
     "audit": "node healthcheck.js",
     "audit:all": "node healthcheck.js",

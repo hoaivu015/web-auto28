@@ -33,6 +33,10 @@ app.get('/cars_data.js', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'cars_data.js'));
 });
+app.get('/trims_data.js', (req, res) => {
+  res.setHeader('Cache-Control', dynamicStaticCache);
+  res.sendFile(path.join(__dirname, 'trims_data.js'));
+});
 app.get('/sw.js', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'sw.js'));
@@ -191,11 +195,18 @@ if (process.env.NODE_ENV !== 'production') {
 
       fs.writeFileSync(carsFilePath, fileContent, 'utf8');
 
-      // Clear in-memory cache and rebuild index.html + 12 static model SEO pages
+      // Clear in-memory cache and rebuild index.html + 12 static model SEO pages + 9 comparison SEO pages
       Object.keys(cachedShowroomByModel).forEach((k) => delete cachedShowroomByModel[k]);
       delete require.cache[require.resolve('./build_landing.js')];
       const { buildLandingPage } = require('./build_landing.js');
       buildLandingPage();
+      try {
+        delete require.cache[require.resolve('./scripts/build_compare_pages.js')];
+        const { buildComparePages } = require('./scripts/build_compare_pages.js');
+        buildComparePages();
+      } catch (cmpErr) {
+        console.warn('Warning: buildComparePages skipped:', cmpErr.message);
+      }
 
       const activeCars = normalized.filter((c) => c.status !== 'SOLD').length;
       const soldCars = normalized.length - activeCars;
@@ -204,7 +215,7 @@ if (process.env.NODE_ENV !== 'production') {
         totalCars: normalized.length,
         activeCars,
         soldCars,
-        builtPages: 13
+        builtPages: 22
       });
     } catch (err) {
       res.status(400).json({ ok: false, error: err.message });
@@ -228,6 +239,18 @@ carsList.forEach(car => {
     } else {
       res.sendFile(path.join(__dirname, 'dinh-gia-ban-xe.html'));
     }
+  });
+});
+
+// Comparison SEO Cluster routes (1 Hub + 8 Spoke pages)
+const compareRoutes = [
+  'so-sanh-xe', 'so-sanh-lux-a', 'so-sanh-lux-sa', 'so-sanh-fadil',
+  'so-sanh-vf6', 'so-sanh-vf7', 'so-sanh-vf8', 'so-sanh-vf9', 'so-sanh-limo-mpv7'
+];
+compareRoutes.forEach(slug => {
+  app.get(`/${slug}`, (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    res.sendFile(path.join(__dirname, `${slug}.html`));
   });
 });
 

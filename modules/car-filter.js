@@ -165,6 +165,32 @@
         emptyBox.style.display = 'flex';
     }
 
+    const COMPARE_BANNER_META = {
+        'all': { url: '/so-sanh-xe', title: 'Đang phân vân giữa các phiên bản & dòng xe VinFast?', desc: 'Xem bảng so sánh chi tiết Eco/Plus, Base/Plus/Premium và công cụ ghép so sánh chéo 2–3 mẫu xe bất kỳ.', cta: 'So Sánh Phiên Bản Xe ➜' },
+        'lux-a': { url: '/so-sanh-lux-a', title: 'Đang phân vân Lux A2.0 Base, Plus hay Premium?', desc: 'So sánh chi tiết 14 hạng mục: 174 vs 228 HP, ghế da Nappa, camera 360°, đá cốp & kinh nghiệm chọn xe lướt.', cta: 'So Sánh Phiên Bản Lux A2.0 ➜' },
+        'lux-sa': { url: '/so-sanh-lux-sa', title: 'Đang phân vân Lux SA2.0 Base, Plus hay Full AWD?', desc: 'Đối chiếu cầu sau RWD vs 2 cầu AWD, treo khí nén sau, mâm 20 inch, 13 loa và ghế da Nappa.', cta: 'So Sánh Phiên Bản Lux SA2.0 ➜' },
+        'fadil': { url: '/so-sanh-fadil', title: 'Đang phân vân Fadil Tiêu Chuẩn, Nâng Cao hay Cao Cấp?', desc: 'So sánh 2 vs 6 túi khí, màn hình 7 inch Apple CarPlay, camera lùi và điều hòa tự động.', cta: 'So Sánh Phiên Bản Fadil ➜' },
+        'vf6': { url: '/so-sanh-vf6', title: 'Đang phân vân VF 6 Eco hay VF 6 Plus?', desc: 'So sánh công suất 174 vs 201 HP, gói ADAS cấp độ 2, màn hình HUD kính lái, camera 360° và 8 túi khí.', cta: 'So Sánh VF 6 Eco & Plus ➜' },
+        'vf7': { url: '/so-sanh-vf7', title: 'Đang phân vân VF 7 Eco, Plus AWD hay Hỏa Long?', desc: 'Đối chiếu 1 cầu 174 HP vs 2 cầu 349 HP, pin 59.6 vs 75.3 kWh, ADAS 25 tính năng và trần kính toàn cảnh.', cta: 'So Sánh Phiên Bản VF 7 ➜' },
+        'vf8': { url: '/so-sanh-vf8', title: 'Đang phân vân VF 8 Eco hay VF 8 Plus AWD?', desc: 'So sánh 349 vs 402 HP, cửa sổ trời toàn cảnh, làm mát 2 hàng ghế, mâm 20 inch và pin SDI/CATL.', cta: 'So Sánh VF 8 Eco & Plus ➜' },
+        'vf9': { url: '/so-sanh-vf9', title: 'Đang phân vân VF 9 Eco hay Plus (6 chỗ / 7 chỗ)?', desc: 'Đối chiếu 6 chỗ Captain massage, màn hình sau 8 inch, điều hòa 3 vùng HEPA và pin 92 vs 123 kWh.', cta: 'So Sánh VF 9 Eco & Plus ➜' },
+        'limo': { url: '/so-sanh-limo-mpv7', title: 'Đang phân vân VinFast LIMO Green hay MPV 7?', desc: 'So sánh trực tiếp 2 mẫu MPV điện 7 chỗ: cấu hình tối ưu dịch vụ vs bản gia đình cao cấp, pin & bảo hành.', cta: 'So Sánh LIMO Green & MPV 7 ➜' },
+        'mpv': { url: '/so-sanh-limo-mpv7', title: 'Đang phân vân VinFast MPV 7 hay LIMO Green?', desc: 'So sánh trực tiếp 2 mẫu MPV điện 7 chỗ: trang bị gia đình cao cấp vs bản tối ưu chi phí vận hành.', cta: 'So Sánh MPV 7 & LIMO Green ➜' }
+    };
+
+    function updateCompareBanner(filterVal) {
+        const cfg = COMPARE_BANNER_META[filterVal] || COMPARE_BANNER_META['all'];
+        const titleEl = document.getElementById('showroom-compare-title');
+        const descEl = document.getElementById('showroom-compare-desc');
+        const linkEl = document.getElementById('showroom-compare-link');
+        if (titleEl) titleEl.textContent = '⚖️ ' + cfg.title;
+        if (descEl) descEl.textContent = cfg.desc;
+        if (linkEl) {
+            linkEl.setAttribute('href', cfg.url);
+            linkEl.textContent = cfg.cta;
+        }
+    }
+
     function updateSectionHeaderMeta(filterVal, matchCount) {
         const key = (filterVal && MODEL_SEO_META[filterVal]) ? filterVal : 'all';
         const meta = MODEL_SEO_META[key];
@@ -189,6 +215,7 @@
             document.title = meta.pageTitle;
         }
         updateEmptyState(filterVal, matchCount);
+        updateCompareBanner(key);
     }
 
     const STATIC_MODEL_SLUGS = new Set([
