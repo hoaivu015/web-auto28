@@ -526,7 +526,7 @@ ${ogImageDimensionsMeta}
     <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
     <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.3">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
-    <link rel="preload" as="style" href="./style.css?v=2.9.0">
+    <link rel="preload" as="style" href="./style.css?v=2.9.1">
     
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -534,7 +534,7 @@ ${ogImageDimensionsMeta}
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     </noscript>
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=2.9.0">
+    <link rel="stylesheet" href="./style.css?v=2.9.1">
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }

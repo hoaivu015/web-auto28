@@ -23,7 +23,8 @@ const crypto = require('crypto');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const COMP_DIR = path.join(ROOT_DIR, 'src', 'components');
 const ASSET_VERSION = '2.9.0';
-const DATE_MODIFIED = '2026-12-13';
+const CSS_VERSION = '2.9.1';
+const DATE_MODIFIED = '2026-12-14';
 const DEFAULT_OG = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
 
 const { COMPARE_PAGES, CROSS_COMPARE_TRIMS, CROSS_COMPARE_ROWS } = require(path.join(ROOT_DIR, 'trims_data.js'));
@@ -271,7 +272,7 @@ function renderBaseHtml({
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
-    <link rel="preload" as="style" href="./style.css?v=${ASSET_VERSION}">
+    <link rel="preload" as="style" href="./style.css?v=${CSS_VERSION}">
 
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -279,7 +280,7 @@ function renderBaseHtml({
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     </noscript>
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=${ASSET_VERSION}">
+    <link rel="stylesheet" href="./style.css?v=${CSS_VERSION}">
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
@@ -967,10 +968,18 @@ function buildComparePages() {
   console.log('Building Auto 28 Comparison SEO Pages (1 Hub + 8 Spoke)...');
   console.log('=========================================');
 
+  const rawNavHtml = fs.readFileSync(path.join(COMP_DIR, 'nav.html'), 'utf8');
+  const rawFooterHtml = fs.readFileSync(path.join(COMP_DIR, 'footer.html'), 'utf8');
   const shared = {
     carsDataHash: getCarsDataHash(),
-    navHtml: fs.readFileSync(path.join(COMP_DIR, 'nav.html'), 'utf8'),
-    footerHtml: fs.readFileSync(path.join(COMP_DIR, 'footer.html'), 'utf8'),
+    navHtml: rawNavHtml.replace(
+      '<a href="/so-sanh-xe" class="nav-link">So sánh xe</a>',
+      '<a href="/so-sanh-xe" class="nav-link active" style="color: var(--color-accent-blue); font-weight: 700;">So sánh xe</a>'
+    ),
+    footerHtml: rawFooterHtml.replace(
+      '<a href="/so-sanh-xe">So Sánh Xe VinFast</a>',
+      '<a href="/so-sanh-xe" style="color: var(--color-accent-blue); font-weight: 700;">So Sánh Xe VinFast</a>'
+    ),
     leadModalHtml: fs.readFileSync(path.join(COMP_DIR, 'lead_modal.html'), 'utf8')
   };
   const allVehicles = loadActiveVehicles();

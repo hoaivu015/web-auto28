@@ -17,7 +17,7 @@ const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const VERSION = '2.8.0';
-const CSS_VERSION = '2.9.0';
+const CSS_VERSION = '2.9.1';
 const AI_VALUATION_VERSION = '2.8.4';
 const DEFAULT_OG_BANNER = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
 const COMPARE_SLUG_MAP = {
@@ -816,11 +816,21 @@ function syncFile(fileName, slug) {
     );
   }
 
-  // 8. Sync Footer link to /so-sanh-xe (idempotent, matches src/components/footer.html)
-  if (!html.includes('href="/so-sanh-xe">So Sánh Phiên Bản Xe VinFast</a>')) {
+  // 8. Sync Header Nav & Footer link to /so-sanh-xe (idempotent, matches src/components/nav.html & footer.html)
+  if (!html.includes('href="/so-sanh-xe" class="nav-link"')) {
+    html = html.replace(
+      /(<a href="\/#product-grid-section" class="nav-link">Kho xe<\/a>)/,
+      `$1\n            <a href="/so-sanh-xe" class="nav-link">So sánh xe</a>`
+    );
+  }
+  html = html.replace(
+    '<a href="/so-sanh-xe">So Sánh Phiên Bản Xe VinFast</a>',
+    '<a href="/so-sanh-xe">So Sánh Xe VinFast</a>'
+  );
+  if (!html.includes('href="/so-sanh-xe">So Sánh Xe VinFast</a>')) {
     html = html.replace(
       /(<li class="footer-link-item"><a href="\/tinh-tra-gop">Dự Toán Trả Góp Xe Lướt<\/a><\/li>)/,
-      `<li class="footer-link-item"><a href="/so-sanh-xe">So Sánh Phiên Bản Xe VinFast</a></li>\n                        $1`
+      `<li class="footer-link-item"><a href="/so-sanh-xe">So Sánh Xe VinFast</a></li>\n                        $1`
     );
   }
 
