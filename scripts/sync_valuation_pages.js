@@ -695,6 +695,38 @@ const PIXEL_LOADER_SNIPPET = `    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CW
         window.addEventListener('scroll', loadThirdPartyPixels, { once: true, passive: true });
     </script>`;
 
+const AREA_SERVED_SCHEMA = [
+  { '@type': 'AdministrativeArea', name: 'Thành phố Hồ Chí Minh' },
+  { '@type': 'AdministrativeArea', name: 'Bình Dương' },
+  { '@type': 'AdministrativeArea', name: 'Đồng Nai' },
+  { '@type': 'AdministrativeArea', name: 'Long An' },
+  { '@type': 'AdministrativeArea', name: 'Tây Ninh' },
+  { '@type': 'AdministrativeArea', name: 'Bà Rịa - Vũng Tàu' },
+  { '@type': 'Country', name: 'Việt Nam' }
+];
+
+const KNOWS_ABOUT_SCHEMA = [
+  'Xe VinFast lướt',
+  'VinFast Lux A2.0 lướt',
+  'VinFast Lux SA2.0 lướt',
+  'VinFast Fadil lướt',
+  'VinFast VF 3',
+  'VinFast VF 5 Plus',
+  'VinFast VF 6',
+  'VinFast VF 7',
+  'VinFast VF 8',
+  'VinFast VF 9',
+  'VinFast VF e34',
+  'VinFast LIMO Green',
+  'VinFast MPV 7',
+  'So sánh phiên bản xe VinFast',
+  'Xe mua pin',
+  'Định giá xe điện VinFast',
+  'Kiểm định xe cũ 176 hạng mục',
+  'Chuyển nhượng hợp đồng pin VinFast',
+  'TP. Hồ Chí Minh'
+];
+
 const WEBSITE_SCHEMA_NODE = {
   '@type': 'WebSite',
   '@id': 'https://www.auto28.com.vn/#website',
@@ -757,6 +789,8 @@ function syncFile(fileName, slug) {
       const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
       if (types.includes('AutoDealer')) {
         node.image = DEFAULT_OG_BANNER;
+        node.areaServed = AREA_SERVED_SCHEMA;
+        node.knowsAbout = KNOWS_ABOUT_SCHEMA;
       }
       if (types.includes('FAQPage') && model) {
         node.mainEntity = model.faqs.map(f => ({

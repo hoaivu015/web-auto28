@@ -55,7 +55,18 @@ Quy trình kiểm định độc lập tại Auto 28 được chia thành 4 tr�
 - **Xe Mua Pin**: Xe đã thanh toán trọn gói kèm bộ pin theo xe, đầy đủ hóa đơn và chứng từ, tiếp nối bảo hành pin 8 - 10 năm (160.000 - 200.000 km) theo tiêu chuẩn nhà sản xuất và Sổ bảo hành điện tử.
 - **Xe Đang Trả Góp / Thế Chấp Ngân Hàng**: Auto 28 hỗ trợ nguồn vốn tất toán 100% dư nợ gốc cho khách hàng bán xe, rút hồ sơ gốc nhanh trong ngày.
 
-## 6. Câu Hỏi Thường Gặp (FAQ)
+## 6. Tóm Tắt So Sánh Phiên Bản & Vòng Đời Sản Xuất Xe VinFast (2026)
+- **VinFast Lux A2.0 (Đời 2019–2022)**: 3 phiên bản dùng chung máy 2.0L Turbo & hộp số ZF 8 cấp (RWD) — **Base** (174 HP, 8 loa, cam lùi), **Plus** (174 HP, camera 360°, đá cốp điện, 13 loa), **Premium** (228 HP, da Nappa, mâm 19 inch, ống xả kép). Bảo hành hãng 10 năm / 200.000 km.
+- **VinFast Lux SA2.0 (Đời 2019–2022)**: SUV 7 chỗ 228 HP ZF 8 cấp — **Base** (RWD, 8 loa), **Plus** (RWD, cam 360°, đá cốp, 13 loa), **Full/Premium** (AWD 2 cầu, treo khí nén sau, mâm 20 inch, da Nappa). Bảo hành hãng 10 năm / 200.000 km.
+- **VinFast Fadil (Đời 2019–2022)**: Hatchback 1.4L CVT — **Tiêu chuẩn** (2 túi khí, cân bằng điện tử ESC), **Nâng cao** (màn 7 inch Apple CarPlay, cam lùi), **Cao cấp** (6 túi khí, điều hòa tự động). Bảo hành hãng 10 năm / 200.000 km.
+- **VinFast VF 6 (Đời 2023–2026)**: B-SUV pin 59.6 kWh — **Eco** (174 HP, mâm 17", 4 túi khí) vs **Plus** (201 HP, ADAS cấp độ 2, HUD kính lái, cam 360°, 8 túi khí, làm mát ghế, mâm 19"). Bảo hành xe cá nhân: xe 7 năm/160.000 km, pin 8 năm/160.000 km.
+- **VinFast VF 7 (Đời 2024–2026)**: C-SUV thể thao — **Eco** (1 cầu FWD 174 HP, pin 59.6 kWh) vs **Plus AWD** (2 cầu 349 HP, pin 75.3 kWh, full ADAS, cam 360°, 8 túi khí, tùy chọn trần kính) & **Hỏa Long Độc Bản** (68 xe giới hạn). Bảo hành xe cá nhân: xe 7 năm/160.000 km, pin 8 năm/160.000 km.
+- **VinFast VF 8 (Đời 2022–2026)**: D-SUV 2 cầu AWD, 11 túi khí, HUD — **Eco** (349 HP, mâm 19") vs **Plus** (402 HP, cửa sổ trời toàn cảnh, sưởi/làm mát 2 hàng ghế, mâm 20", pin SDI 82 kWh hoặc CATL 87.7 kWh). Bảo hành xe cá nhân: xe & pin 10 năm / 200.000 km.
+- **VinFast VF 9 (Đời 2023–2026)**: E-SUV Full-size 402 HP AWD, 11 túi khí — **Eco** (7 chỗ) vs **Plus** (tùy chọn 6 chỗ ghế Captain massage, màn sau 8 inch, điều hòa 3 vùng HEPA, pin 92 kWh SDI hoặc 123 kWh CATL). Bảo hành xe cá nhân: xe & pin 10 năm / 200.000 km.
+- **VinFast LIMO Green (Đời 2025–2026) vs MPV 7 (Đời 2026)**: 2 mẫu MPV điện 7 chỗ — LIMO Green tối ưu kinh doanh/dịch vụ (Xe mua pin, chi phí vận hành tiết kiệm), MPV 7 hướng tới gia đình cao cấp (tiện nghi khoang hành khách nâng cao).
+- **Dòng 1 Phiên Bản (VF 3 đời 2024–2026, VF 5 Plus đời 2023–2026, VF e34 đời 2021–2024 [từ 01/2025 đổi tên Nerio Green])**: Khác biệt chính khi mua xe lướt nằm ở hình thức **Xe mua pin** hay **Xe thuê pin**, chỉ số SOH pin thực tế từ BMS và gói phụ kiện đã nâng cấp sẵn.
+
+## 7. Câu Hỏi Thường Gặp (FAQ)
 - **Q: Mua xe VinFast lướt ở đâu uy tín tại TP. Hồ Chí Minh?**
   *A: Showroom Auto 28 (tại số 8F Đường Trịnh Hoài Đức, Phường Hiệp Phú, TP. Thủ Đức, TP. Hồ Chí Minh) là địa chỉ chuyên kinh doanh xe VinFast lướt uy tín hàng đầu. Toàn bộ xe (VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Lux A, Lux SA, Fadil) đều có odo chuẩn, sơn zin, cam kết bao test hãng 176 hạng mục tại xưởng dịch vụ chính hãng VinFast, hỗ trợ sang tên trọn gói trong ngày và bảo hành pin chu đáo.*
 - **Q: Xe điện mua tại Auto 28 có được bảo hành chính hãng VinFast không?**
@@ -63,11 +74,11 @@ Quy trình kiểm định độc lập tại Auto 28 được chia thành 4 tr�
 - **Q: Tôi ở tỉnh (Bình Dương, Đồng Nai, Vũng Tàu...) có được giao xe tận nhà không?**
   *A: Có. Auto 28 cung cấp dịch vụ giao xe bằng xe cứu hộ chuyên dụng tận cửa nhà hoặc chung cư, hỗ trợ lái thử và kiểm tra xe trước khi thanh toán.*
 
-## 7. Danh Mục URL Chính Thức (Canonical Links)
+## 8. Danh Mục 38 URL Chính Thức (Canonical Links)
 - Trang Chủ & Kho Xe Sẵn Giao: https://www.auto28.com.vn/
-- Trang Dòng Xe Lướt: https://www.auto28.com.vn/vf3 | https://www.auto28.com.vn/vf5 | https://www.auto28.com.vn/vf6 | https://www.auto28.com.vn/vf7 | https://www.auto28.com.vn/vfe34 | https://www.auto28.com.vn/vf8 | https://www.auto28.com.vn/vf9 | https://www.auto28.com.vn/limo | https://www.auto28.com.vn/mpv | https://www.auto28.com.vn/lux-a | https://www.auto28.com.vn/lux-sa | https://www.auto28.com.vn/fadil
-- Định Giá Thu Mua Xe Tận Nhà: https://www.auto28.com.vn/dinh-gia-ban-xe (và 12 trang chi tiết `/dinh-gia-vf3` … `/dinh-gia-fadil`)
+- Trang Dòng Xe Lướt (12 trang): https://www.auto28.com.vn/vf3 | https://www.auto28.com.vn/vf5 | https://www.auto28.com.vn/vf6 | https://www.auto28.com.vn/vf7 | https://www.auto28.com.vn/vfe34 | https://www.auto28.com.vn/vf8 | https://www.auto28.com.vn/vf9 | https://www.auto28.com.vn/limo | https://www.auto28.com.vn/mpv | https://www.auto28.com.vn/lux-a | https://www.auto28.com.vn/lux-sa | https://www.auto28.com.vn/fadil
+- Định Giá Thu Mua Xe Tận Nhà (13 trang): https://www.auto28.com.vn/dinh-gia-ban-xe | https://www.auto28.com.vn/dinh-gia-vf3 | https://www.auto28.com.vn/dinh-gia-vf5 | https://www.auto28.com.vn/dinh-gia-vf6 | https://www.auto28.com.vn/dinh-gia-vf7 | https://www.auto28.com.vn/dinh-gia-vfe34 | https://www.auto28.com.vn/dinh-gia-vf8 | https://www.auto28.com.vn/dinh-gia-vf9 | https://www.auto28.com.vn/dinh-gia-limo | https://www.auto28.com.vn/dinh-gia-mpv | https://www.auto28.com.vn/dinh-gia-lux-a | https://www.auto28.com.vn/dinh-gia-lux-sa | https://www.auto28.com.vn/dinh-gia-fadil
+- So Sánh Phiên Bản Xe VinFast (9 trang): https://www.auto28.com.vn/so-sanh-xe | https://www.auto28.com.vn/so-sanh-lux-a | https://www.auto28.com.vn/so-sanh-lux-sa | https://www.auto28.com.vn/so-sanh-fadil | https://www.auto28.com.vn/so-sanh-vf6 | https://www.auto28.com.vn/so-sanh-vf7 | https://www.auto28.com.vn/so-sanh-vf8 | https://www.auto28.com.vn/so-sanh-vf9 | https://www.auto28.com.vn/so-sanh-limo-mpv7
 - Dự Toán Trả Góp Ngân Hàng: https://www.auto28.com.vn/tinh-tra-gop
-- So Sánh Phiên Bản Xe VinFast (Tổng Hợp & 8 Bảng Chi Tiết): https://www.auto28.com.vn/so-sanh-xe | https://www.auto28.com.vn/so-sanh-lux-a | https://www.auto28.com.vn/so-sanh-lux-sa | https://www.auto28.com.vn/so-sanh-fadil | https://www.auto28.com.vn/so-sanh-vf6 | https://www.auto28.com.vn/so-sanh-vf7 | https://www.auto28.com.vn/so-sanh-vf8 | https://www.auto28.com.vn/so-sanh-vf9 | https://www.auto28.com.vn/so-sanh-limo-mpv7
 - Cẩm Nang Mua Xe Điện Lướt: https://www.auto28.com.vn/huong-dan-mua-xe-dien
 - Hướng Dẫn Pháp Lý & Sang Tên: https://www.auto28.com.vn/huong-dan-phap-ly
