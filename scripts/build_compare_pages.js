@@ -434,7 +434,7 @@ ${includeLeadModal ? leadModalHtml : ''}
     <!-- ⚡ SCRIPTS LOAD ORDER -->
 ${includeLeadModal ? `    <script src="./cars_data.js?v=${carsDataHash}" defer></script>\n` : ''}${includeTrimsScript ? `    <script src="./trims_data.js?v=${ASSET_VERSION}" defer></script>\n` : ''}    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
-${includeLeadModal ? `    <script src="./modules/car-modal.js?v=2.8.3" defer></script>\n` : ''}    <script src="./modules/trim-compare.js?v=${ASSET_VERSION}" defer></script>
+${includeLeadModal ? `    <script src="./modules/car-modal.js?v=2.8.4" defer></script>\n` : ''}    <script src="./modules/trim-compare.js?v=${ASSET_VERSION}" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
 
     <!-- ⚡ Speculation Rules API (CWV 2026 Instant Prefetch) -->

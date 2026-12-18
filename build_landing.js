@@ -2,6 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
+const CAR_FILTER_VERSION = '2.9.2';
+const CAR_MODAL_VERSION = '2.8.4';
+
 function getCarsDataHash() {
   try {
     const raw = fs.readFileSync(path.join(__dirname, 'cars_data.js'), 'utf8');
@@ -11,125 +14,242 @@ function getCarsDataHash() {
   }
 }
 
+function getVietnamDateInfo(dateInput) {
+  const d = dateInput ? new Date(dateInput) : new Date();
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
+  const parts = fmt.formatToParts(d);
+  const year = parts.find(p => p.type === 'year').value;
+  const month = parts.find(p => p.type === 'month').value;
+  const day = parts.find(p => p.type === 'day').value;
+  return {
+    day,
+    month,
+    year,
+    monthYear: `${month}/${year}`,
+    shortMonthYear: `T${month}/${year}`,
+    vnDate: `${day}/${month}/${year}`,
+    isoDate: `${year}-${month}-${day}`
+  };
+}
+
+function formatKmVn(odo) {
+  return Number(odo).toLocaleString('vi-VN') + ' km';
+}
+
+function formatPriceMillions(priceInMillions) {
+  if (priceInMillions >= 1000) {
+    return (priceInMillions / 1000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',') + ' Tỷ';
+  }
+  return `${priceInMillions} Triệu`;
+}
+
+function normalizeColorLabel(raw) {
+  const cleaned = String(raw || '').replace(/^màu\s+/i, '').trim();
+  if (!cleaned) return '';
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
+function detectTrimLabel(name, slug) {
+  const n = (name || '').toLowerCase();
+  if (slug === 'lux-a') {
+    if (/\b(pre|premium)\b/.test(n)) return 'Premium';
+    if (/\bplus\b/.test(n)) return 'Plus';
+    if (/\bbase\b|tiêu chuẩn/.test(n)) return 'Base';
+    return null;
+  }
+  if (slug === 'lux-sa') {
+    if (/\b(full|pre|premium)\b/.test(n)) return 'Full/Premium';
+    if (/\bplus\b/.test(n)) return 'Plus';
+    if (/\bbase\b|tiêu chuẩn/.test(n)) return 'Base';
+    return null;
+  }
+  if (slug === 'fadil') {
+    if (/cao cấp/.test(n)) return 'Cao Cấp';
+    if (/nâng cao|\bplus\b/.test(n)) return 'Nâng Cao';
+    if (/\bbase\b|tiêu chuẩn/.test(n)) return 'Tiêu Chuẩn';
+    return null;
+  }
+  if (slug === 'vf6' || slug === 'vf7' || slug === 'vf8' || slug === 'vf9') {
+    if (/h[oỏ][aả]\s*long/.test(n)) return 'Hỏa Long';
+    if (/\bplus\b/.test(n)) return 'Plus';
+    if (/\beco\b/.test(n)) return 'Eco';
+    return null;
+  }
+  return null;
+}
+
 const SEO_ROUTES_CONFIG = {
   'lux-a': {
     modelName: 'VinFast Lux A2.0',
-    pageTitle: 'Xe VinFast Lux A2.0 Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe VinFast Lux A2.0 lướt chính chủ tại Auto 28 TP.HCM. Đủ bản Base, Plus, Premium đời 2019–2022, odo chuẩn, sơn zin, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe VinFast Lux A2.0 Lướt Sẵn Giao Ngay',
-    h2Desc: 'Đủ phiên bản Base, Plus, Premium đời 2019–2022 • Odo chuẩn từ 6.000 km, sơn zin • Động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, kiểm tra khung gầm 176 hạng mục.',
-    heroHeadlineHtml: 'Sở Hữu Xe VinFast Lux A2.0 Lướt Tuyển Chọn – <br><span class="text-gradient">Odo Chuẩn, Bao Test Hãng 176 Hạng Mục.</span>',
-    heroDirectAnswer: 'Auto 28 chuyên cung cấp xe VinFast Lux A2.0 lướt (đủ 3 bản Base, Plus, Premium đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 45% – 55% so với giá lăn bánh ban đầu. Odo chuẩn, động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, hỗ trợ trả góp 70%, giao xe tận nhà 24h.',
+    titlePrefix: 'Mua Bán VinFast Lux A2.0 Cũ',
+    isElectric: false,
+    lifecycleYears: '2019–2022',
+    warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
+    savingPct: '45% – 55%',
+    savingBase: 'giá lăn bánh ban đầu',
+    heroSubAccent: 'Odo Chuẩn, Bao Test Hãng 176 Hạng Mục.',
+    heroZeroAccent: 'Đặt Tìm Chuẩn Hãng Trong 48h.',
+    commitLine: 'Động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, bao test hãng 176 hạng mục, hỗ trợ trả góp 70%, giao xe tận nhà 24h.',
+    h2BaseDesc: 'Động cơ 2.0L Turbo & hộp số ZF 8 cấp nguyên bản, kiểm tra khung gầm 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781708030/inventory/jqdikmalpmawqnz4l9sy.jpg'
   },
   'lux-sa': {
     modelName: 'VinFast Lux SA2.0',
-    pageTitle: 'Xe VinFast Lux SA2.0 Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe VinFast Lux SA2.0 lướt 7 chỗ tại Auto 28 TP.HCM. Đủ bản Base, Plus, Full đời 2019–2022, máy 2.0L Turbo nguyên bản, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe VinFast Lux SA2.0 Lướt Sẵn Giao Ngay',
-    h2Desc: 'SUV 7 chỗ gầm cao máy 2.0L Turbo BMW N20 • Đủ bản Base, Plus, Full đời 2019–2022 • Odo chuẩn, kiểm tra khung gầm và bao test hãng 176 hạng mục.',
-    heroHeadlineHtml: 'Sở Hữu SUV 7 Chỗ VinFast Lux SA2.0 Lướt – <br><span class="text-gradient">Khung Gầm Chuẩn Đức, Bao Test Hãng Toàn Quốc.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Lux SA2.0 lướt 7 chỗ (bản Base, Plus, Full đời 2019–2022) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 50% – 60% so với giá lăn bánh ban đầu. Cam kết odo chuẩn, sơn zin, kiểm tra khung gầm 176 hạng mục chính hãng, sang tên trọn gói trong ngày.',
+    titlePrefix: 'Mua Bán VinFast Lux SA2.0 Cũ',
+    isElectric: false,
+    lifecycleYears: '2019–2022',
+    warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
+    savingPct: '50% – 60%',
+    savingBase: 'giá lăn bánh ban đầu',
+    heroSubAccent: 'Khung Gầm Chuẩn Đức, Bao Test 176 Hạng Mục.',
+    heroZeroAccent: 'Đặt Tìm Chuẩn Hãng Trong 48h.',
+    commitLine: 'SUV 7 chỗ máy 2.0L Turbo nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng, hỗ trợ sang tên trọn gói.',
+    h2BaseDesc: 'SUV 7 chỗ gầm cao máy 2.0L Turbo BMW N20, kiểm tra khung gầm và bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707843/inventory/dozwpz3ecfolh3efouce.jpg'
   },
   'fadil': {
     modelName: 'VinFast Fadil',
-    pageTitle: 'Xe VinFast Fadil Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe VinFast Fadil lướt đời 2020–2022 tại Auto 28 TP.HCM. Odo chuẩn, sơn zin, máy 1.4L bền bỉ, bao test hãng 176 hạng mục, sang tên trong ngày.',
-    h2Title: 'Kho Xe VinFast Fadil Lướt Sẵn Giao Ngay',
-    h2Desc: 'Hatchback đô thị máy 1.4L bền bỉ • Đời 2020–2022 odo chuẩn, sơn zin, bao test hãng 176 hạng mục, sang tên trọn gói trong ngày.',
-    heroHeadlineHtml: 'Sở Hữu Xe VinFast Fadil Lướt Nguyên Bản – <br><span class="text-gradient">Máy 1.4L Bền Bỉ, Sang Tên Ngay Trong Ngày.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe VinFast Fadil lướt (Base, Nâng Cao, Cao Cấp đời 2020–2022) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 35% – 45% so với giá lăn bánh ban đầu. Cam kết odo chuẩn, không đâm đụng ngập nước, bao test hãng 176 hạng mục và hỗ trợ trả góp 70%.',
+    titlePrefix: 'Mua Bán VinFast Fadil Cũ',
+    isElectric: false,
+    lifecycleYears: '2019–2022',
+    warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
+    savingPct: '35% – 45%',
+    savingBase: 'giá lăn bánh ban đầu',
+    heroSubAccent: 'Máy 1.4L Bền Bỉ, Hỗ Trợ Sang Tên.',
+    heroZeroAccent: 'Đặt Tìm Xe Nguyên Bản Trong 48h.',
+    commitLine: 'Cam kết odo chuẩn, không đâm đụng ngập nước, bao test hãng 176 hạng mục và hỗ trợ trả góp 70%.',
+    h2BaseDesc: 'Hatchback đô thị máy 1.4L bền bỉ, sơn zin, bao test hãng 176 hạng mục, hỗ trợ sang tên.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709008/inventory/nqkaqbyzvfqqitb3hvdo.jpg'
   },
   'vf3': {
     modelName: 'VinFast VF 3',
-    pageTitle: 'Xe VinFast VF 3 Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Chuyên xe điện VinFast VF 3 lướt xe mua pin chính hãng tại Auto 28 TP.HCM. Odo siêu lướt từ 1.200 km, sẵn xe giao ngay, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 3 Lướt Sẵn Giao Ngay',
-    h2Desc: 'Mini e-SUV đô thị siêu lướt • Xe mua pin chính hãng, odo chuẩn từ 1.200 km, sẵn xe giao ngay trong ngày tại TP.HCM.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 3 Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin Chính Hãng, Sẵn Xe Giao Ngay.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 3 lướt (xe mua pin, nhiều xe đã lên sẵn phụ kiện) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, giao xe tận nhà 24h.',
+    titlePrefix: 'Mua Bán VinFast VF 3 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2024–2026',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: 'Xe Mua Pin Chính Hãng, Giao Ngay TP.HCM.',
+    heroZeroAccent: 'Đặt Tìm Xe Mua Pin Trong 48h.',
+    commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế từ BMS, bao test hãng 176 hạng mục, giao xe tận nhà 24h.',
+    h2BaseDesc: 'Mini e-SUV đô thị siêu lướt, xe mua pin chính hãng, bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781544317/inventory/kdqmkc6i8urcci3foaew.jpg'
   },
   'vf5': {
     modelName: 'VinFast VF 5 Plus',
-    pageTitle: 'Xe VinFast VF 5 Plus Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast VF 5 Plus lướt tại Auto 28 TP.HCM. Có sẵn xe mua pin & xe thuê pin, đo dung lượng pin SOH > 92%, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 5 Plus Lướt Sẵn Giao Ngay',
-    h2Desc: 'A-SUV điện kinh tế tối ưu • Xe mua pin & xe thuê pin, đo SOH pin thực tế > 92%, bao test hãng 176 hạng mục.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 5 Plus Lướt – <br><span class="text-gradient">Xe Mua Pin, SOH > 92%, Kinh Tế Tối Ưu.</span>',
-    heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast VF 5 Plus lướt (xe mua pin & xe thuê pin) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.',
+    titlePrefix: 'Mua Bán VinFast VF 5 Plus Cũ',
+    isElectric: true,
+    lifecycleYears: '2023–2026',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: 'SOH > 92%, Bao Test Hãng 176 Hạng Mục.',
+    heroZeroAccent: 'Đặt Tìm Đúng Màu Trong 48h.',
+    commitLine: 'Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.',
+    h2BaseDesc: 'A-SUV điện kinh tế tối ưu, đo SOH pin thực tế > 92%, bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg'
   },
   'vf6': {
     modelName: 'VinFast VF 6',
-    pageTitle: 'Xe VinFast VF 6 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast VF 6 lướt (Eco & Plus) tại Auto 28 TP.HCM. Odo chuẩn, bảo hành chính hãng, bao test 176 hạng mục, hỗ trợ trả góp 80%.',
-    h2Title: 'Kho Xe Điện VinFast VF 6 Lướt Sẵn Giao Ngay',
-    h2Desc: 'B-SUV gia đình hiện đại (Eco / Plus) • Odo chuẩn, bảo hành chính hãng dài hạn, hỗ trợ trả góp 80% giá trị xe.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF 6 Lướt (Eco/Plus) – <br><span class="text-gradient">Odo Chuẩn, Bảo Hành Chính Hãng Dài Hạn.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 6 lướt (Eco & Plus) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Xe mua pin chính hãng, odo chuẩn, bao test hãng 176 hạng mục, hỗ trợ sang tên trọn gói trong ngày.',
+    titlePrefix: 'Mua Bán VinFast VF 6 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2023–2026',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: 'Eco/Plus Odo Chuẩn, Bảo Hành Chính Hãng.',
+    heroZeroAccent: 'Đặt Tìm Eco/Plus Trong 48h.',
+    commitLine: 'Xe mua pin chính hãng, odo chuẩn, đo SOH pin BMS, bao test hãng 176 hạng mục, hỗ trợ sang tên.',
+    h2BaseDesc: 'B-SUV gia đình hiện đại (Eco / Plus), bảo hành chính hãng dài hạn, hỗ trợ trả góp 80%.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709177/inventory/ci5f0omtx7mjovhtvya8.jpg'
   },
   'vf7': {
     modelName: 'VinFast VF 7',
-    pageTitle: 'Xe VinFast VF 7 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast VF 7 lướt (Eco, Plus, Hỏa Long) tại Auto 28 TP.HCM. Odo siêu lướt từ 181 km, cam kết nguyên bản 100%, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 7 Lướt Sẵn Giao Ngay',
-    h2Desc: 'C-SUV thể thao mạnh mẽ (Eco / Plus / Hỏa Long) • Odo siêu lướt từ 181 km, cam kết nguyên bản 100%, bao test hãng.',
-    heroHeadlineHtml: 'Sở Hữu C-SUV VinFast VF 7 Siêu Lướt – <br><span class="text-gradient">Odo Từ 181 Km, Nguyên Bản 100% Như Mới.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 7 lướt (Eco, Plus AWD và bản giới hạn Hỏa Long) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.',
+    titlePrefix: 'Mua Bán VinFast VF 7 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2024–2026',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: 'Eco/Plus AWD, Nguyên Bản 100% Như Mới.',
+    heroZeroAccent: 'Đặt Tìm Eco/Plus AWD Trong 48h.',
+    commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.',
+    h2BaseDesc: 'C-SUV thể thao mạnh mẽ (Eco / Plus / Hỏa Long), cam kết nguyên bản 100%, bao test hãng.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709448/inventory/ewa3yyqts4rhldte2buv.jpg'
   },
   'vf8': {
     modelName: 'VinFast VF 8',
-    pageTitle: 'Xe VinFast VF 8 Lướt Giá Tốt TP.HCM (Eco/Plus) | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast VF 8 lướt (Eco & Plus AWD) tại Auto 28 TP.HCM. Đo dung lượng pin SOH thực tế, bao test hãng 176 hạng mục, giao xe tận nhà 24h.',
-    h2Title: 'Kho Xe Điện VinFast VF 8 Lướt Sẵn Giao Ngay',
-    h2Desc: 'D-SUV 2 cầu AWD cao cấp (Eco / Plus) • Cam kết dung lượng pin SOH thực tế, bao test hãng 176 hạng mục toàn quốc.',
-    heroHeadlineHtml: 'Sở Hữu D-SUV Điện VinFast VF 8 Lướt – <br><span class="text-gradient">2 Cầu AWD Mạnh Mẽ, Bảo Hành Chính Hãng 10 Năm.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 8 lướt (Eco & Plus AWD) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 20% – 30% so với giá lăn bánh xe mới. Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 80% và đổi trả trong 7 ngày.',
+    titlePrefix: 'Mua Bán VinFast VF 8 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2022–2026',
+    warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
+    savingPct: '20% – 30%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: '2 Cầu AWD, Bảo Hành Hãng 10 Năm.',
+    heroZeroAccent: 'Đặt Tìm Eco/Plus AWD Trong 48h.',
+    commitLine: 'Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 80% và đổi trả 7 ngày.',
+    h2BaseDesc: 'D-SUV 2 cầu AWD cao cấp (Eco / Plus), cam kết dung lượng pin SOH thực tế, bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705660/inventory/pbrfecxsfpgsfinmzwon.jpg'
   },
   'vf9': {
     modelName: 'VinFast VF 9',
-    pageTitle: 'Xe VinFast VF 9 Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast VF 9 lướt 6 chỗ / 7 chỗ tại Auto 28 TP.HCM. Odo chuẩn, bảo hành chính hãng 10 năm, bao test 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF 9 Lướt Sẵn Giao Ngay',
-    h2Desc: 'E-SUV Full-size 6 chỗ / 7 chỗ chủ tịch • Odo chuẩn, tiếp nối bảo hành chính hãng 10 năm, bàn giao tận nhà.',
-    heroHeadlineHtml: 'Sở Hữu E-SUV Chủ Tịch VinFast VF 9 Lướt – <br><span class="text-gradient">Đẳng Cấp 6 Chỗ Captain, Giao Xe Tận Nhà.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF 9 lướt (Eco & Plus 6 chỗ / 7 chỗ) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.',
+    titlePrefix: 'Mua Bán VinFast VF 9 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2023–2026',
+    warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: '6/7 Chỗ Chủ Tịch, Bảo Hành Hãng 10 Năm.',
+    heroZeroAccent: 'Nhận Đặt Tìm Chuẩn Hãng Trong 48h.',
+    commitLine: 'Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.',
+    h2BaseDesc: 'E-SUV Full-size 6 chỗ / 7 chỗ chủ tịch, tiếp nối bảo hành chính hãng 10 năm, bàn giao tận nhà.',
     ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   },
   'vfe34': {
     modelName: 'VinFast VF e34',
-    pageTitle: 'Xe VinFast VF e34 Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast VF e34 lướt tại Auto 28 TP.HCM. Kiểm định SOH pin thực tế, sang tên hợp đồng pin trọn gói 24h, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast VF e34 Lướt Sẵn Giao Ngay',
-    h2Desc: 'C-SUV điện rộng rãi, tiết kiệm • Kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast VF e34 Lướt – <br><span class="text-gradient">Kiểm Định Pin SOH Thực Tế, Hỗ Trợ Sang Tên.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp xe điện VinFast VF e34 lướt tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 25% – 35% so với giá lăn bánh ban đầu. Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin chính chủ trong 24 giờ.',
+    titlePrefix: 'Mua Bán VinFast VF e34 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2021–2024',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '25% – 35%',
+    savingBase: 'giá lăn bánh ban đầu',
+    heroSubAccent: 'Đo SOH Pin Thực Tế, Hỗ Trợ Sang Tên.',
+    heroZeroAccent: 'Nhận Đặt Tìm Chuẩn Hãng Trong 48h.',
+    commitLine: 'Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin trong 24 giờ.',
+    h2BaseDesc: 'C-SUV điện rộng rãi, kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.',
     ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   },
   'limo': {
     modelName: 'VinFast LIMO Green',
-    pageTitle: 'Xe VinFast LIMO Lướt Giá Tốt TP.HCM (Xe Mua Pin) | Auto 28',
-    metaDesc: 'Mua bán xe điện VinFast LIMO Green lướt đời 2025 tại Auto 28 TP.HCM. Xe mua pin chính hãng, odo siêu lướt từ 2.000 km, bao test hãng 176 hạng mục.',
-    h2Title: 'Kho Xe Điện VinFast LIMO Lướt Sẵn Giao Ngay',
-    h2Desc: 'Xe mua pin chính hãng, odo siêu lướt từ 2.000 km • Hồ sơ pháp lý sẵn sàng sang tên ngay trong ngày.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện VinFast LIMO Green Siêu Lướt – <br><span class="text-gradient">Xe Mua Pin, Odo Từ 2.000 Km Sẵn Giao Ngay.</span>',
-    heroDirectAnswer: 'Auto 28 chuyên cung cấp xe điện VinFast LIMO Green lướt (xe mua pin chính hãng, odo siêu lướt) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và sang tên trọn gói trong ngày.',
+    titlePrefix: 'Mua Bán VinFast LIMO Green Cũ',
+    isElectric: true,
+    lifecycleYears: '2025–2026',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: 'Xe Mua Pin Chính Hãng, Sẵn Giao Ngay.',
+    heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
+    commitLine: 'Xe mua pin chính hãng, bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và hỗ trợ sang tên.',
+    h2BaseDesc: 'MPV điện 7 chỗ xe mua pin chính hãng, hồ sơ pháp lý đầy đủ, hỗ trợ sang tên.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709271/inventory/y0hirczcjktrmkg3hwoq.jpg'
   },
   'mpv': {
     modelName: 'VinFast MPV 7',
-    pageTitle: 'Xe VinFast MPV 7 Lướt Giá Tốt TP.HCM | Auto 28',
-    metaDesc: 'Mua bán xe điện 7 chỗ VinFast MPV 7 lướt tại Auto 28 TP.HCM — tiết kiệm 15–25% so với xe mới. Xe mua pin chính hãng, bao test 176 hạng mục, vay 80%.',
-    h2Title: 'Kho Xe Điện VinFast MPV 7 Lướt Sẵn Giao Ngay',
-    h2Desc: 'MPV 7 chỗ đa dụng thế hệ mới • Bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.',
-    heroHeadlineHtml: 'Sở Hữu Xe Điện 7 Chỗ VinFast MPV 7 Lướt – <br><span class="text-gradient">Rộng Rãi Đa Dụng, Bao Test Hãng 176 Hạng Mục.</span>',
-    heroDirectAnswer: 'Auto 28 cung cấp dòng xe điện 7 chỗ VinFast MPV 7 lướt tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe tận nhà 24h.',
+    titlePrefix: 'Mua Bán VinFast MPV 7 Cũ Lướt',
+    isElectric: true,
+    lifecycleYears: '2026',
+    warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
+    savingPct: '15% – 25%',
+    savingBase: 'giá lăn bánh xe mới',
+    heroSubAccent: '7 Chỗ Đa Dụng, Bao Test 176 Hạng Mục.',
+    heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
+    commitLine: 'Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe 24h.',
+    h2BaseDesc: 'MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.',
     ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
   }
 };
@@ -239,8 +359,208 @@ function formatOgImageUrl(url) {
   return url;
 }
 
-function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
+function computeInventoryStats(vehicles, modelSlug) {
   const safeVehicles = Array.isArray(vehicles) ? vehicles : [];
+  const isAll = !modelSlug || modelSlug === 'all';
+  const matched = isAll
+    ? safeVehicles
+    : safeVehicles.filter((v) => detectModelSlug(v.name) === modelSlug);
+  const count = matched.length;
+
+  const years = [...new Set(matched.map((v) => parseInt(v.year, 10)).filter((y) => y > 2000))].sort((a, b) => a - b);
+  const yearSpan = years.length === 0
+    ? ''
+    : (years.length === 1 ? `đời ${years[0]}` : `đời ${years[0]}–${years[years.length - 1]}`);
+
+  const odos = matched.map((v) => parseInt(v.odo, 10)).filter((o) => o > 0).sort((a, b) => a - b);
+  const minOdo = odos.length ? odos[0] : 0;
+  const maxOdo = odos.length ? odos[odos.length - 1] : 0;
+  const minOdoText = minOdo ? formatKmVn(minOdo) : 'siêu lướt';
+  const odoRangeText = odos.length === 0
+    ? 'Siêu lướt'
+    : (minOdo === maxOdo ? `ODO ${formatKmVn(minOdo)}` : `ODO từ ${formatKmVn(minOdo)} – ${formatKmVn(maxOdo)}`);
+  const odoShortText = odos.length === 0
+    ? 'ODO chuẩn'
+    : (minOdo === maxOdo ? `ODO ${formatKmVn(minOdo)}` : `ODO từ ${formatKmVn(minOdo)}`);
+
+  const prices = matched
+    .map((v) => (v.sale_price && v.sale_price > 0 ? Math.round(v.sale_price / 1000000) : 0))
+    .filter((p) => p > 0)
+    .sort((a, b) => a - b);
+  const priceRangeText = prices.length === 0
+    ? ''
+    : (prices[0] === prices[prices.length - 1]
+      ? `Từ ${formatPriceMillions(prices[0])}`
+      : `Từ ${formatPriceMillions(prices[0])} – ${formatPriceMillions(prices[prices.length - 1])}`);
+
+  const colorCounts = {};
+  matched.forEach((v) => {
+    const c = normalizeColorLabel(v.color);
+    if (c) colorCounts[c] = (colorCounts[c] || 0) + 1;
+  });
+  const topColors = Object.entries(colorCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([c]) => c);
+
+  let buyBatteryCount = 0;
+  let rentBatteryCount = 0;
+  matched.forEach((v) => {
+    const s = detectModelSlug(v.name);
+    const isEv = SEO_ROUTES_CONFIG[s] ? SEO_ROUTES_CONFIG[s].isElectric : false;
+    if (isEv) {
+      if (v.battery_type === 'Xe thuê pin' || v.battery_type === 'Thuê Pin') rentBatteryCount++;
+      else buyBatteryCount++;
+    }
+  });
+  let batterySummary = '';
+  if (buyBatteryCount > 0 && rentBatteryCount > 0) {
+    batterySummary = `${buyBatteryCount} Xe mua pin, ${rentBatteryCount} Xe thuê pin`;
+  } else if (buyBatteryCount > 0) {
+    batterySummary = count === buyBatteryCount ? (count > 1 ? '100% Xe mua pin' : 'Xe mua pin') : `${buyBatteryCount} Xe mua pin`;
+  } else if (rentBatteryCount > 0) {
+    batterySummary = `${rentBatteryCount} Xe thuê pin`;
+  }
+
+  let trimSummary = '';
+  if (!isAll && count > 0) {
+    const trimCounts = {};
+    let unlabeled = 0;
+    matched.forEach((v) => {
+      const t = detectTrimLabel(v.name, modelSlug);
+      if (t) trimCounts[t] = (trimCounts[t] || 0) + 1;
+      else unlabeled++;
+    });
+    const trimEntries = Object.entries(trimCounts);
+    if (trimEntries.length > 0) {
+      const parts = trimEntries.map(([label, n]) => `${n} ${label}`);
+      trimSummary = unlabeled > 0 ? `${parts.join(', ')} và ${unlabeled} xe khác` : parts.join(', ');
+    }
+  }
+
+  let activeModelCount = 0;
+  let topModelsSummary = '';
+  if (isAll) {
+    const slugCounts = {};
+    matched.forEach((v) => {
+      const s = detectModelSlug(v.name);
+      if (SEO_ROUTES_CONFIG[s]) slugCounts[s] = (slugCounts[s] || 0) + 1;
+    });
+    const sortedModels = Object.entries(slugCounts).sort((a, b) => b[1] - a[1]);
+    activeModelCount = sortedModels.length;
+    topModelsSummary = sortedModels
+      .slice(0, 5)
+      .map(([s, n]) => `${SEO_ROUTES_CONFIG[s].modelName.replace(/^VinFast\s+/, '')} (${n})`)
+      .join(', ');
+  }
+
+  return {
+    count,
+    years,
+    yearSpan,
+    minOdo,
+    maxOdo,
+    minOdoText,
+    odoRangeText,
+    odoShortText,
+    priceRangeText,
+    topColors,
+    batterySummary,
+    trimSummary,
+    activeModelCount,
+    topModelsSummary
+  };
+}
+
+function buildDynamicSeoCopy(modelSlug, routeMeta, stats, dateInfo) {
+  const { monthYear, vnDate } = dateInfo;
+  if (!routeMeta) {
+    const pageTitle = `Mua Bán Xe VinFast Cũ Lướt Tháng ${monthYear} | Auto 28`;
+    const metaDesc = `Mua bán xe VinFast cũ lướt tháng ${monthYear} tại Auto 28 TP.HCM: sẵn ${stats.count} xe (${stats.activeModelCount} dòng, ${stats.odoShortText}), bao test 176 hạng mục.`;
+    const heroHeadlineHtml = `Mua Bán Xe VinFast Cũ Lướt Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${stats.count} Xe Tuyển Chọn, Bao Test Hãng 176 Hạng Mục.</span>`;
+    const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${stats.count} xe VinFast cũ lướt chính hãng thuộc ${stats.activeModelCount} dòng xe (${stats.topModelsSummary}...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 80% và đổi trả 7 ngày.`;
+    const h2Title = `Kho Xe VinFast Cũ Lướt Tháng ${monthYear} (${stats.count} Xe)`;
+    const h2Desc = `Cập nhật ${vnDate}: sẵn ${stats.count} xe thuộc ${stats.activeModelCount} dòng VinFast • ${stats.odoShortText} • Bao test hãng 176 hạng mục, hỗ trợ sang tên.`;
+    return { pageTitle, metaDesc, heroHeadlineHtml, heroDirectAnswer, h2Title, h2Desc };
+  }
+
+  const pageTitle = `${routeMeta.titlePrefix} Tháng ${monthYear} | Auto 28`;
+  if (stats.count > 0) {
+    const yearPart = stats.yearSpan ? ` ${stats.yearSpan}` : '';
+    const metaDesc = `Mua bán ${routeMeta.modelName} cũ uy tín tháng ${monthYear} tại Auto 28 TP.HCM: sẵn ${stats.count} xe${yearPart}, ${stats.odoShortText}, bao test 176 hạng mục.`;
+    const heroHeadlineHtml = `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${stats.count} Xe ${routeMeta.heroSubAccent}</span>`;
+    const detailBits = [stats.trimSummary, stats.yearSpan, stats.odoShortText, routeMeta.isElectric ? stats.batterySummary : ''].filter(Boolean);
+    const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${stats.count} xe ${routeMeta.modelName} cũ lướt (${detailBits.join(', ')}) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`;
+    const h2Title = `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear} (${stats.count} Xe)`;
+    const h2Desc = `${[stats.trimSummary, stats.yearSpan, stats.odoShortText].filter(Boolean).join(' • ')} • ${routeMeta.h2BaseDesc}`;
+    return { pageTitle, metaDesc, heroHeadlineHtml, heroDirectAnswer, h2Title, h2Desc };
+  }
+
+  const metaDesc = `Mua bán ${routeMeta.modelName} cũ lướt uy tín tháng ${monthYear} tại Auto 28 TP.HCM. Đặt tìm xe trong 48h, tiết kiệm ${routeMeta.savingPct}, bao test 176 hạng mục.`;
+  const heroHeadlineHtml = `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">${routeMeta.heroZeroAccent}</span>`;
+  const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Xe ${routeMeta.modelName} cũ lướt (đời ${routeMeta.lifecycleYears}) tại Auto 28 vừa bàn giao hết trong đợt gần nhất. Showroom tiếp nhận xe mới mỗi ngày tại TP.HCM, Bình Dương, Đồng Nai và nhận đặt tìm đúng phiên bản trong 48h — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`;
+  const h2Title = `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear}`;
+  const h2Desc = `Vòng đời ${routeMeta.lifecycleYears} • Nhận đặt tìm đúng phiên bản & màu sắc trong 48h • ${routeMeta.h2BaseDesc}`;
+  return { pageTitle, metaDesc, heroHeadlineHtml, heroDirectAnswer, h2Title, h2Desc };
+}
+
+function buildMonthlyBriefHtml(modelSlug, routeMeta, stats, dateInfo) {
+  const { monthYear, vnDate, isoDate } = dateInfo;
+  const label = routeMeta ? routeMeta.modelName : 'VinFast Lướt';
+  const row1Val = !routeMeta
+    ? `${stats.count} xe thuộc ${stats.activeModelCount} dòng (${stats.topModelsSummary})`
+    : (stats.count > 0
+      ? `${stats.count} xe sẵn giao${stats.trimSummary ? ` (${stats.trimSummary})` : ''}`
+      : 'Tạm hết tại kho · Nhận đặt tìm đúng cấu hình trong 48h');
+  const row2Val = stats.count > 0
+    ? `${stats.yearSpan ? stats.yearSpan.replace(/^đ/, 'Đ') : `Đời ${routeMeta ? routeMeta.lifecycleYears : '2019–2026'}`} · ${stats.odoRangeText}`
+    : `Đời ${routeMeta ? routeMeta.lifecycleYears : '2019–2026'} · Chọn lọc ODO chuẩn, sơn zin`;
+  const savingText = routeMeta
+    ? `Tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}`
+    : 'Tiết kiệm 15% – 30% so với xe mới (xe xăng 35% – 60%)';
+  const row3Val = stats.priceRangeText
+    ? `${stats.priceRangeText} (${savingText})`
+    : `${savingText} · Báo giá lăn bánh trực tiếp`;
+  const colorClause = stats.topColors.length ? `Màu sẵn kho: ${stats.topColors.join(', ')}` : 'Đủ màu tuyển chọn theo yêu cầu';
+  const policyClause = !routeMeta
+    ? `${stats.batterySummary ? `${stats.batterySummary} · ` : ''}Bao test hãng 176 hạng mục`
+    : (routeMeta.isElectric
+      ? `${stats.batterySummary ? `${stats.batterySummary} · ` : ''}${routeMeta.warrantyLabel}`
+      : routeMeta.warrantyLabel);
+  const row4Val = `${colorClause} · ${policyClause}`;
+
+  return `        <section id="monthly-inventory-brief" class="monthly-inventory-brief" aria-label="Tổng quan kho xe ${label} tháng ${monthYear}" data-month-year="${monthYear}" data-build-date="${vnDate}" data-iso-date="${isoDate}">
+            <div class="monthly-brief-header">
+                <span class="monthly-brief-badge">📊 BẢN TIN KHO XE THÁNG ${monthYear} · CẬP NHẬT <time datetime="${isoDate}">${vnDate}</time></span>
+                <h3 id="monthly-brief-title" class="monthly-brief-title">Thống Kê Thực Tế Kho ${label} Tại Auto 28 TP.HCM</h3>
+            </div>
+            <table class="monthly-brief-table">
+                <caption class="monthly-brief-caption">Bảng thống kê tồn kho thực tế ${label} tháng ${monthYear} tại Auto 28 TP.HCM</caption>
+                <tbody>
+                    <tr>
+                        <th scope="row">Tồn kho tháng ${monthYear}</th>
+                        <td id="brief-stock-val">${row1Val}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Đời xe &amp; ODO thực tế</th>
+                        <td id="brief-year-odo-val">${row2Val}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Mức giá &amp; Tiết kiệm</th>
+                        <td id="brief-price-val">${row3Val}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Màu sắc &amp; Pin / Bảo hành</th>
+                        <td id="brief-policy-val">${row4Val}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>`;
+}
+
+function buildInventoryItemList(modelSlug, canonicalUrl, vehicles, dateInfo) {
+  const safeVehicles = Array.isArray(vehicles) ? vehicles : [];
+  const monthSuffix = dateInfo && dateInfo.monthYear ? ` Tháng ${dateInfo.monthYear}` : '';
   const firstImgBySlug = {};
   safeVehicles.forEach((v) => {
     const s = detectModelSlug(v.name);
@@ -265,7 +585,7 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
             bodyType: spec.bodyType,
             numberOfDoors: spec.doors,
             vehicleSeatingCapacity: spec.seats,
-            color: (v.color || '').replace(/^Màu\s+/i, '') || undefined,
+            color: normalizeColorLabel(v.color) || undefined,
             mileageFromOdometer: v.odo ? { '@type': 'QuantitativeValue', value: v.odo, unitCode: 'KMT' } : undefined,
             vehicleEngine: { '@type': 'EngineSpecification', engineType: spec.engine },
             fuelType: spec.fuel,
@@ -295,7 +615,8 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
     return {
       '@type': 'ItemList',
       '@id': `${canonicalUrl}#inventory`,
-      name: `Danh Mục ${spec.name} Tại Auto 28`,
+      name: `Danh Mục ${spec.name}${monthSuffix} Tại Auto 28`,
+      numberOfItems: listElements.length,
       itemListElement: listElements
     };
   }
@@ -304,7 +625,8 @@ function buildInventoryItemList(modelSlug, canonicalUrl, vehicles) {
   return {
     '@type': 'ItemList',
     '@id': 'https://www.auto28.com.vn/#inventory',
-    name: 'Danh Mục Xe VinFast Lướt Tuyển Chọn Tại Auto 28',
+    name: `Danh Mục Xe VinFast Lướt Tuyển Chọn${monthSuffix} Tại Auto 28`,
+    numberOfItems: catalogSlugs.length,
     itemListElement: catalogSlugs.map((slug, idx) => {
       const spec = MODEL_SCHEMA_SPECS[slug];
       return {
@@ -416,20 +738,46 @@ function generateShowroomHtml(modelSlug) {
   const rootDir = __dirname;
   const compDir = path.join(rootDir, 'src', 'components');
   const carsDataHash = getCarsDataHash();
+  const dateInfo = getVietnamDateInfo();
   const routeMeta = (modelSlug && SEO_ROUTES_CONFIG[modelSlug]) ? SEO_ROUTES_CONFIG[modelSlug] : null;
-  const pageTitle = routeMeta ? routeMeta.pageTitle : 'Auto 28 - Mua Bán Xe VinFast Lướt Uy Tín Tại TP.HCM';
-  const metaDesc = routeMeta ? routeMeta.metaDesc : 'Auto 28 chuyên mua bán & định giá xe VinFast lướt uy tín tại TP.HCM, Bình Dương, Đồng Nai. Bao test hãng 176 hạng mục, đo pin SOH thực tế, giao xe 24h.';
   const canonicalUrl = routeMeta ? `https://www.auto28.com.vn/${modelSlug}` : 'https://www.auto28.com.vn/';
   const ogImage = formatOgImageUrl(routeMeta ? routeMeta.ogImage : 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg');
   const ogImageDimensionsMeta = `    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">`;
 
+  // Compute SSR car grid & real-time inventory statistics first so Title, Meta, H1, Direct Answer, Brief & Schema match 100%
+  let productGridHtml = fs.readFileSync(path.join(compDir, 'product_grid.html'), 'utf8');
+  const ssrCarsResult = buildSsrCarsGridHtml(modelSlug);
+  const ssrCarsHtml = ssrCarsResult ? ssrCarsResult.html : null;
+  const matchCount = ssrCarsResult ? ssrCarsResult.matchCount : 0;
+  const allVehicles = ssrCarsResult ? ssrCarsResult.vehicles : [];
+  const inventoryStats = computeInventoryStats(allVehicles, modelSlug || 'all');
+  const seoCopy = buildDynamicSeoCopy(modelSlug || 'all', routeMeta, inventoryStats, dateInfo);
+  const pageTitle = seoCopy.pageTitle;
+  const metaDesc = seoCopy.metaDesc;
+
+  const inventoryItemListJson = JSON.stringify(buildInventoryItemList(modelSlug, canonicalUrl, allVehicles, dateInfo), null, 10).replace(/^\{/, '        {').replace(/\}$/, '        }');
+  const collectionPageJson = JSON.stringify({
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: pageTitle,
+    description: metaDesc,
+    inLanguage: 'vi',
+    dateModified: dateInfo.isoDate,
+    isPartOf: { '@id': 'https://www.auto28.com.vn/#website' },
+    about: { '@id': 'https://www.auto28.com.vn/#autodealer' },
+    breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+    mainEntity: { '@id': `${canonicalUrl}#inventory` }
+  }, null, 10).replace(/^\{/, '        {').replace(/\}$/, '        }');
+
   // Read component partials
   const navHtml = fs.readFileSync(path.join(compDir, 'nav.html'), 'utf8');
   let heroHtml = fs.readFileSync(path.join(compDir, 'hero_showroom.html'), 'utf8');
+  heroHtml = heroHtml
+    .replace(/<h1 id="hero-headline-title"[^>]*>[\s\S]*?<\/h1>/, `<h1 id="hero-headline-title" class="hero__headline" style="font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.15; text-align: center; letter-spacing: -0.04em;">\n                    ${seoCopy.heroHeadlineHtml}\n                </h1>`)
+    .replace(/<p id="hero-direct-answer"[^>]*>[\s\S]*?<\/p>/, `<p id="hero-direct-answer" class="hero__sub" style="text-align: center; max-width: 48rem; margin-bottom: 1rem; font-size: 16px; line-height: 1.6;">\n                    ${seoCopy.heroDirectAnswer}\n                </p>`);
   if (routeMeta) {
     heroHtml = heroHtml
-      .replace(/<h1 id="hero-headline-title"[^>]*>[\s\S]*?<\/h1>/, `<h1 id="hero-headline-title" class="hero__headline" style="font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.15; text-align: center; letter-spacing: -0.04em;">\n                    ${routeMeta.heroHeadlineHtml}\n                </h1>`)
-      .replace(/<p id="hero-direct-answer"[^>]*>[\s\S]*?<\/p>/, `<p id="hero-direct-answer" class="hero__sub" style="text-align: center; max-width: 48rem; margin-bottom: 1rem; font-size: 16px; line-height: 1.6;">\n                    ${routeMeta.heroDirectAnswer}\n                </p>`)
       .replace(`<option value="${modelSlug}">`, `<option value="${modelSlug}" selected>`)
       .replace('href="/dinh-gia-ban-xe"', `href="/dinh-gia-${modelSlug}"`)
       .replace('💰 BẠN CẦN BÁN XE CŨ? ĐỊNH GIÁ NHANH TRONG 2 PHÚT ➜', `💰 BẠN CẦN BÁN XE ${routeMeta.modelName.toUpperCase()} CŨ? ĐỊNH GIÁ NHANH TRONG 2 PHÚT ➜`);
@@ -437,23 +785,18 @@ function generateShowroomHtml(modelSlug) {
   const commitmentsHtml = fs.readFileSync(path.join(compDir, 'commitments.html'), 'utf8');
   const comparisonMatrixHtml = fs.existsSync(path.join(compDir, 'comparison_matrix.html')) ? fs.readFileSync(path.join(compDir, 'comparison_matrix.html'), 'utf8') : '';
   const socialProofHtml = fs.readFileSync(path.join(compDir, 'social_proof.html'), 'utf8');
-  let productGridHtml = fs.readFileSync(path.join(compDir, 'product_grid.html'), 'utf8');
-  const ssrCarsResult = buildSsrCarsGridHtml(modelSlug);
-  const ssrCarsHtml = ssrCarsResult ? ssrCarsResult.html : null;
-  const matchCount = ssrCarsResult ? ssrCarsResult.matchCount : 0;
-  const allVehicles = ssrCarsResult ? ssrCarsResult.vehicles : [];
-  const inventoryItemListJson = JSON.stringify(buildInventoryItemList(modelSlug, canonicalUrl, allVehicles), null, 10).replace(/^\{/, '        {').replace(/\}$/, '        }');
   const emptyModelLabel = routeMeta ? routeMeta.modelName : 'VinFast';
   const emptyStateHtml = `        <div id="cars-empty-state" class="cars-empty-state" style="display: ${matchCount === 0 ? 'flex' : 'none'};">
             <span class="cars-empty-badge">Kho xe cập nhật hàng ngày</span>
             <h3 id="cars-empty-title" class="cars-empty-title">Xe ${emptyModelLabel} Lướt Hiện Đã Bàn Giao Hết Trong Hôm Nay</h3>
-            <p id="cars-empty-desc" class="cars-empty-desc">Auto 28 đang tiếp nhận thêm xe ${emptyModelLabel} lướt chính chủ mỗi ngày (xe mua pin, odo chuẩn, bao test hãng 176 hạng mục). Liên hệ Hotline/Zalo để nhận thông báo sớm nhất ngay khi xe về showroom.</p>
+            <p id="cars-empty-desc" class="cars-empty-desc">Auto 28 đang tiếp nhận thêm xe ${emptyModelLabel} lướt chính chủ mỗi ngày (${routeMeta && !routeMeta.isElectric ? 'odo chuẩn, máy móc nguyên bản' : 'xe mua pin, odo chuẩn'}, bao test hãng 176 hạng mục). Liên hệ Hotline/Zalo để nhận thông báo sớm nhất ngay khi xe về showroom.</p>
             <div class="cars-empty-actions">
                 <a href="tel:0888813838" class="cars-empty-btn-primary">Nhận Báo Giá &amp; Đặt Tìm Xe</a>
                 <a href="/#product-grid-section" data-filter-link="all" class="cars-empty-btn-secondary">Xem Tất Cả Xe Sẵn Giao</a>
             </div>
             <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>
         </div>`;
+  const monthlyBriefHtml = buildMonthlyBriefHtml(modelSlug || 'all', routeMeta, inventoryStats, dateInfo);
   const compareBannerCfg = COMPARE_BANNER_CONFIG[modelSlug] || COMPARE_BANNER_CONFIG['all'];
   const compareBannerHtml = `        <div id="showroom-compare-banner" class="showroom-compare-banner">
             <div class="showroom-compare-text">
@@ -465,13 +808,14 @@ function generateShowroomHtml(modelSlug) {
   if (ssrCarsResult !== null) {
     const ssrFilteredAttr = routeMeta ? 'true' : 'false';
     const gridInner = ssrCarsHtml ? `\n${ssrCarsHtml}\n        ` : '';
-    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n${compareBannerHtml}\n    </section>`);
+    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `${monthlyBriefHtml}\n        <div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n${compareBannerHtml}\n    </section>`);
   }
+  productGridHtml = productGridHtml
+    .replace('<h2 id="grid-section-title">Kho Xe VinFast Lướt Sẵn Giao Ngay</h2>', `<h2 id="grid-section-title">${seoCopy.h2Title}</h2>`)
+    .replace('<p id="grid-section-desc">Hồ sơ pháp lý đầy đủ, bao test hãng 176 hạng mục, bàn giao và giao xe tận hầm chung cư.</p>', `<p id="grid-section-desc">${seoCopy.h2Desc}</p>`)
+    .replace('<strong id="live-inventory-date" style="color: var(--color-text-primary);">Hôm nay</strong>', `<time id="live-inventory-date" datetime="${dateInfo.isoDate}" data-ssr-date="${dateInfo.vnDate}" style="color: var(--color-text-primary); font-weight: 800;">${dateInfo.vnDate}</time>`);
   if (routeMeta) {
-    const dynamicH2Title = matchCount > 0 ? `${routeMeta.h2Title} (${matchCount} Xe)` : routeMeta.h2Title;
     productGridHtml = productGridHtml
-      .replace('<h2 id="grid-section-title">Kho Xe VinFast Lướt Sẵn Giao Ngay</h2>', `<h2 id="grid-section-title">${dynamicH2Title}</h2>`)
-      .replace('<p id="grid-section-desc">Hồ sơ pháp lý đầy đủ, bao test hãng 176 hạng mục, bàn giao và giao xe tận hầm chung cư.</p>', `<p id="grid-section-desc">${routeMeta.h2Desc}</p>`)
       .replace('class="filter-pill active" data-filter="all"', 'class="filter-pill" data-filter="all"')
       .replace(`class="filter-pill" data-filter="${modelSlug}"`, `class="filter-pill active" data-filter="${modelSlug}"`);
   }
@@ -524,7 +868,7 @@ ${ogImageDimensionsMeta}
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
     <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
-    <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.3">
+    <link rel="preload" as="script" href="./modules/car-modal.js?v=${CAR_MODAL_VERSION}">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
     <link rel="preload" as="style" href="./style.css?v=2.9.1">
     
@@ -535,6 +879,19 @@ ${ogImageDimensionsMeta}
     </noscript>
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
     <link rel="stylesheet" href="./style.css?v=2.9.1">
+    <style>
+        .monthly-inventory-brief { max-width: 76rem; margin: 0 auto 1.5rem; padding: 1.25rem 1.5rem; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid #E1E9F6; border-radius: 24px; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.06); }
+        .monthly-brief-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: 1rem; }
+        .monthly-brief-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.85rem; border-radius: 9999px; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); color: #1D4ED8; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+        .monthly-brief-title { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; letter-spacing: -0.025em; color: #020B14; line-height: 1.3; }
+        .monthly-brief-caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .monthly-brief-table { width: 100%; border-collapse: collapse; display: block; }
+        .monthly-brief-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; width: 100%; }
+        .monthly-brief-table tr { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem 1rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; min-width: 0; }
+        .monthly-brief-table th { text-align: left; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; padding: 0; }
+        .monthly-brief-table td { font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; color: #020B14; font-variant-numeric: tabular-nums; line-height: 1.45; padding: 0; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .monthly-inventory-brief { padding: 1rem; border-radius: 20px; } .monthly-brief-table tbody { grid-template-columns: minmax(0, 1fr); } }
+    </style>
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
@@ -783,6 +1140,7 @@ ${ogImageDimensionsMeta}
             }
           ]
         },
+${collectionPageJson},
 ${inventoryItemListJson}
       ]
     }
@@ -890,9 +1248,9 @@ ${inventoryItemListJson}
     <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
     <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
-    <script src="./modules/car-filter.js?v=2.9.0" defer></script>
+    <script src="./modules/car-filter.js?v=${CAR_FILTER_VERSION}" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
-    <script src="./modules/car-modal.js?v=2.8.3" defer></script>
+    <script src="./modules/car-modal.js?v=${CAR_MODAL_VERSION}" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1022,11 +1380,64 @@ ${inventoryItemListJson}
 </html>`;
 }
 
+function syncSitemapShowroomLastmod(rootDir, isoDate) {
+  const sitemapPath = path.join(rootDir, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) return;
+  let xml = fs.readFileSync(sitemapPath, 'utf8');
+  const targetUrls = new Set([
+    'https://www.auto28.com.vn/',
+    ...Object.keys(SEO_ROUTES_CONFIG).map((slug) => `https://www.auto28.com.vn/${slug}`)
+  ]);
+  xml = xml.replace(/<url>([\s\S]*?)<\/url>/g, (block) => {
+    const locMatch = block.match(/<loc>(https:\/\/www\.auto28\.com\.vn[^<]*)<\/loc>/);
+    if (locMatch && targetUrls.has(locMatch[1].trim())) {
+      return block.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${isoDate}</lastmod>`);
+    }
+    return block;
+  });
+  fs.writeFileSync(sitemapPath, xml, 'utf8');
+}
+
+function syncLlmsInventorySnapshot(rootDir, allVehicles, dateInfo) {
+  const llmsPath = path.join(rootDir, 'llms.txt');
+  if (!fs.existsSync(llmsPath)) return;
+  const content = fs.readFileSync(llmsPath, 'utf8');
+  const allStats = computeInventoryStats(allVehicles, 'all');
+  const lines = [
+    `## Tồn Kho Thực Tế Tháng ${dateInfo.monthYear} (Cập Nhật ${dateInfo.vnDate})`,
+    `- **Tổng xe sẵn giao ngay**: ${allStats.count} xe VinFast cũ lướt thuộc ${allStats.activeModelCount} dòng xe (bao test hãng 176 hạng mục).`
+  ];
+  Object.entries(SEO_ROUTES_CONFIG).forEach(([slug, cfg]) => {
+    const st = computeInventoryStats(allVehicles, slug);
+    if (st.count > 0) {
+      const bits = [st.trimSummary, st.yearSpan, st.odoShortText, cfg.isElectric ? st.batterySummary : ''].filter(Boolean);
+      lines.push(`- **${cfg.modelName}**: Sẵn ${st.count} xe (${bits.join(', ')}) — https://www.auto28.com.vn/${slug}`);
+    } else {
+      lines.push(`- **${cfg.modelName}**: Tạm hết tại kho tháng ${dateInfo.monthYear} (nhận đặt tìm trong 48h) — https://www.auto28.com.vn/${slug}`);
+    }
+  });
+  const snapshotBlock = lines.join('\n') + '\n\n';
+  const existingPattern = /## Tồn Kho Thực Tế Tháng [^\n]+\n(?:- [^\n]+\n)+\n?/;
+  let updated;
+  if (existingPattern.test(content)) {
+    updated = content.replace(existingPattern, snapshotBlock);
+  } else {
+    const anchor = '## Danh Mục Xe VinFast Lướt';
+    updated = content.includes(anchor)
+      ? content.replace(anchor, `${snapshotBlock}${anchor}`)
+      : content;
+  }
+  fs.writeFileSync(llmsPath, updated, 'utf8');
+}
+
 function buildLandingPage() {
   console.log("=========================================");
   console.log("Building Auto 28 Landing Pages (index.html + 12 model SEO pages)...");
   console.log("=========================================");
   const rootDir = __dirname;
+  const dateInfo = getVietnamDateInfo();
+  const ssrAll = buildSsrCarsGridHtml('all');
+  const allVehicles = ssrAll ? ssrAll.vehicles : [];
   const indexHtmlContent = generateShowroomHtml();
   fs.writeFileSync(path.join(rootDir, 'index.html'), indexHtmlContent, 'utf8');
   const modelSlugs = Object.keys(SEO_ROUTES_CONFIG);
@@ -1034,7 +1445,9 @@ function buildLandingPage() {
     const modelHtml = generateShowroomHtml(slug);
     fs.writeFileSync(path.join(rootDir, `${slug}.html`), modelHtml, 'utf8');
   });
-  console.log(`✅ Generated index.html + ${modelSlugs.length} static model SEO pages (${modelSlugs.join(', ')})`);
+  syncSitemapShowroomLastmod(rootDir, dateInfo.isoDate);
+  syncLlmsInventorySnapshot(rootDir, allVehicles, dateInfo);
+  console.log(`✅ Generated index.html + ${modelSlugs.length} static model SEO pages (${modelSlugs.join(', ')}) — Tháng ${dateInfo.monthYear} (${dateInfo.vnDate})`);
   return indexHtmlContent;
 }
 

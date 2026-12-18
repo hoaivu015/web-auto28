@@ -132,7 +132,7 @@
 
     function hydrateCarDetailsData() {
         const dateEl = document.getElementById('live-inventory-date');
-        if (dateEl) {
+        if (dateEl && !dateEl.hasAttribute('data-ssr-date')) {
             const today = new Date();
             const day = String(today.getDate()).padStart(2, '0');
             const month = String(today.getMonth() + 1).padStart(2, '0');
