@@ -178,12 +178,12 @@
     };
 
     function getClientDateInfo() {
-        const briefEl = document.getElementById('monthly-inventory-brief');
-        if (briefEl && briefEl.dataset.monthYear && briefEl.dataset.buildDate) {
+        const dateEl = document.getElementById('live-inventory-date');
+        if (dateEl && dateEl.dataset.monthYear && dateEl.dataset.ssrDate) {
             return {
-                monthYear: briefEl.dataset.monthYear,
-                vnDate: briefEl.dataset.buildDate,
-                isoDate: briefEl.dataset.isoDate || ''
+                monthYear: dateEl.dataset.monthYear,
+                vnDate: dateEl.dataset.ssrDate,
+                isoDate: dateEl.getAttribute('datetime') || ''
             };
         }
         const d = new Date();
@@ -239,20 +239,8 @@
         return null;
     }
 
-    function normalizeColorLabel(raw) {
-        const cleaned = String(raw || '').replace(/^màu\s+/i, '').trim();
-        return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : '';
-    }
-
     function formatKmVn(odo) {
         return Number(odo).toLocaleString('vi-VN') + ' km';
-    }
-
-    function formatPriceMillions(priceInMillions) {
-        if (priceInMillions >= 1000) {
-            return (priceInMillions / 1000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',') + ' Tỷ';
-        }
-        return `${priceInMillions} Triệu`;
     }
 
     function computeClientStats(filterVal) {
@@ -266,17 +254,7 @@
         const odos = matched.map(v => parseInt(v.odo, 10)).filter(o => o > 0).sort((a, b) => a - b);
         const minOdo = odos.length ? odos[0] : 0;
         const maxOdo = odos.length ? odos[odos.length - 1] : 0;
-        const odoRangeText = odos.length === 0 ? 'Siêu lướt' : (minOdo === maxOdo ? `ODO ${formatKmVn(minOdo)}` : `ODO từ ${formatKmVn(minOdo)} – ${formatKmVn(maxOdo)}`);
         const odoShortText = odos.length === 0 ? 'ODO chuẩn' : (minOdo === maxOdo ? `ODO ${formatKmVn(minOdo)}` : `ODO từ ${formatKmVn(minOdo)}`);
-        const prices = matched.map(v => (v.sale_price && v.sale_price > 0 ? Math.round(v.sale_price / 1000000) : 0)).filter(p => p > 0).sort((a, b) => a - b);
-        const priceRangeText = prices.length === 0 ? '' : (prices[0] === prices[prices.length - 1] ? `Từ ${formatPriceMillions(prices[0])}` : `Từ ${formatPriceMillions(prices[0])} – ${formatPriceMillions(prices[prices.length - 1])}`);
-
-        const colorCounts = {};
-        matched.forEach(v => {
-            const c = normalizeColorLabel(v.color);
-            if (c) colorCounts[c] = (colorCounts[c] || 0) + 1;
-        });
-        const topColors = Object.entries(colorCounts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c]) => c);
 
         let buyBatteryCount = 0;
         let rentBatteryCount = 0;
@@ -322,7 +300,7 @@
             topModelsSummary = sorted.slice(0, 5).map(([s, n]) => `${MODEL_SEO_CONFIG[s].modelName.replace(/^VinFast\s+/, '')} (${n})`).join(', ');
         }
 
-        return { count, yearSpan, odoRangeText, odoShortText, priceRangeText, topColors, batterySummary, trimSummary, activeModelCount, topModelsSummary };
+        return { count, yearSpan, odoShortText, batterySummary, trimSummary, activeModelCount, topModelsSummary };
     }
 
     function buildDynamicClientMeta(key, matchCount) {
@@ -370,46 +348,6 @@
             heroHeadlineHtml: `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">${routeMeta.heroZeroAccent}</span>`,
             heroDirectAnswer: `Cập nhật tháng ${monthYear} (${vnDate}): Xe ${routeMeta.modelName} cũ lướt (đời ${routeMeta.lifecycleYears}) tại Auto 28 vừa bàn giao hết trong đợt gần nhất. Showroom tiếp nhận xe mới mỗi ngày tại TP.HCM, Bình Dương, Đồng Nai và nhận đặt tìm đúng phiên bản trong 48h — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`
         };
-    }
-
-    function updateMonthlyBriefUI(meta) {
-        const briefTitle = document.getElementById('monthly-brief-title');
-        const stockEl = document.getElementById('brief-stock-val');
-        const yearOdoEl = document.getElementById('brief-year-odo-val');
-        const priceEl = document.getElementById('brief-price-val');
-        const policyEl = document.getElementById('brief-policy-val');
-        if (!briefTitle || !stockEl) return;
-
-        const { stats, routeMeta } = meta;
-        const label = routeMeta ? routeMeta.modelName : 'VinFast Lướt';
-        briefTitle.textContent = `Thống Kê Thực Tế Kho ${label} Tại Auto 28 TP.HCM`;
-        stockEl.textContent = !routeMeta
-            ? `${stats.count} xe thuộc ${stats.activeModelCount} dòng (${stats.topModelsSummary})`
-            : (stats.count > 0
-                ? `${stats.count} xe sẵn giao${stats.trimSummary ? ` (${stats.trimSummary})` : ''}`
-                : 'Tạm hết tại kho · Nhận đặt tìm đúng cấu hình trong 48h');
-        if (yearOdoEl) {
-            yearOdoEl.textContent = stats.count > 0
-                ? `${stats.yearSpan ? stats.yearSpan.replace(/^đ/, 'Đ') : `Đời ${routeMeta ? routeMeta.lifecycleYears : '2019–2026'}`} · ${stats.odoRangeText}`
-                : `Đời ${routeMeta ? routeMeta.lifecycleYears : '2019–2026'} · Chọn lọc ODO chuẩn, sơn zin`;
-        }
-        if (priceEl) {
-            const savingText = routeMeta
-                ? `Tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}`
-                : 'Tiết kiệm 15% – 30% so với xe mới (xe xăng 35% – 60%)';
-            priceEl.textContent = stats.priceRangeText
-                ? `${stats.priceRangeText} (${savingText})`
-                : `${savingText} · Báo giá lăn bánh trực tiếp`;
-        }
-        if (policyEl) {
-            const colorClause = stats.topColors.length ? `Màu sẵn kho: ${stats.topColors.join(', ')}` : 'Đủ màu tuyển chọn theo yêu cầu';
-            const policyClause = !routeMeta
-                ? `${stats.batterySummary ? `${stats.batterySummary} · ` : ''}Bao test hãng 176 hạng mục`
-                : (routeMeta.isElectric
-                    ? `${stats.batterySummary ? `${stats.batterySummary} · ` : ''}${routeMeta.warrantyLabel}`
-                    : routeMeta.warrantyLabel);
-            policyEl.textContent = `${colorClause} · ${policyClause}`;
-        }
     }
 
     function matchesModelFilter(cardModel, filterVal) {
@@ -521,7 +459,6 @@
         if (meta && meta.pageTitle && (key !== 'all' || document.title.includes(' | Auto 28'))) {
             document.title = meta.pageTitle;
         }
-        updateMonthlyBriefUI(meta);
         updateEmptyState(filterVal, matchCount);
         updateCompareBanner(key);
     }

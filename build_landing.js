@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const CAR_FILTER_VERSION = '2.9.2';
+const CAR_FILTER_VERSION = '2.9.3';
 const CAR_MODAL_VERSION = '2.8.4';
 
 function getCarsDataHash() {
@@ -39,13 +39,6 @@ function getVietnamDateInfo(dateInput) {
 
 function formatKmVn(odo) {
   return Number(odo).toLocaleString('vi-VN') + ' km';
-}
-
-function formatPriceMillions(priceInMillions) {
-  if (priceInMillions >= 1000) {
-    return (priceInMillions / 1000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',') + ' Tỷ';
-  }
-  return `${priceInMillions} Triệu`;
 }
 
 function normalizeColorLabel(raw) {
@@ -375,33 +368,9 @@ function computeInventoryStats(vehicles, modelSlug) {
   const odos = matched.map((v) => parseInt(v.odo, 10)).filter((o) => o > 0).sort((a, b) => a - b);
   const minOdo = odos.length ? odos[0] : 0;
   const maxOdo = odos.length ? odos[odos.length - 1] : 0;
-  const minOdoText = minOdo ? formatKmVn(minOdo) : 'siêu lướt';
-  const odoRangeText = odos.length === 0
-    ? 'Siêu lướt'
-    : (minOdo === maxOdo ? `ODO ${formatKmVn(minOdo)}` : `ODO từ ${formatKmVn(minOdo)} – ${formatKmVn(maxOdo)}`);
   const odoShortText = odos.length === 0
     ? 'ODO chuẩn'
     : (minOdo === maxOdo ? `ODO ${formatKmVn(minOdo)}` : `ODO từ ${formatKmVn(minOdo)}`);
-
-  const prices = matched
-    .map((v) => (v.sale_price && v.sale_price > 0 ? Math.round(v.sale_price / 1000000) : 0))
-    .filter((p) => p > 0)
-    .sort((a, b) => a - b);
-  const priceRangeText = prices.length === 0
-    ? ''
-    : (prices[0] === prices[prices.length - 1]
-      ? `Từ ${formatPriceMillions(prices[0])}`
-      : `Từ ${formatPriceMillions(prices[0])} – ${formatPriceMillions(prices[prices.length - 1])}`);
-
-  const colorCounts = {};
-  matched.forEach((v) => {
-    const c = normalizeColorLabel(v.color);
-    if (c) colorCounts[c] = (colorCounts[c] || 0) + 1;
-  });
-  const topColors = Object.entries(colorCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([c]) => c);
 
   let buyBatteryCount = 0;
   let rentBatteryCount = 0;
@@ -458,13 +427,7 @@ function computeInventoryStats(vehicles, modelSlug) {
     count,
     years,
     yearSpan,
-    minOdo,
-    maxOdo,
-    minOdoText,
-    odoRangeText,
     odoShortText,
-    priceRangeText,
-    topColors,
     batterySummary,
     trimSummary,
     activeModelCount,
@@ -502,60 +465,6 @@ function buildDynamicSeoCopy(modelSlug, routeMeta, stats, dateInfo) {
   const h2Title = `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear}`;
   const h2Desc = `Vòng đời ${routeMeta.lifecycleYears} • Nhận đặt tìm đúng phiên bản & màu sắc trong 48h • ${routeMeta.h2BaseDesc}`;
   return { pageTitle, metaDesc, heroHeadlineHtml, heroDirectAnswer, h2Title, h2Desc };
-}
-
-function buildMonthlyBriefHtml(modelSlug, routeMeta, stats, dateInfo) {
-  const { monthYear, vnDate, isoDate } = dateInfo;
-  const label = routeMeta ? routeMeta.modelName : 'VinFast Lướt';
-  const row1Val = !routeMeta
-    ? `${stats.count} xe thuộc ${stats.activeModelCount} dòng (${stats.topModelsSummary})`
-    : (stats.count > 0
-      ? `${stats.count} xe sẵn giao${stats.trimSummary ? ` (${stats.trimSummary})` : ''}`
-      : 'Tạm hết tại kho · Nhận đặt tìm đúng cấu hình trong 48h');
-  const row2Val = stats.count > 0
-    ? `${stats.yearSpan ? stats.yearSpan.replace(/^đ/, 'Đ') : `Đời ${routeMeta ? routeMeta.lifecycleYears : '2019–2026'}`} · ${stats.odoRangeText}`
-    : `Đời ${routeMeta ? routeMeta.lifecycleYears : '2019–2026'} · Chọn lọc ODO chuẩn, sơn zin`;
-  const savingText = routeMeta
-    ? `Tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}`
-    : 'Tiết kiệm 15% – 30% so với xe mới (xe xăng 35% – 60%)';
-  const row3Val = stats.priceRangeText
-    ? `${stats.priceRangeText} (${savingText})`
-    : `${savingText} · Báo giá lăn bánh trực tiếp`;
-  const colorClause = stats.topColors.length ? `Màu sẵn kho: ${stats.topColors.join(', ')}` : 'Đủ màu tuyển chọn theo yêu cầu';
-  const policyClause = !routeMeta
-    ? `${stats.batterySummary ? `${stats.batterySummary} · ` : ''}Bao test hãng 176 hạng mục`
-    : (routeMeta.isElectric
-      ? `${stats.batterySummary ? `${stats.batterySummary} · ` : ''}${routeMeta.warrantyLabel}`
-      : routeMeta.warrantyLabel);
-  const row4Val = `${colorClause} · ${policyClause}`;
-
-  return `        <section id="monthly-inventory-brief" class="monthly-inventory-brief" aria-label="Tổng quan kho xe ${label} tháng ${monthYear}" data-month-year="${monthYear}" data-build-date="${vnDate}" data-iso-date="${isoDate}">
-            <div class="monthly-brief-header">
-                <span class="monthly-brief-badge">📊 BẢN TIN KHO XE THÁNG ${monthYear} · CẬP NHẬT <time datetime="${isoDate}">${vnDate}</time></span>
-                <h3 id="monthly-brief-title" class="monthly-brief-title">Thống Kê Thực Tế Kho ${label} Tại Auto 28 TP.HCM</h3>
-            </div>
-            <table class="monthly-brief-table">
-                <caption class="monthly-brief-caption">Bảng thống kê tồn kho thực tế ${label} tháng ${monthYear} tại Auto 28 TP.HCM</caption>
-                <tbody>
-                    <tr>
-                        <th scope="row">Tồn kho tháng ${monthYear}</th>
-                        <td id="brief-stock-val">${row1Val}</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Đời xe &amp; ODO thực tế</th>
-                        <td id="brief-year-odo-val">${row2Val}</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Mức giá &amp; Tiết kiệm</th>
-                        <td id="brief-price-val">${row3Val}</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Màu sắc &amp; Pin / Bảo hành</th>
-                        <td id="brief-policy-val">${row4Val}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>`;
 }
 
 function buildInventoryItemList(modelSlug, canonicalUrl, vehicles, dateInfo) {
@@ -796,7 +705,6 @@ function generateShowroomHtml(modelSlug) {
             </div>
             <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>
         </div>`;
-  const monthlyBriefHtml = buildMonthlyBriefHtml(modelSlug || 'all', routeMeta, inventoryStats, dateInfo);
   const compareBannerCfg = COMPARE_BANNER_CONFIG[modelSlug] || COMPARE_BANNER_CONFIG['all'];
   const compareBannerHtml = `        <div id="showroom-compare-banner" class="showroom-compare-banner">
             <div class="showroom-compare-text">
@@ -808,12 +716,12 @@ function generateShowroomHtml(modelSlug) {
   if (ssrCarsResult !== null) {
     const ssrFilteredAttr = routeMeta ? 'true' : 'false';
     const gridInner = ssrCarsHtml ? `\n${ssrCarsHtml}\n        ` : '';
-    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `${monthlyBriefHtml}\n        <div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n${compareBannerHtml}\n    </section>`);
+    productGridHtml = productGridHtml.replace(/<div class="fluid-product-grid reveal-stagger" id="cars-grid">[\s\S]*?<\/section>/, `<div class="fluid-product-grid reveal-stagger" id="cars-grid" data-ssr-filtered="${ssrFilteredAttr}">${gridInner}</div>\n${emptyStateHtml}\n${compareBannerHtml}\n    </section>`);
   }
   productGridHtml = productGridHtml
     .replace('<h2 id="grid-section-title">Kho Xe VinFast Lướt Sẵn Giao Ngay</h2>', `<h2 id="grid-section-title">${seoCopy.h2Title}</h2>`)
     .replace('<p id="grid-section-desc">Hồ sơ pháp lý đầy đủ, bao test hãng 176 hạng mục, bàn giao và giao xe tận hầm chung cư.</p>', `<p id="grid-section-desc">${seoCopy.h2Desc}</p>`)
-    .replace('<strong id="live-inventory-date" style="color: var(--color-text-primary);">Hôm nay</strong>', `<time id="live-inventory-date" datetime="${dateInfo.isoDate}" data-ssr-date="${dateInfo.vnDate}" style="color: var(--color-text-primary); font-weight: 800;">${dateInfo.vnDate}</time>`);
+    .replace('<strong id="live-inventory-date" style="color: var(--color-text-primary);">Hôm nay</strong>', `<time id="live-inventory-date" datetime="${dateInfo.isoDate}" data-ssr-date="${dateInfo.vnDate}" data-month-year="${dateInfo.monthYear}" style="color: var(--color-text-primary); font-weight: 800;">${dateInfo.vnDate}</time>`);
   if (routeMeta) {
     productGridHtml = productGridHtml
       .replace('class="filter-pill active" data-filter="all"', 'class="filter-pill" data-filter="all"')
@@ -879,19 +787,6 @@ ${ogImageDimensionsMeta}
     </noscript>
     <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
     <link rel="stylesheet" href="./style.css?v=2.9.1">
-    <style>
-        .monthly-inventory-brief { max-width: 76rem; margin: 0 auto 1.5rem; padding: 1.25rem 1.5rem; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid #E1E9F6; border-radius: 24px; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.06); }
-        .monthly-brief-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: 1rem; }
-        .monthly-brief-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.85rem; border-radius: 9999px; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); color: #1D4ED8; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-        .monthly-brief-title { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; letter-spacing: -0.025em; color: #020B14; line-height: 1.3; }
-        .monthly-brief-caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-        .monthly-brief-table { width: 100%; border-collapse: collapse; display: block; }
-        .monthly-brief-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; width: 100%; }
-        .monthly-brief-table tr { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem 1rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; min-width: 0; }
-        .monthly-brief-table th { text-align: left; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #475569; padding: 0; }
-        .monthly-brief-table td { font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; color: #020B14; font-variant-numeric: tabular-nums; line-height: 1.45; padding: 0; overflow-wrap: anywhere; }
-        @media (max-width: 639px) { .monthly-inventory-brief { padding: 1rem; border-radius: 20px; } .monthly-brief-table tbody { grid-template-columns: minmax(0, 1fr); } }
-    </style>
     <noscript>
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
