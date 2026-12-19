@@ -1,17 +1,31 @@
 window.staticCarsData = [
   {
-    "id": 1796904291324,
+    "id": 1797687221459,
+    "name": "VinFast LUX A Plus",
+    "year": 2021,
+    "odo": 47000,
+    "color": "Đen",
+    "battery_type": "",
+    "sale_price": 0,
+    "status": "IN_STOCK",
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687205/inventory/vinfast-lux-a-plus-2021-den-01.jpg",
+    "notes": "Phim cách nhiệt 3M, Lót sàn 5D, cảm biến áp suất lốp, Mâm, Màn hình Bravigo...",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687205/inventory/vinfast-lux-a-plus-2021-den-01.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687205/inventory/vinfast-lux-a-plus-2021-den-02.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687206/inventory/vinfast-lux-a-plus-2021-den-03.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687207/inventory/vinfast-lux-a-plus-2021-den-04.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687208/inventory/vinfast-lux-a-plus-2021-den-05.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687209/inventory/vinfast-lux-a-plus-2021-den-06.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687210/inventory/vinfast-lux-a-plus-2021-den-07.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687211/inventory/vinfast-lux-a-plus-2021-den-08.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687212/inventory/vinfast-lux-a-plus-2021-den-09.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687212/inventory/vinfast-lux-a-plus-2021-den-10.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687213/inventory/vinfast-lux-a-plus-2021-den-11.jpg",
+    "image_position": "center 50%"
+  },
+  {
+    "id": 1797687131931,
     "name": "VinFast LIMO",
     "year": 2025,
     "odo": 50000,
-    "color": "Bạc",
+    "color": "Màu Bạc",
     "battery_type": "Xe mua pin",
     "sale_price": 0,
     "status": "IN_STOCK",
-    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904274/inventory/fe8lji2zk21a0r6lklfo.jpg",
-    "notes": "Phim cách nhiệt, Lót sàn,",
-    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904274/inventory/fe8lji2zk21a0r6lklfo.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904276/inventory/vxxlxcvevcnd57mfsd4f.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904276/inventory/ejurgniydc8fgjvhivru.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904277/inventory/osbpjojcxjdofxiauc8x.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904278/inventory/jdsquwynu35puq9g0fhc.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904279/inventory/hccjk7fe6dainvd4mljn.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904280/inventory/rfmhmcvkqfs2suusylsf.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1796904281/inventory/t8zwdrhfec9rsbrmsjqa.jpg",
-    "image_position": "center 60%"
+    "image_url": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687116/inventory/vinfast-limo-2025-bac-01.jpg",
+    "notes": "Phim cách nhiệt, Lót sàn...",
+    "detail_images_list": "https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687116/inventory/vinfast-limo-2025-bac-01.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687117/inventory/vinfast-limo-2025-bac-02.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687118/inventory/vinfast-limo-2025-bac-03.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687119/inventory/vinfast-limo-2025-bac-04.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687119/inventory/vinfast-limo-2025-bac-05.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687120/inventory/vinfast-limo-2025-bac-06.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687121/inventory/vinfast-limo-2025-bac-07.jpg, https://res.cloudinary.com/dvh4hnwsy/image/upload/v1797687121/inventory/vinfast-limo-2025-bac-08.jpg",
+    "image_position": "center 50%"
   },
   {
     "id": 1796904217634,

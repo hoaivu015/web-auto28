@@ -194,6 +194,87 @@
             margin-top: 0.65rem;
         }
         .upload-preset-row.open { display: flex; }
+        .seo-slug-row {
+            display: flex;
+            gap: 0.45rem;
+            margin-bottom: 0.5rem;
+        }
+        .seo-slug-preview {
+            font-size: 0.71rem;
+            color: #047857;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            border-radius: 0.5rem;
+            padding: 0.3rem 0.55rem;
+            margin-bottom: 0.6rem;
+            word-break: break-all;
+        }
+        .upload-queue-box {
+            display: none;
+            margin-top: 0.7rem;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 0.7rem;
+        }
+        .upload-queue-box.open { display: block; }
+        .upload-queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            max-height: 240px;
+            overflow-y: auto;
+            margin-bottom: 0.6rem;
+        }
+        .upload-queue-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 0.6rem;
+            padding: 0.35rem 0.45rem;
+        }
+        .upload-queue-thumb {
+            width: 44px;
+            height: 33px;
+            border-radius: 0.35rem;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #E2E8F0;
+        }
+        .upload-queue-name-wrap {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .upload-queue-input {
+            width: 100%;
+            padding: 0.32rem 0.5rem;
+            border: 1px solid #CBD5E1;
+            border-radius: 0.45rem;
+            font-size: 0.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: #0F172A;
+            background: #F8FAFC;
+        }
+        .upload-queue-input:focus {
+            outline: none;
+            border-color: #2563EB;
+            background: #FFFFFF;
+        }
+        .upload-queue-ext {
+            font-size: 0.72rem;
+            color: #64748B;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .upload-queue-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
         .pos-grid-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -501,13 +582,33 @@
                     <!-- Cloudinary Upload Box -->
                     <div class="upload-box">
                         <div class="form-label" style="margin-bottom: 0.45rem;">
-                            <span style="color: #1E40AF;">☁️ Upload Ảnh Nhanh Lên Cloudinary (dvh4hnwsy)</span>
+                            <span style="color: #1E40AF;">☁️ Upload Ảnh Chuẩn SEO Lên Cloudinary (dvh4hnwsy)</span>
                             <button type="button" id="btn-toggle-preset" class="btn-studio btn-studio-secondary btn-sm" style="padding: 0.2rem 0.5rem;">⚙️ Preset</button>
                         </div>
+                        <div class="form-label" style="margin-bottom: 0.28rem;">
+                            <span>🏷️ Tiền tố tên ảnh SEO (slug)</span>
+                            <span class="form-hint">Tự sinh từ Tên + Năm + Màu</span>
+                        </div>
+                        <div class="seo-slug-row">
+                            <input type="text" id="car-seo-slug" class="form-control" style="padding: 0.48rem 0.75rem; font-size: 0.8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;" placeholder="VD: vinfast-vf6-plus-2025-trang">
+                            <button type="button" id="btn-sync-seo-slug" class="btn-studio btn-studio-secondary btn-sm" title="Tạo lại tên SEO từ thông tin xe">↻ Tự sinh</button>
+                        </div>
+                        <div id="seo-slug-preview" class="seo-slug-preview">→ inventory/vinfast-vf5-2025-trang-01.jpg</div>
                         <div id="cloudinary-dropzone" class="upload-dropzone">
-                            <div>📤 Kéo-thả hoặc bấm chọn nhiều ảnh xe để upload thẳng lên Cloudinary</div>
-                            <small id="upload-status-text" style="display: block; margin-top: 0.25rem; font-weight: 500; color: #475569;">Hỗ trợ JPG/PNG/WebP · Tự gán ảnh đầu làm ảnh bìa</small>
+                            <div>📤 Kéo-thả hoặc bấm chọn nhiều ảnh xe để đổi tên SEO &amp; upload</div>
+                            <small id="upload-status-text" style="display: block; margin-top: 0.25rem; font-weight: 500; color: #475569;">Hỗ trợ JPG/PNG/WebP · Sửa tên từng ảnh trước khi upload · Tự gán ảnh đầu làm bìa</small>
                             <input type="file" id="cloudinary-file-input" accept="image/*" multiple style="display: none;">
+                        </div>
+                        <div id="upload-queue-box" class="upload-queue-box">
+                            <div class="form-label" style="margin-bottom: 0.4rem;">
+                                <span style="color: #0F172A;">📝 Danh sách ảnh chờ upload (<span id="upload-queue-count">0</span>)</span>
+                                <span class="form-hint">Sửa tên từng ảnh nếu cần (tự bỏ dấu)</span>
+                            </div>
+                            <div id="upload-queue-list" class="upload-queue-list"></div>
+                            <div class="upload-queue-actions">
+                                <button type="button" id="btn-start-upload" class="btn-studio btn-studio-blue btn-sm" style="flex: 1;">☁️ Upload Ảnh Chuẩn SEO</button>
+                                <button type="button" id="btn-clear-queue" class="btn-studio btn-studio-secondary btn-sm">Hủy hàng đợi</button>
+                            </div>
                         </div>
                         <div id="cloudinary-preset-row" class="upload-preset-row">
                             <input type="text" id="cloudinary-preset-input" class="form-control" placeholder="Nhập Unsigned Upload Preset (Cloudinary)">
@@ -649,6 +750,9 @@
             let currentCars = [...(window.staticCarsData || [])];
             let isLocalServer = false;
             let hasUnsavedChanges = false;
+            let pendingUploads = [];
+            let isSeoSlugCustom = false;
+            let isUploadingBatch = false;
 
             const $ = (id) => document.getElementById(id);
 
@@ -707,6 +811,88 @@
                     .split(/[\n,]+/)
                     .map((s) => s.trim())
                     .filter((s) => /^https?:\/\//i.test(s) || s.startsWith('./') || s.startsWith('/'));
+            }
+
+            function toSeoSlug(str, maxLen = 58) {
+                let slug = String(str || '')
+                    .replace(/đ/g, 'd')
+                    .replace(/Đ/g, 'D')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .replace(/\bvf\s+(e34|[3-9])\b/g, 'vf$1')
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .replace(/-{2,}/g, '-');
+                if (maxLen && slug.length > maxLen) {
+                    slug = slug.slice(0, maxLen).replace(/-+$/, '');
+                }
+                return slug;
+            }
+
+            function buildDefaultSeoSlug() {
+                const name = $('car-name').value.trim();
+                const year = $('car-year').value.trim();
+                const color = $('car-color').value.trim().replace(/^màu\s+/i, '');
+                const parts = [name || 'vinfast-luot', year, color].filter(Boolean);
+                return toSeoSlug(parts.join(' '), 48) || 'vinfast-auto28';
+            }
+
+            function getFileExt(file) {
+                const name = String(file && file.name || '');
+                const dotIdx = name.lastIndexOf('.');
+                if (dotIdx > 0 && dotIdx < name.length - 1) {
+                    const ext = name.slice(dotIdx + 1).toLowerCase().replace(/[^a-z0-9]/g, '');
+                    if (ext === 'jpeg') return 'jpg';
+                    if (ext) return ext;
+                }
+                const mime = String(file && file.type || '').toLowerCase();
+                if (mime.includes('png')) return 'png';
+                if (mime.includes('webp')) return 'webp';
+                return 'jpg';
+            }
+
+            function getNextImageIndex() {
+                const detailUrls = parseDetailImageUrls($('car-detail-images').value);
+                const coverUrl = $('car-image-url').value.trim();
+                const unique = new Set(detailUrls);
+                if (coverUrl) unique.add(coverUrl);
+                return unique.size + 1;
+            }
+
+            function pad2(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            function getActiveBaseSeoSlug() {
+                const raw = $('car-seo-slug').value.trim();
+                return toSeoSlug(raw, 48) || buildDefaultSeoSlug();
+            }
+
+            function syncSeoSlugFromForm(force = false) {
+                const slugInput = $('car-seo-slug');
+                if (!slugInput) return;
+                if (force || !isSeoSlugCustom) {
+                    slugInput.value = buildDefaultSeoSlug();
+                    if (force) isSeoSlugCustom = false;
+                }
+                const baseSlug = getActiveBaseSeoSlug();
+                const startIdx = getNextImageIndex();
+                const previewEl = $('seo-slug-preview');
+                if (previewEl) {
+                    previewEl.textContent = `→ inventory/${baseSlug}-${pad2(startIdx)}.jpg`;
+                }
+                let changedQueue = false;
+                pendingUploads.forEach((item, idx) => {
+                    if (!item.isCustomName) {
+                        const nextName = `${baseSlug}-${pad2(startIdx + idx)}`;
+                        if (item.seoName !== nextName) {
+                            item.seoName = nextName;
+                            changedQueue = true;
+                        }
+                    }
+                });
+                if (changedQueue) renderUploadQueue();
             }
 
             async function detectLocalBackend() {
@@ -780,8 +966,9 @@
                 }
                 grid.innerHTML = urls.map((url, idx) => {
                     const isCover = url === coverUrl;
+                    const fileName = url.split('/').pop().split('?')[0] || `Ảnh ${idx + 1}`;
                     return `
-                        <div class="thumb-tile ${isCover ? 'is-cover' : ''}">
+                        <div class="thumb-tile ${isCover ? 'is-cover' : ''}" title="${escapeHtml(fileName)}">
                             <img src="${escapeHtml(url)}" alt="Ảnh ${idx + 1}" loading="lazy">
                             <div class="thumb-actions">
                                 <button type="button" data-thumb-cover="${idx}" title="Đặt làm ảnh bìa">${isCover ? '★ Bìa' : '☆ Bìa'}</button>
@@ -824,6 +1011,7 @@
                 document.querySelectorAll('.btn-pos-item').forEach((btn) => {
                     btn.classList.toggle('active', btn.dataset.pos === imgPos);
                 });
+                syncSeoSlugFromForm(false);
                 renderGalleryThumbs();
             }
 
@@ -907,6 +1095,8 @@
                 $('car-img-position').value = car.image_position || 'center 50%';
                 $('car-detail-images').value = parseDetailImageUrls(car.detail_images_list).join('\n');
 
+                clearUploadQueue();
+                isSeoSlugCustom = false;
                 updatePreview();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -922,10 +1112,15 @@
                 $('car-img-position').value = 'center 50%';
                 $('car-status').value = 'IN_STOCK';
                 document.querySelectorAll('.btn-preset').forEach((b) => b.classList.remove('active'));
+                clearUploadQueue();
+                isSeoSlugCustom = false;
                 updatePreview();
             }
 
             function buildCarObjectFromForm() {
+                if (pendingUploads.length > 0) {
+                    throw new Error(`Bạn còn ${pendingUploads.length} ảnh đang chờ upload! Hãy bấm "Upload Ảnh Chuẩn SEO" trước khi lưu xe.`);
+                }
                 const name = $('car-name').value.trim();
                 const detailUrls = parseDetailImageUrls($('car-detail-images').value);
                 let imageUrl = $('car-image-url').value.trim();
@@ -975,11 +1170,111 @@
                 return true;
             }
 
-            async function uploadFilesToCloudinary(files) {
+            function clearUploadQueue() {
+                pendingUploads.forEach((item) => {
+                    if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+                });
+                pendingUploads = [];
+                renderUploadQueue();
+            }
+
+            function renderUploadQueue() {
+                const box = $('upload-queue-box');
+                const list = $('upload-queue-list');
+                const countEl = $('upload-queue-count');
+                const startBtn = $('btn-start-upload');
+                if (!box || !list) return;
+
+                countEl.textContent = String(pendingUploads.length);
+                if (!pendingUploads.length) {
+                    box.classList.remove('open');
+                    list.innerHTML = '';
+                    return;
+                }
+
+                box.classList.add('open');
+                startBtn.disabled = isUploadingBatch;
+                startBtn.textContent = isUploadingBatch
+                    ? '⏳ Đang upload lên Cloudinary...'
+                    : `☁️ Upload ${pendingUploads.length} Ảnh Chuẩn SEO`;
+
+                list.innerHTML = pendingUploads.map((item, idx) => `
+                    <div class="upload-queue-item">
+                        <img src="${item.previewUrl}" class="upload-queue-thumb" alt="Ảnh chờ ${idx + 1}">
+                        <div class="upload-queue-name-wrap">
+                            <input type="text" class="upload-queue-input" data-queue-idx="${idx}" value="${escapeHtml(item.seoName)}" ${isUploadingBatch ? 'disabled' : ''}>
+                            <span class="upload-queue-ext">.${escapeHtml(item.ext)}</span>
+                        </div>
+                        <button type="button" class="btn-studio btn-studio-secondary btn-sm" style="padding: 0.25rem 0.45rem; color: #DC2626;" data-queue-del="${idx}" title="Bỏ ảnh này" ${isUploadingBatch ? 'disabled' : ''}>✕</button>
+                    </div>
+                `).join('');
+            }
+
+            function enqueueFilesForUpload(files) {
                 const fileList = Array.from(files || []).filter((f) => f.type.startsWith('image/'));
                 if (!fileList.length) return;
 
-                let preset = localStorage.getItem(CLOUDINARY_PRESET_KEY) || $('cloudinary-preset-input').value.trim();
+                const baseSlug = getActiveBaseSeoSlug();
+                const startIdx = getNextImageIndex() + pendingUploads.length;
+                fileList.forEach((file, i) => {
+                    pendingUploads.push({
+                        file,
+                        ext: getFileExt(file),
+                        seoName: `${baseSlug}-${pad2(startIdx + i)}`,
+                        isCustomName: false,
+                        previewUrl: URL.createObjectURL(file)
+                    });
+                });
+
+                renderUploadQueue();
+                $('upload-status-text').textContent = `📝 Đã chọn ${pendingUploads.length} ảnh. Kiểm tra/sửa tên SEO bên dưới rồi bấm Upload.`;
+            }
+
+            async function postSingleToCloudinary(file, ext, slug, preset) {
+                const sendReq = async (publicIdVal, fileSlug) => {
+                    const renamedFile = new File([file], `${fileSlug}.${ext}`, { type: file.type || 'image/jpeg' });
+                    const fd = new FormData();
+                    fd.append('file', renamedFile, `${fileSlug}.${ext}`);
+                    fd.append('upload_preset', preset);
+                    fd.append('folder', 'inventory');
+                    if (publicIdVal) {
+                        fd.append('public_id', publicIdVal);
+                    }
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+                        method: 'POST',
+                        body: fd
+                    });
+                    const data = await res.json();
+                    return { ok: res.ok && Boolean(data && data.secure_url), data };
+                };
+
+                let targetSlug = slug;
+                let attempt = await sendReq(targetSlug, targetSlug);
+                if (!attempt.ok) {
+                    const msg = String((attempt.data && attempt.data.error && attempt.data.error.message) || '');
+                    if (/already exists/i.test(msg)) {
+                        const uniq = Math.random().toString(36).slice(2, 6);
+                        targetSlug = `${slug.slice(0, 53).replace(/-+$/, '')}-${uniq}`;
+                        attempt = await sendReq(targetSlug, targetSlug);
+                    } else if (/public_id|not allowed|disallow/i.test(msg)) {
+                        attempt = await sendReq(null, targetSlug);
+                    }
+                }
+                if (!attempt.ok) {
+                    const errMsg = (attempt.data && attempt.data.error && attempt.data.error.message) || 'Upload thất bại';
+                    throw new Error(errMsg);
+                }
+                const returnedId = String(attempt.data.public_id || '').toLowerCase();
+                return {
+                    secureUrl: attempt.data.secure_url,
+                    seoApplied: returnedId.includes(targetSlug.toLowerCase())
+                };
+            }
+
+            async function uploadPendingQueue() {
+                if (isUploadingBatch || !pendingUploads.length) return;
+
+                const preset = localStorage.getItem(CLOUDINARY_PRESET_KEY) || $('cloudinary-preset-input').value.trim();
                 if (!preset) {
                     $('cloudinary-preset-row').classList.add('open');
                     $('cloudinary-preset-input').focus();
@@ -987,29 +1282,42 @@
                     return;
                 }
 
+                isUploadingBatch = true;
+                renderUploadQueue();
+
                 const statusEl = $('upload-status-text');
+                const baseFallback = getActiveBaseSeoSlug();
+                const usedInBatch = new Set();
                 const uploadedUrls = [];
-                for (let i = 0; i < fileList.length; i++) {
-                    statusEl.textContent = `⏳ Đang upload ảnh ${i + 1}/${fileList.length} lên Cloudinary...`;
-                    const fd = new FormData();
-                    fd.append('file', fileList[i]);
-                    fd.append('upload_preset', preset);
-                    fd.append('folder', 'inventory');
-                    try {
-                        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
-                            method: 'POST',
-                            body: fd
-                        });
-                        const data = await res.json();
-                        if (!res.ok || !data.secure_url) {
-                            throw new Error((data.error && data.error.message) || 'Upload thất bại');
+                let seoKeptCount = 0;
+                let uploadError = null;
+                const total = pendingUploads.length;
+
+                try {
+                    for (let i = 0; i < total; i++) {
+                        const item = pendingUploads[0];
+                        let cleanSlug = toSeoSlug(item.seoName, 58) || `${baseFallback}-${pad2(i + 1)}`;
+                        if (usedInBatch.has(cleanSlug)) {
+                            let suffix = 2;
+                            while (usedInBatch.has(`${cleanSlug}-${suffix}`)) suffix++;
+                            cleanSlug = `${cleanSlug.slice(0, 55).replace(/-+$/, '')}-${suffix}`;
                         }
-                        uploadedUrls.push(data.secure_url);
-                    } catch (err) {
-                        statusEl.textContent = '❌ Lỗi upload: ' + err.message;
-                        showToast('❌ Upload Cloudinary lỗi: ' + err.message, 'error');
-                        return;
+                        usedInBatch.add(cleanSlug);
+
+                        statusEl.textContent = `⏳ Đang upload ảnh ${i + 1}/${total}: ${cleanSlug}.${item.ext}...`;
+                        const result = await postSingleToCloudinary(item.file, item.ext, cleanSlug, preset);
+                        uploadedUrls.push(result.secureUrl);
+                        if (result.seoApplied) seoKeptCount++;
+
+                        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+                        pendingUploads.shift();
+                        renderUploadQueue();
                     }
+                } catch (err) {
+                    uploadError = err;
+                } finally {
+                    isUploadingBatch = false;
+                    renderUploadQueue();
                 }
 
                 if (uploadedUrls.length) {
@@ -1019,9 +1327,21 @@
                     const existing = parseDetailImageUrls($('car-detail-images').value);
                     const merged = [...existing, ...uploadedUrls.filter((u) => !existing.includes(u))];
                     $('car-detail-images').value = merged.join('\n');
-                    statusEl.textContent = `✅ Đã upload xong ${uploadedUrls.length} ảnh lên Cloudinary!`;
                     updatePreview();
-                    showToast(`☁️ Đã upload thành công ${uploadedUrls.length} ảnh!`, 'success');
+                }
+
+                if (uploadError) {
+                    const partialNote = uploadedUrls.length ? `Đã lưu ${uploadedUrls.length}/${total} ảnh trước đó. ` : '';
+                    statusEl.textContent = `❌ ${partialNote}Lỗi upload: ${uploadError.message}`;
+                    showToast('❌ Upload Cloudinary lỗi: ' + uploadError.message, 'error');
+                } else if (uploadedUrls.length) {
+                    if (seoKeptCount === uploadedUrls.length) {
+                        statusEl.textContent = `✅ Đã upload ${uploadedUrls.length} ảnh chuẩn SEO lên Cloudinary!`;
+                        showToast(`☁️ Đã upload thành công ${uploadedUrls.length} ảnh chuẩn SEO!`, 'success');
+                    } else {
+                        statusEl.textContent = `⚠️ Đã upload ${uploadedUrls.length} ảnh nhưng Preset Cloudinary đang tạo tên ngẫu nhiên. Vào Cloudinary → Upload Presets → bật "Use filename as Public ID" hoặc tắt "Disallow public_id".`;
+                        showToast(`⚠️ Đã upload ${uploadedUrls.length} ảnh — kiểm tra cài đặt Upload Preset trên Cloudinary để giữ tên SEO.`, 'info');
+                    }
                 }
             }
 
@@ -1076,7 +1396,60 @@
                     }
                 });
 
-                // Cloudinary Upload UI
+                // Cloudinary Upload UI + SEO Naming
+                $('car-seo-slug').addEventListener('input', () => {
+                    isSeoSlugCustom = $('car-seo-slug').value.trim().length > 0;
+                    syncSeoSlugFromForm(false);
+                });
+                $('car-seo-slug').addEventListener('blur', () => {
+                    const cleaned = toSeoSlug($('car-seo-slug').value, 48);
+                    if (cleaned) {
+                        $('car-seo-slug').value = cleaned;
+                    } else {
+                        isSeoSlugCustom = false;
+                        syncSeoSlugFromForm(true);
+                    }
+                });
+                $('btn-sync-seo-slug').addEventListener('click', () => {
+                    pendingUploads.forEach((item) => { item.isCustomName = false; });
+                    syncSeoSlugFromForm(true);
+                    showToast('🏷️ Đã tạo lại tên ảnh SEO từ thông tin xe!', 'info');
+                });
+                $('upload-queue-list').addEventListener('input', (e) => {
+                    const input = e.target.closest('.upload-queue-input');
+                    if (!input) return;
+                    const idx = Number(input.dataset.queueIdx);
+                    if (pendingUploads[idx]) {
+                        pendingUploads[idx].seoName = input.value;
+                        pendingUploads[idx].isCustomName = true;
+                    }
+                });
+                $('upload-queue-list').addEventListener('focusout', (e) => {
+                    const input = e.target.closest('.upload-queue-input');
+                    if (!input) return;
+                    const idx = Number(input.dataset.queueIdx);
+                    if (pendingUploads[idx]) {
+                        const cleaned = toSeoSlug(input.value, 58) || `${getActiveBaseSeoSlug()}-${pad2(getNextImageIndex() + idx)}`;
+                        pendingUploads[idx].seoName = cleaned;
+                        input.value = cleaned;
+                    }
+                });
+                $('upload-queue-list').addEventListener('click', (e) => {
+                    const delBtn = e.target.closest('[data-queue-del]');
+                    if (!delBtn || isUploadingBatch) return;
+                    const idx = Number(delBtn.dataset.queueDel);
+                    const removed = pendingUploads.splice(idx, 1)[0];
+                    if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+                    renderUploadQueue();
+                    syncSeoSlugFromForm(false);
+                });
+                $('btn-start-upload').addEventListener('click', uploadPendingQueue);
+                $('btn-clear-queue').addEventListener('click', () => {
+                    if (isUploadingBatch) return;
+                    clearUploadQueue();
+                    $('upload-status-text').textContent = 'Hỗ trợ JPG/PNG/WebP · Sửa tên từng ảnh trước khi upload · Tự gán ảnh đầu làm bìa';
+                });
+
                 const savedPreset = localStorage.getItem(CLOUDINARY_PRESET_KEY) || '';
                 $('cloudinary-preset-input').value = savedPreset;
                 $('btn-toggle-preset').addEventListener('click', () => {
@@ -1092,7 +1465,7 @@
                 const fileInput = $('cloudinary-file-input');
                 dz.addEventListener('click', () => fileInput.click());
                 fileInput.addEventListener('change', () => {
-                    uploadFilesToCloudinary(fileInput.files);
+                    enqueueFilesForUpload(fileInput.files);
                     fileInput.value = '';
                 });
                 dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
@@ -1100,7 +1473,7 @@
                 dz.addEventListener('drop', (e) => {
                     e.preventDefault();
                     dz.classList.remove('dragover');
-                    uploadFilesToCloudinary(e.dataTransfer.files);
+                    enqueueFilesForUpload(e.dataTransfer.files);
                 });
 
                 // Form submit
