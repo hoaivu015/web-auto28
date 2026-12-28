@@ -1,7 +1,7 @@
 /**
  * 📡 AUTO 28 - ENTERPRISE SERVER-SIDE TRACKING & ATTRIBUTION PIPELINE (2026 TIER-1)
- * Standard: Event ID Deduplication, Cross-Platform SHA-256 E.164/Meta Hashing, TikTok EAPI 2.0 & sGTM Hybrid Support
- * Version: 2.5.0
+ * Standard: Event ID Deduplication, Cross-Platform SHA-256 E.164/Meta/OpenAI Hashing, TikTok EAPI 2.0, OpenAI oaiq/CAPI & sGTM Hybrid Support
+ * Version: 2.6.0
  */
 
 (function (window) {
@@ -214,6 +214,8 @@
             var fbc = resolveStableFbc(cookieFbc, fbclidFromQuery, fbclid);
             var ttp = readCookie('_ttp');
             var ttclid = readOrPersistClickId('ttclid', 'auto28_ttclid');
+            var oppref = readOrPersistClickId('oppref', 'auto28_oppref') || readCookie('__oppref');
+            var obref = readCookie('__obref');
             var gclid = readOrPersistClickId('gclid', 'auto28_gclid');
             var wbraid = readOrPersistClickId('wbraid', 'auto28_wbraid');
             var gbraid = readOrPersistClickId('gbraid', 'auto28_gbraid');
@@ -225,6 +227,8 @@
             if (fbc) attr.fbc = fbc;
             if (ttp) attr.ttp = ttp;
             if (ttclid) attr.ttclid = ttclid;
+            if (oppref) attr.oppref = oppref;
+            if (obref) attr.obref = obref;
             if (gclid) attr.gclid = gclid;
             if (wbraid) attr.wbraid = wbraid;
             if (gbraid) attr.gbraid = gbraid;
@@ -425,7 +429,20 @@
             }
         }
 
-        // 6. Relay Server-Side Conversion to /api/track (Meta CAPI + TikTok Events API 2.0 with identical event_id)
+        // 5b. Fire OpenAI / ChatGPT Ads Measurement Pixel (oaiq) with Deduplication event_id
+        if (typeof window.oaiq === 'function') {
+            try {
+                window.oaiq('measure', 'lead_created', {
+                    type: 'customer_action'
+                }, {
+                    event_id: eventId
+                });
+            } catch (e) {
+                console.warn('[TrackingPipeline] OpenAI Pixel tracking error:', e.message);
+            }
+        }
+
+        // 6. Relay Server-Side Conversion to /api/track (Meta CAPI + TikTok Events API 2.0 + OpenAI CAPI with identical event_id)
         sendServerEvent({
             event_name: 'generate_lead',
             event_id: eventId,
@@ -489,9 +506,9 @@
         window.dataLayer.push(payload);
 
         var standardMap = {
-            'view_item': { fb: 'ViewContent', ttq: 'ViewContent' },
-            'verified_phone_call': { fb: 'Contact', ttq: 'Contact' },
-            'zalo_click': { fb: 'Contact', ttq: 'Contact' }
+            'view_item': { fb: 'ViewContent', ttq: 'ViewContent', oaiq: 'contents_viewed' },
+            'verified_phone_call': { fb: 'Contact', ttq: 'Contact', oaiq: null },
+            'zalo_click': { fb: 'Contact', ttq: 'Contact', oaiq: null }
         };
         var mapped = standardMap[eventName];
         if (mapped) {
@@ -524,6 +541,25 @@
                         content_name: contentName,
                         value: numericValue,
                         currency: 'VND'
+                    }, { event_id: eventId });
+                } catch (e) {}
+            }
+            if (mapped.oaiq && typeof window.oaiq === 'function') {
+                try {
+                    var oaiItem = {
+                        id: contentId,
+                        name: contentName,
+                        content_type: 'product',
+                        quantity: 1
+                    };
+                    var roundedVnd = Math.round(numericValue);
+                    if (roundedVnd > 0) {
+                        oaiItem.amount = roundedVnd;
+                        oaiItem.currency = 'VND';
+                    }
+                    window.oaiq('measure', mapped.oaiq, {
+                        type: 'contents',
+                        contents: [oaiItem]
                     }, { event_id: eventId });
                 } catch (e) {}
             }

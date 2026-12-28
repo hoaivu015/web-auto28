@@ -12,7 +12,7 @@
         'vf7': { min: 540, max: 680 },
         'vf8': { min: 510, max: 710 },
         'vf9': { min: 915, max: 1050 },
-        'vfe34': { min: 220, max: 350 },
+        'vfe34': { min: 205, max: 330 },
         'lux-a': { min: 380, max: 480 },
         'lux-sa': { min: 310, max: 540 },
         'fadil': { min: 210, max: 260 },
@@ -22,19 +22,19 @@
     };
 
     const modelLifecycleMatrix = {
-        'vf3':       { years: ['2026', '2025', '2024'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94 } },
-        'vf5':       { years: ['2026', '2025', '2024', '2023'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88 } },
-        'vf6':       { years: ['2026', '2025', '2024', '2023'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88 } },
-        'vf7':       { years: ['2026', '2025', '2024'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94 } },
-        'vf8':       { years: ['2026', '2025', '2024', '2023', '2022'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88, 2022: 0.82 } },
-        'vf9':       { years: ['2026', '2025', '2024', '2023'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0, 2024: 0.94, 2023: 0.88 } },
-        'vfe34':     { years: ['2024', '2023', '2022', '2021'], defaultYear: '2024', subtitle: 'Áp dụng xe đời 2021 – 2024, ODO dưới 10.000 km', mults: { 2024: 1.0, 2023: 0.94, 2022: 0.88, 2021: 0.82 } },
-        'limo':      { years: ['2026', '2025'], defaultYear: '2025', subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km', mults: { 2026: 1.0, 2025: 1.0 } },
-        'mpv':       { years: ['2026'], defaultYear: '2026', subtitle: 'Áp dụng xe đời 2026, ODO dưới 10.000 km', mults: { 2026: 1.0 } },
-        'lux-a':     { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
-        'lux-sa':    { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
-        'fadil':     { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
-        'president': { years: ['2022', '2021', '2020'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2020 – 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90 } }
+        'vf3':       { years: ['2027', '2026', '2025', '2024'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88, 2024: 0.82 } },
+        'vf5':       { years: ['2027', '2026', '2025', '2024', '2023'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88, 2024: 0.82, 2023: 0.76 } },
+        'vf6':       { years: ['2027', '2026', '2025', '2024', '2023'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88, 2024: 0.82, 2023: 0.76 } },
+        'vf7':       { years: ['2027', '2026', '2025', '2024'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88, 2024: 0.82 } },
+        'vf8':       { years: ['2027', '2026', '2025', '2024', '2023', '2022'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88, 2024: 0.82, 2023: 0.76, 2022: 0.70 } },
+        'vf9':       { years: ['2027', '2026', '2025', '2024', '2023'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88, 2024: 0.82, 2023: 0.76 } },
+        'vfe34':     { years: ['2024', '2023', '2022', '2021'], defaultYear: '2024', subtitle: 'Áp dụng xe đời 2024, ODO dưới 10.000 km', mults: { 2024: 1.0, 2023: 0.94, 2022: 0.88, 2021: 0.82 } },
+        'limo':      { years: ['2027', '2026', '2025'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94, 2025: 0.88 } },
+        'mpv':       { years: ['2027', '2026'], defaultYear: '2027', subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km', mults: { 2027: 1.0, 2026: 0.94 } },
+        'lux-a':     { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
+        'lux-sa':    { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
+        'fadil':     { years: ['2022', '2021', '2020', '2019'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90, 2019: 0.85 } },
+        'president': { years: ['2022', '2021', '2020'], defaultYear: '2022', subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km', mults: { 2022: 1.0, 2021: 0.95, 2020: 0.90 } }
     };
 
     function getModelLifecycle(modelKey) {

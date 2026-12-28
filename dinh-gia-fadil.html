@@ -40,6 +40,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
 
     <!-- ⚡ ASYNC FONT & STYLESHEET LOADING (ZERO RENDER-BLOCKING) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -378,6 +379,30 @@
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -493,7 +518,7 @@
                             <span>BIÊN ĐỘ GIÁ THU MUA DỰ KIẾN</span>
                         </div>
                         <div class="ai-price-range" id="ai-price-range-val">210 – 260 Triệu VNĐ</div>
-                        <div class="ai-badge-footer" id="ai-price-subtitle">Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km</div>
+                        <div class="ai-badge-footer" id="ai-price-subtitle">Áp dụng xe đời 2022, ODO dưới 10.000 km</div>
                     </div>
 
                     <!-- STEP 1: CONFIGURE VEHICLE -->
@@ -585,7 +610,7 @@
     <section id="model-valuation-guide" class="reveal" style="max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem;">
         <div style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid #E1E9F6; border-radius: 28px; padding: 2rem 1.75rem; box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.08);">
             <span class="hero__badge" style="background: rgba(37,99,235,0.08); color: #2563EB; border: 1px solid rgba(37,99,235,0.18);">CHUYÊN MỤC ĐỊNH GIÁ VINFAST FADIL</span>
-            <h2 style="font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.75rem;">Bảng Khung Giá Thu Mua VinFast Fadil Theo Đời Xe &amp; ODO (2026)</h2>
+            <h2 style="font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.75rem;">Bảng Khung Giá Thu Mua VinFast Fadil Theo Đời Xe &amp; ODO (2027)</h2>
             <p style="font-size: 0.96rem; color: #1E293B; line-height: 1.65; margin-bottom: 1.5rem;">Auto 28 thu mua xe VinFast Fadil cũ (bản Tiêu Chuẩn Base, Nâng Cao Plus, Cao Cấp đời 2019–2022) giá cao từ 180 – 260 triệu VNĐ tại TP.HCM, Bình Dương, Đồng Nai, Long An. Kiểm định nhanh tận nhà miễn phí, thanh toán 100% trong 30 phút.</p>
 
             <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 18px; margin-bottom: 0.85rem; background: #FFFFFF;">
@@ -1031,9 +1056,9 @@
         </div>
     </footer>
     <!-- Valuation & Tracking Modules -->
-<script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+<script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.9.5" defer></script>
 <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
 <script type="module" src="./main.js?v=2.8.0"></script>
     <!-- ⚡ Speculation Rules API (CWV 2026 Instant Prefetch) -->

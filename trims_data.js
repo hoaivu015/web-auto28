@@ -486,14 +486,14 @@
       modelName: 'VinFast VF 6',
       shortLabel: 'VF 6',
       segment: 'B-SUV Điện Gia Đình · Pin 59.6 kWh',
-      yearsCovered: 'Đời 2023 – 2026',
+      yearsCovered: 'Đời 2023 – 2027',
       savingsLabel: 'Tiết kiệm 15% – 25% so với giá lăn bánh xe mới',
       ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709177/inventory/ci5f0omtx7mjovhtvya8.jpg',
       pageTitle: 'So Sánh VinFast VF 6 Eco & Plus: Chọn Bản Nào? | Auto 28',
       metaDesc: 'So sánh VinFast VF 6 Eco và VF 6 Plus: công suất 174 vs 201 HP, gói ADAS, màn hình HUD, camera 360°, mâm 17 vs 19 inch & kinh nghiệm mua VF 6 lướt.',
       h1Html: 'So Sánh <span class="text-gradient">VinFast VF 6 Eco &amp; Plus</span>:<br>Khác Nhau Gì &amp; Nên Mua Bản Nào?',
       directAnswer: 'VinFast VF 6 Eco và VF 6 Plus dùng chung kích thước B-SUV, pin 59.6 kWh và màn hình 12.9 inch. VF 6 Plus mạnh hơn (201 HP / 310 Nm so với 174 HP / 250 Nm trên Eco) và vượt trội về công nghệ với gói trợ lái ADAS đầy đủ, màn hình HUD kính lái, camera 360°, 8 túi khí, mâm 19 inch, ghế lái chỉnh điện + làm mát ghế và điều hòa 2 vùng. Mua VF 6 lướt tại Auto 28 giúp tiết kiệm 15% – 25% so với xe mới.',
-      specNote: 'Thông số tiêu chuẩn VinFast VF 6 đời 2024–2026. Một số tính năng trợ lái và số túi khí có thể khác nhẹ theo lô sản xuất và bản cập nhật phần mềm của hãng.',
+      specNote: 'Thông số tiêu chuẩn VinFast VF 6 đời 2023–2027. Một số tính năng trợ lái và số túi khí có thể khác nhẹ theo lô sản xuất và bản cập nhật phần mềm của hãng.',
       trims: [
         {
           id: 'vf6-eco',
@@ -579,7 +579,7 @@
       inspectorTips: [
         {
           title: 'Đọc chỉ số sức khỏe pin SOH trực tiếp từ BMS',
-          desc: 'Với VF 6 lướt đời 2023–2026, Auto 28 luôn quét cổng OBD-II kiểm tra SOH pin (ưu tiên ≥ 94%), kiểm tra vỏ bảo vệ cụm pin gầm xe không cạ móp và xác minh cổng sạc nhanh CCS2.'
+          desc: 'Với VF 6 lướt đời 2023–2027, Auto 28 luôn quét cổng OBD-II kiểm tra SOH pin (ưu tiên ≥ 94%), kiểm tra vỏ bảo vệ cụm pin gầm xe không cạ móp và xác minh cổng sạc nhanh CCS2.'
         },
         {
           title: 'Kiểm tra phiên bản phần mềm (Firmware) và hiệu chuẩn ADAS trên bản Plus',
@@ -615,14 +615,14 @@
       modelName: 'VinFast VF 7',
       shortLabel: 'VF 7',
       segment: 'C-SUV Điện Thể Thao · 1 Cầu FWD & 2 Cầu AWD',
-      yearsCovered: 'Đời 2024 – 2026',
+      yearsCovered: 'Đời 2024 – 2027',
       savingsLabel: 'Tiết kiệm 15% – 25% so với giá lăn bánh xe mới',
       ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709448/inventory/ewa3yyqts4rhldte2buv.jpg',
       pageTitle: 'So Sánh VinFast VF 7 Eco, Plus AWD & Hỏa Long | Auto 28',
       metaDesc: 'So sánh VinFast VF 7 Eco, Plus AWD và Hỏa Long Độc Bản: 174 vs 349 HP, pin 59.6 vs 75.3 kWh, ADAS, trần kính & kinh nghiệm chọn VF 7 lướt.',
       h1Html: 'So Sánh <span class="text-gradient">VinFast VF 7 Eco, Plus &amp; Hỏa Long</span>:<br>Khác Biệt Sức Mạnh &amp; Trang Bị',
       directAnswer: 'VinFast VF 7 có sự phân hóa rất rõ giữa bản Eco và bản Plus AWD. VF 7 Eco dùng 1 mô-tơ cầu trước 174 HP, pin 59.6 kWh (~375 km WLTP) và 6 túi khí; trong khi VF 7 Plus nâng lên 2 mô-tơ 2 cầu AWD công suất gấp đôi 349 HP (0–100 km/h trong 5.8 giây), pin lớn 75.3 kWh (~431 km WLTP), 8 túi khí, đầy đủ ADAS, camera 360°, cốp điện và tùy chọn trần kính toàn cảnh hoặc bản giới hạn Hỏa Long Độc Bản.',
-      specNote: 'Thông số tiêu chuẩn VinFast VF 7 đời 2024–2026. Bản VF 7 Plus có 2 tùy chọn trần thép và trần kính toàn cảnh; bản Hỏa Long Độc Bản sản xuất giới hạn 68 chiếc trên nền tảng VF 7 Plus AWD.',
+      specNote: 'Thông số tiêu chuẩn VinFast VF 7 đời 2024–2027. Bản VF 7 Plus có 2 tùy chọn trần thép và trần kính toàn cảnh; bản Hỏa Long Độc Bản sản xuất giới hạn 68 chiếc trên nền tảng VF 7 Plus AWD.',
       trims: [
         {
           id: 'vf7-eco',
@@ -776,14 +776,14 @@
       modelName: 'VinFast VF 8',
       shortLabel: 'VF 8',
       segment: 'D-SUV Điện 2 Cầu AWD · Bảo hành 10 năm',
-      yearsCovered: 'Đời 2022 – 2026',
+      yearsCovered: 'Đời 2022 – 2027',
       savingsLabel: 'Tiết kiệm 20% – 30% so với giá lăn bánh xe mới',
       ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705660/inventory/pbrfecxsfpgsfinmzwon.jpg',
       pageTitle: 'So Sánh VinFast VF 8 Eco & Plus AWD (SDI/CATL) | Auto 28',
       metaDesc: 'So sánh VinFast VF 8 Eco và Plus AWD: 349 vs 402 HP, cửa sổ trời, làm mát 2 hàng ghế, mâm 19 vs 20 inch, pin SDI/CATL & kinh nghiệm mua VF 8 lướt.',
       h1Html: 'So Sánh <span class="text-gradient">VinFast VF 8 Eco &amp; Plus</span>:<br>Khác Biệt Sức Mạnh, Tiện Nghi &amp; Pin',
       directAnswer: 'Cả VinFast VF 8 Eco và VF 8 Plus đều là D-SUV 2 cầu toàn thời gian AWD với 11 túi khí, màn hình trung tâm 15.6 inch, màn hình HUD, camera 360° và gói ADAS tiêu chuẩn. VF 8 Plus nâng công suất từ 349 HP lên 402 HP (620 Nm), bổ sung cửa sổ trời toàn cảnh chỉnh điện, mâm 20 inch, đá cốp rảnh tay, 10 loa kèm subwoofer và hệ thống thông gió/sưởi ghế cho cả 2 hàng ghế.',
-      specNote: 'Thông số tiêu chuẩn VinFast VF 8 đời 2022–2026 (gồm các đời VF 8 Eco/Plus và VF 8S/VF 8 Lux). Dung lượng pin 82 kWh (SDI) hoặc 87.7 kWh (CATL) tùy năm sản xuất.',
+      specNote: 'Thông số tiêu chuẩn VinFast VF 8 đời 2022–2027 (gồm các đời VF 8 Eco/Plus và VF 8S/VF 8 Lux). Dung lượng pin 82 kWh (SDI) hoặc 87.7 kWh (CATL) tùy năm sản xuất.',
       trims: [
         {
           id: 'vf8-eco',
@@ -899,14 +899,14 @@
       modelName: 'VinFast VF 9',
       shortLabel: 'VF 9',
       segment: 'E-SUV Điện Full-Size 6–7 Chỗ · Bảo hành 10 năm',
-      yearsCovered: 'Đời 2023 – 2026',
+      yearsCovered: 'Đời 2023 – 2027',
       savingsLabel: 'Tiết kiệm 15% – 25% so với giá lăn bánh xe mới',
       ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg',
       pageTitle: 'So Sánh VinFast VF 9 Eco & Plus (6 Chỗ / 7 Chỗ) | Auto 28',
       metaDesc: 'So sánh VinFast VF 9 Eco và Plus (6 chỗ Captain vs 7 chỗ): massage ghế, màn sau 8 inch, điều hòa 3 vùng, pin 92 vs 123 kWh & mua VF 9 lướt.',
       h1Html: 'So Sánh <span class="text-gradient">VinFast VF 9 Eco &amp; Plus</span>:<br>Chọn 7 Chỗ Hay 6 Chỗ Captain?',
       directAnswer: 'VinFast VF 9 Eco và VF 9 Plus dùng chung hệ truyền động 2 cầu AWD công suất 402 HP / 620 Nm, kích thước full-size dài 5,12m và 11 túi khí. Điểm tạo nên đẳng cấp trên VF 9 Plus là tùy chọn 6 chỗ thương gia (2 ghế Captain độc lập), tính năng massage + thông gió + sưởi ghế, màn hình giải trí 8 inch hàng ghế sau, điều hòa 3 vùng độc lập lọc HEPA, mâm 21 inch và tùy chọn trần kính toàn cảnh.',
-      specNote: 'Thông số tiêu chuẩn VinFast VF 9 đời 2023–2026. Pin tiêu chuẩn 92 kWh (SDI) hoặc pin dung lượng lớn 123 kWh (CATL, quãng đường tới ~602–626 km WLTP) tùy lô sản xuất.',
+      specNote: 'Thông số tiêu chuẩn VinFast VF 9 đời 2023–2027. Pin tiêu chuẩn 92 kWh (SDI) hoặc pin dung lượng lớn 123 kWh (CATL, quãng đường tới ~602–626 km WLTP) tùy lô sản xuất.',
       trims: [
         {
           id: 'vf9-eco',
@@ -1025,14 +1025,14 @@
       modelName: 'VinFast LIMO Green vs MPV 7',
       shortLabel: 'LIMO vs MPV 7',
       segment: 'MPV Điện 7 Chỗ Thế Hệ Mới · Xe mua pin',
-      yearsCovered: 'Đời 2025 – 2026',
+      yearsCovered: 'Đời 2025 – 2027',
       savingsLabel: 'Tiết kiệm 15% – 25% so với giá lăn bánh xe mới',
       ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709271/inventory/y0hirczcjktrmkg3hwoq.jpg',
       pageTitle: 'So Sánh VinFast LIMO Green & MPV 7: Chọn Xe Nào? | Auto 28',
       metaDesc: 'So sánh trực tiếp 2 mẫu MPV điện 7 chỗ VinFast LIMO Green và MPV 7: pin LFP 60.13 kWh, trang bị gia đình vs dịch vụ & kinh nghiệm mua xe lướt.',
       h1Html: 'So Sánh <span class="text-gradient">VinFast LIMO Green &amp; MPV 7</span>:<br>Chọn Xe Dịch Vụ Hay Gia Đình?',
       directAnswer: 'VinFast LIMO Green và VinFast MPV 7 cùng phát triển trên nền tảng MPV điện 7 chỗ thực thụ (trục cơ sở 2.840 mm, động cơ ~201 HP, pin LFP 60.13 kWh cho quãng đường công bố ~450 km NEDC, Xe mua pin chính hãng). LIMO Green tối ưu chi phí đầu tư, độ bền và tính thực dụng cho kinh doanh dịch vụ lẫn gia đình tiết kiệm; còn MPV 7 nâng cấp rõ về thẩm mỹ ngoại thất, nội thất da, mâm lớn và tiện nghi hướng tới khách hàng gia đình.',
-      specNote: 'Thông số tham chiếu VinFast LIMO Green & MPV 7 đời 2025–2026. Một số chi tiết trang bị và phụ kiện nâng cấp trên xe lướt có thể khác nhau tùy từng xe cụ thể tại kho.',
+      specNote: 'Thông số tham chiếu VinFast LIMO Green & MPV 7 đời 2025–2027. Một số chi tiết trang bị và phụ kiện nâng cấp trên xe lướt có thể khác nhau tùy từng xe cụ thể tại kho.',
       trims: [
         {
           id: 'limo-green',

@@ -40,6 +40,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
 
     <!-- ⚡ ASYNC FONT & STYLESHEET LOADING (ZERO RENDER-BLOCKING) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -325,10 +326,10 @@
             },
             {
               "@type": "Question",
-              "name": "Khung giá thu mua VinFast VF 8 Lux / VF 8 Plus đời 2024–2026 hiện tại là bao nhiêu?",
+              "name": "Khung giá thu mua VinFast VF 8 Lux / VF 8 Plus đời 2025–2027 hiện tại là bao nhiêu?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Với VF 8 Plus / VF 8 Lux đời 2024–2026 ODO dưới 10.000 km, khung giá thu mua dự kiến đạt 510 – 710 triệu VNĐ tùy phiên bản, hình thức xe mua pin hay xe thuê pin và chất lượng thân vỏ thực tế."
+                "text": "Với VF 8 Plus / VF 8 Lux đời 2027 ODO dưới 10.000 km, khung giá thu mua dự kiến đạt 510 – 710 triệu VNĐ (đời 2026 từ 479 – 667 triệu VNĐ, đời 2025 từ 449 – 625 triệu VNĐ) tùy phiên bản, hình thức xe mua pin hay xe thuê pin và chất lượng thân vỏ thực tế."
               }
             }
           ]
@@ -377,6 +378,30 @@
                 ttq.load('D802OM3C77UEKU3Q3HPG');
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
+
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
 
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
@@ -493,7 +518,7 @@
                             <span>BIÊN ĐỘ GIÁ THU MUA DỰ KIẾN</span>
                         </div>
                         <div class="ai-price-range" id="ai-price-range-val">510 – 710 Triệu VNĐ</div>
-                        <div class="ai-badge-footer" id="ai-price-subtitle">Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km</div>
+                        <div class="ai-badge-footer" id="ai-price-subtitle">Áp dụng xe đời 2027, ODO dưới 10.000 km</div>
                     </div>
 
                     <!-- STEP 1: CONFIGURE VEHICLE -->
@@ -520,8 +545,9 @@
                             <div class="form-group">
                                 <label for="year">Năm sản xuất</label>
                                 <select id="year" name="year">
+                                    <option value="2027" selected>2027</option>
                                     <option value="2026">2026</option>
-                                    <option value="2025" selected>2025</option>
+                                    <option value="2025">2025</option>
                                     <option value="2024">2024</option>
                                     <option value="2023">2023</option>
                                     <option value="2022">2022</option>
@@ -586,8 +612,8 @@
     <section id="model-valuation-guide" class="reveal" style="max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem;">
         <div style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid #E1E9F6; border-radius: 28px; padding: 2rem 1.75rem; box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.08);">
             <span class="hero__badge" style="background: rgba(37,99,235,0.08); color: #2563EB; border: 1px solid rgba(37,99,235,0.18);">CHUYÊN MỤC ĐỊNH GIÁ VINFAST VF 8</span>
-            <h2 style="font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.75rem;">Bảng Khung Giá Thu Mua VinFast VF 8 Theo Đời Xe &amp; ODO (2026)</h2>
-            <p style="font-size: 0.96rem; color: #1E293B; line-height: 1.65; margin-bottom: 1.5rem;">Auto 28 thu mua xe điện VinFast VF 8 lướt (Eco, Plus AWD, VF 8S / VF 8 Lux, cả pin SDI và pin CATL, xe mua pin & xe thuê pin) giá cao từ 420 – 710 triệu VNĐ. Định giá online 2 phút, xem xe tận nhà 0đ, giải ngân 100% trong 30 phút.</p>
+            <h2 style="font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.75rem;">Bảng Khung Giá Thu Mua VinFast VF 8 Theo Đời Xe &amp; ODO (2027)</h2>
+            <p style="font-size: 0.96rem; color: #1E293B; line-height: 1.65; margin-bottom: 1.5rem;">Auto 28 thu mua xe điện VinFast VF 8 lướt (Eco, Plus AWD, VF 8S / VF 8 Lux đời 2022–2027, cả pin SDI và pin CATL, xe mua pin & xe thuê pin) giá cao từ 320 – 710 triệu VNĐ. Định giá online 2 phút, xem xe tận nhà 0đ, giải ngân 100% trong 30 phút.</p>
 
             <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 18px; margin-bottom: 0.85rem; background: #FFFFFF;">
                 <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
@@ -601,38 +627,50 @@
                     </thead>
                     <tbody>
                         <tr style="border-bottom: 1px solid #E2E8F0;">
-                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2025 – 2026</td>
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2027</td>
                             <td style="padding: 0.85rem 0.9rem; font-weight: 700; color: #1D4ED8;">510 – 710 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #1E293B;">485 – 675 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #334155;">459 – 639 Triệu</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #E2E8F0;">
-                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2024</td>
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2026</td>
                             <td style="padding: 0.85rem 0.9rem; font-weight: 700; color: #1D4ED8;">479 – 667 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #1E293B;">455 – 634 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #334155;">431 – 601 Triệu</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #E2E8F0;">
-                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2023</td>
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2025</td>
                             <td style="padding: 0.85rem 0.9rem; font-weight: 700; color: #1D4ED8;">449 – 625 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #1E293B;">426 – 594 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #334155;">404 – 562 Triệu</td>
                         </tr>
                         <tr style="border-bottom: 1px solid #E2E8F0;">
-                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2022</td>
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2024</td>
                             <td style="padding: 0.85rem 0.9rem; font-weight: 700; color: #1D4ED8;">418 – 582 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #1E293B;">397 – 553 Triệu</td>
                             <td style="padding: 0.85rem 0.9rem; color: #334155;">376 – 524 Triệu</td>
                         </tr>
+                        <tr style="border-bottom: 1px solid #E2E8F0;">
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2023</td>
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 700; color: #1D4ED8;">388 – 540 Triệu</td>
+                            <td style="padding: 0.85rem 0.9rem; color: #1E293B;">368 – 513 Triệu</td>
+                            <td style="padding: 0.85rem 0.9rem; color: #334155;">349 – 486 Triệu</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #E2E8F0;">
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 800; color: #020B14; white-space: nowrap;">Đời 2022</td>
+                            <td style="padding: 0.85rem 0.9rem; font-weight: 700; color: #1D4ED8;">357 – 497 Triệu</td>
+                            <td style="padding: 0.85rem 0.9rem; color: #1E293B;">339 – 472 Triệu</td>
+                            <td style="padding: 0.85rem 0.9rem; color: #334155;">321 – 447 Triệu</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
-            <p style="font-size: 0.84rem; color: #334155; line-height: 1.55; margin-bottom: 1.6rem;">📌 Vòng đời sản xuất: VinFast VF 8 mở bán 01/2022, bàn giao lô đầu ngày 10/09/2022 và đang tiếp tục sản xuất (đời 2022 – 2026).</p>
+            <p style="font-size: 0.84rem; color: #334155; line-height: 1.55; margin-bottom: 1.6rem;">📌 Vòng đời sản xuất: VinFast VF 8 mở bán 01/2022, bàn giao lô đầu ngày 10/09/2022 và đang tiếp tục sản xuất (đời 2022 – 2027).</p>
 
             <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 20px; padding: 1.35rem 1.5rem; margin-bottom: 1.5rem;">
                 <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: #020B14; margin-bottom: 0.75rem;">4 Tiêu Chí Thẩm Định Quyết Định Giá Thu Mua VinFast VF 8 Tại Auto 28</h3>
                 <ul style="padding-left: 1.25rem; margin: 0;">
-                    <li style="margin-bottom: 0.6rem; color: #1E293B; line-height: 1.6;">Xác định rõ đời xe & cấu hình: VF 8 2022–2023 pin SDI/CATL hay VF 8S / VF 8 Lux đời 2024–2026 (cải tiến phuộc, phần mềm và gói nội thất).</li>
+                    <li style="margin-bottom: 0.6rem; color: #1E293B; line-height: 1.6;">Xác định rõ đời xe & cấu hình: VF 8 2022–2023 pin SDI/CATL hay VF 8S / VF 8 Lux đời 2024–2027 (cải tiến phuộc, phần mềm và gói nội thất).</li>
                     <li style="margin-bottom: 0.6rem; color: #1E293B; line-height: 1.6;">Đo trực tiếp SOH pin từ hệ thống BMS (pin CATL dung lượng cao & SOH > 92% được định giá ở phân khúc cao nhất).</li>
                     <li style="margin-bottom: 0.6rem; color: #1E293B; line-height: 1.6;">Kiểm tra hệ thống dẫn động 2 cầu toàn thời gian AWD (349–402 mã lực), giảm xóc cải tiến, thước lái và độ êm khoang cabin.</li>
                     <li style="margin-bottom: 0.6rem; color: #1E293B; line-height: 1.6;">Kiểm tra tình trạng hợp đồng pin: hỗ trợ xử lý cả xe mua pin lẫn chuyển nhượng hợp đồng xe thuê pin chính chủ trong 24h.</li>
@@ -862,11 +900,11 @@
             </div>
             <div class="faq-item reveal">
                 <div class="faq-question">
-                    Khung giá thu mua VinFast VF 8 Lux / VF 8 Plus đời 2024–2026 hiện tại là bao nhiêu?
+                    Khung giá thu mua VinFast VF 8 Lux / VF 8 Plus đời 2025–2027 hiện tại là bao nhiêu?
                     <i class="faq-icon">↓</i>
                 </div>
                 <div class="faq-answer">
-                    Với VF 8 Plus / VF 8 Lux đời 2024–2026 ODO dưới 10.000 km, khung giá thu mua dự kiến đạt 510 – 710 triệu VNĐ tùy phiên bản, hình thức xe mua pin hay xe thuê pin và chất lượng thân vỏ thực tế.
+                    Với VF 8 Plus / VF 8 Lux đời 2027 ODO dưới 10.000 km, khung giá thu mua dự kiến đạt 510 – 710 triệu VNĐ (đời 2026 từ 479 – 667 triệu VNĐ, đời 2025 từ 449 – 625 triệu VNĐ) tùy phiên bản, hình thức xe mua pin hay xe thuê pin và chất lượng thân vỏ thực tế.
                 </div>
             </div>
         </div>
@@ -1032,9 +1070,9 @@
         </div>
     </footer>
     <!-- Valuation & Tracking Modules -->
-<script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+<script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.9.5" defer></script>
 <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
 <script type="module" src="./main.js?v=2.8.0"></script>
     <!-- ⚡ Speculation Rules API (CWV 2026 Instant Prefetch) -->

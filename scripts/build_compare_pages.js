@@ -24,7 +24,8 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const COMP_DIR = path.join(ROOT_DIR, 'src', 'components');
 const ASSET_VERSION = '2.9.0';
 const CSS_VERSION = '2.9.1';
-const DATE_MODIFIED = '2026-12-14';
+const TRACKING_PIPELINE_VERSION = '2.9.4';
+const DATE_MODIFIED = '2026-12-28';
 const DEFAULT_OG = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
 
 const { COMPARE_PAGES, CROSS_COMPARE_TRIMS, CROSS_COMPARE_ROWS } = require(path.join(ROOT_DIR, 'trims_data.js'));
@@ -302,6 +303,7 @@ function renderBaseHtml({
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="style" href="./style.css?v=${CSS_VERSION}">
 
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
@@ -389,6 +391,30 @@ ${jsonLdStr}
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -432,7 +458,7 @@ ${footerHtml}
 ${includeLeadModal ? leadModalHtml : ''}
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
-${includeLeadModal ? `    <script src="./cars_data.js?v=${carsDataHash}" defer></script>\n` : ''}${includeTrimsScript ? `    <script src="./trims_data.js?v=${ASSET_VERSION}" defer></script>\n` : ''}    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+${includeLeadModal ? `    <script src="./cars_data.js?v=${carsDataHash}" defer></script>\n` : ''}${includeTrimsScript ? `    <script src="./trims_data.js?v=${ASSET_VERSION}" defer></script>\n` : ''}    <script src="./modules/tracking-pipeline.js?v=${TRACKING_PIPELINE_VERSION}" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
 ${includeLeadModal ? `    <script src="./modules/car-modal.js?v=2.8.4" defer></script>\n` : ''}    <script src="./modules/trim-compare.js?v=${ASSET_VERSION}" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
@@ -821,7 +847,7 @@ function buildHubPage(allVehicles, shared) {
             </nav>
 
             <div>
-                <span class="compare-hero-badge">⚖️ TRUNG TÂM SO SÁNH XE VINFAST LƯỚT 2026</span>
+                <span class="compare-hero-badge">⚖️ TRUNG TÂM SO SÁNH XE VINFAST LƯỚT 2027</span>
             </div>
             <h1>So Sánh Các Phiên Bản <span class="text-gradient">Xe VinFast Lướt</span>:<br>Chọn Đúng Bản, Đúng Ngân Sách</h1>
 

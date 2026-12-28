@@ -55,16 +55,16 @@ Quy trình kiểm định độc lập tại Auto 28 được chia thành 4 tr�
 - **Xe Mua Pin**: Xe đã thanh toán trọn gói kèm bộ pin theo xe, đầy đủ hóa đơn và chứng từ, tiếp nối bảo hành pin 8 - 10 năm (160.000 - 200.000 km) theo tiêu chuẩn nhà sản xuất và Sổ bảo hành điện tử.
 - **Xe Đang Trả Góp / Thế Chấp Ngân Hàng**: Auto 28 hỗ trợ nguồn vốn tất toán 100% dư nợ gốc cho khách hàng bán xe, rút hồ sơ gốc nhanh trong ngày.
 
-## 6. Tóm Tắt So Sánh Phiên Bản & Vòng Đời Sản Xuất Xe VinFast (2026)
+## 6. Tóm Tắt So Sánh Phiên Bản & Vòng Đời Sản Xuất Xe VinFast (2027)
 - **VinFast Lux A2.0 (Đời 2019–2022)**: 3 phiên bản dùng chung máy 2.0L Turbo & hộp số ZF 8 cấp (RWD) — **Base** (174 HP, 8 loa, cam lùi), **Plus** (174 HP, camera 360°, đá cốp điện, 13 loa), **Premium** (228 HP, da Nappa, mâm 19 inch, ống xả kép). Bảo hành hãng 10 năm / 200.000 km.
 - **VinFast Lux SA2.0 (Đời 2019–2022)**: SUV 7 chỗ 228 HP ZF 8 cấp — **Base** (RWD, 8 loa), **Plus** (RWD, cam 360°, đá cốp, 13 loa), **Full/Premium** (AWD 2 cầu, treo khí nén sau, mâm 20 inch, da Nappa). Bảo hành hãng 10 năm / 200.000 km.
 - **VinFast Fadil (Đời 2019–2022)**: Hatchback 1.4L CVT — **Tiêu chuẩn** (2 túi khí, cân bằng điện tử ESC), **Nâng cao** (màn 7 inch Apple CarPlay, cam lùi), **Cao cấp** (6 túi khí, điều hòa tự động). Bảo hành hãng 10 năm / 200.000 km.
-- **VinFast VF 6 (Đời 2023–2026)**: B-SUV pin 59.6 kWh — **Eco** (174 HP, mâm 17", 4 túi khí) vs **Plus** (201 HP, ADAS cấp độ 2, HUD kính lái, cam 360°, 8 túi khí, làm mát ghế, mâm 19"). Bảo hành xe cá nhân: xe 7 năm/160.000 km, pin 8 năm/160.000 km.
-- **VinFast VF 7 (Đời 2024–2026)**: C-SUV thể thao — **Eco** (1 cầu FWD 174 HP, pin 59.6 kWh) vs **Plus AWD** (2 cầu 349 HP, pin 75.3 kWh, full ADAS, cam 360°, 8 túi khí, tùy chọn trần kính) & **Hỏa Long Độc Bản** (68 xe giới hạn). Bảo hành xe cá nhân: xe 7 năm/160.000 km, pin 8 năm/160.000 km.
-- **VinFast VF 8 (Đời 2022–2026)**: D-SUV 2 cầu AWD, 11 túi khí, HUD — **Eco** (349 HP, mâm 19") vs **Plus** (402 HP, cửa sổ trời toàn cảnh, sưởi/làm mát 2 hàng ghế, mâm 20", pin SDI 82 kWh hoặc CATL 87.7 kWh). Bảo hành xe cá nhân: xe & pin 10 năm / 200.000 km.
-- **VinFast VF 9 (Đời 2023–2026)**: E-SUV Full-size 402 HP AWD, 11 túi khí — **Eco** (7 chỗ) vs **Plus** (tùy chọn 6 chỗ ghế Captain massage, màn sau 8 inch, điều hòa 3 vùng HEPA, pin 92 kWh SDI hoặc 123 kWh CATL). Bảo hành xe cá nhân: xe & pin 10 năm / 200.000 km.
-- **VinFast LIMO Green (Đời 2025–2026) vs MPV 7 (Đời 2026)**: 2 mẫu MPV điện 7 chỗ — LIMO Green tối ưu kinh doanh/dịch vụ (Xe mua pin, chi phí vận hành tiết kiệm), MPV 7 hướng tới gia đình cao cấp (tiện nghi khoang hành khách nâng cao).
-- **Dòng 1 Phiên Bản (VF 3 đời 2024–2026, VF 5 Plus đời 2023–2026, VF e34 đời 2021–2024 [từ 01/2025 đổi tên Nerio Green])**: Khác biệt chính khi mua xe lướt nằm ở hình thức **Xe mua pin** hay **Xe thuê pin**, chỉ số SOH pin thực tế từ BMS và gói phụ kiện đã nâng cấp sẵn.
+- **VinFast VF 6 (Đời 2023–2027)**: B-SUV pin 59.6 kWh — **Eco** (174 HP, mâm 17", 4 túi khí) vs **Plus** (201 HP, ADAS cấp độ 2, HUD kính lái, cam 360°, 8 túi khí, làm mát ghế, mâm 19"). Bảo hành xe cá nhân: xe 7 năm/160.000 km, pin 8 năm/160.000 km.
+- **VinFast VF 7 (Đời 2024–2027)**: C-SUV thể thao — **Eco** (1 cầu FWD 174 HP, pin 59.6 kWh) vs **Plus AWD** (2 cầu 349 HP, pin 75.3 kWh, full ADAS, cam 360°, 8 túi khí, tùy chọn trần kính) & **Hỏa Long Độc Bản** (68 xe giới hạn). Bảo hành xe cá nhân: xe 7 năm/160.000 km, pin 8 năm/160.000 km.
+- **VinFast VF 8 (Đời 2022–2027)**: D-SUV 2 cầu AWD, 11 túi khí, HUD — **Eco** (349 HP, mâm 19") vs **Plus** (402 HP, cửa sổ trời toàn cảnh, sưởi/làm mát 2 hàng ghế, mâm 20", pin SDI 82 kWh hoặc CATL 87.7 kWh). Bảo hành xe cá nhân: xe & pin 10 năm / 200.000 km.
+- **VinFast VF 9 (Đời 2023–2027)**: E-SUV Full-size 402 HP AWD, 11 túi khí — **Eco** (7 chỗ) vs **Plus** (tùy chọn 6 chỗ ghế Captain massage, màn sau 8 inch, điều hòa 3 vùng HEPA, pin 92 kWh SDI hoặc 123 kWh CATL). Bảo hành xe cá nhân: xe & pin 10 năm / 200.000 km.
+- **VinFast LIMO Green (Đời 2025–2027) vs MPV 7 (Đời 2026–2027)**: 2 mẫu MPV điện 7 chỗ — LIMO Green tối ưu kinh doanh/dịch vụ (Xe mua pin, chi phí vận hành tiết kiệm), MPV 7 hướng tới gia đình cao cấp (tiện nghi khoang hành khách nâng cao).
+- **Dòng 1 Phiên Bản (VF 3 đời 2024–2027, VF 5 Plus đời 2023–2027, VF e34 đời 2021–2024 [từ 01/2025 đổi tên Nerio Green])**: Khác biệt chính khi mua xe lướt nằm ở hình thức **Xe mua pin** hay **Xe thuê pin**, chỉ số SOH pin thực tế từ BMS và gói phụ kiện đã nâng cấp sẵn.
 
 ## 7. Câu Hỏi Thường Gặp (FAQ)
 - **Q: Mua xe VinFast lướt ở đâu uy tín tại TP. Hồ Chí Minh?**

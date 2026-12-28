@@ -39,6 +39,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="style" href="./style.css?v=2.9.1">
 
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
@@ -250,8 +251,8 @@
       "headline": "So Sánh VinFast VF 8 Eco & Plus AWD (SDI/CATL)",
       "description": "So sánh VinFast VF 8 Eco và Plus AWD: 349 vs 402 HP, cửa sổ trời, làm mát 2 hàng ghế, mâm 19 vs 20 inch, pin SDI/CATL & kinh nghiệm mua VF 8 lướt.",
       "image": "https://res.cloudinary.com/dvh4hnwsy/image/upload/w_1200,h_630,c_fill,g_auto,f_jpg,q_auto/v1781705660/inventory/pbrfecxsfpgsfinmzwon.jpg",
-      "datePublished": "2026-12-14",
-      "dateModified": "2026-12-14",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
       "author": {
         "@id": "https://www.auto28.com.vn/#autodealer"
       },
@@ -331,6 +332,30 @@
                 ttq.load('D802OM3C77UEKU3Q3HPG');
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
+
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
 
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
@@ -413,7 +438,7 @@
             </nav>
 
             <div>
-                <span class="compare-hero-badge">⚖️ D-SUV Điện 2 Cầu AWD · Bảo hành 10 năm · Đời 2022 – 2026</span>
+                <span class="compare-hero-badge">⚖️ D-SUV Điện 2 Cầu AWD · Bảo hành 10 năm · Đời 2022 – 2027</span>
             </div>
             <h1>So Sánh <span class="text-gradient">VinFast VF 8 Eco &amp; Plus</span>:<br>Khác Biệt Sức Mạnh, Tiện Nghi &amp; Pin</h1>
 
@@ -562,7 +587,7 @@
                     <div class="mobile-spec-rows" id="mobile-spec-rows"></div>
                 </div>
 
-                <p class="compare-spec-footnote">ℹ️ Thông số tiêu chuẩn VinFast VF 8 đời 2022–2026 (gồm các đời VF 8 Eco/Plus và VF 8S/VF 8 Lux). Dung lượng pin 82 kWh (SDI) hoặc 87.7 kWh (CATL) tùy năm sản xuất.</p>
+                <p class="compare-spec-footnote">ℹ️ Thông số tiêu chuẩn VinFast VF 8 đời 2022–2027 (gồm các đời VF 8 Eco/Plus và VF 8S/VF 8 Lux). Dung lượng pin 82 kWh (SDI) hoặc 87.7 kWh (CATL) tùy năm sản xuất.</p>
             </div>
         </section>
 
@@ -664,12 +689,12 @@
             </div>
             <div class="compare-related-grid">
                 <a href="/so-sanh-vf7" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2024 – 2026</span>
+                    <span class="compare-related-tag">Đời 2024 – 2027</span>
                     <span class="compare-related-title">So Sánh VinFast VF 7</span>
                     <span class="compare-related-sub">C-SUV Điện Thể Thao · 1 Cầu FWD &amp; 2 Cầu AWD · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
                 <a href="/so-sanh-vf9" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2023 – 2026</span>
+                    <span class="compare-related-tag">Đời 2023 – 2027</span>
                     <span class="compare-related-title">So Sánh VinFast VF 9</span>
                     <span class="compare-related-sub">E-SUV Điện Full-Size 6–7 Chỗ · Bảo hành 10 năm · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
@@ -929,7 +954,7 @@
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
     <script src="./cars_data.js?v=e95c35d0" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/car-modal.js?v=2.8.4" defer></script>
     <script src="./modules/trim-compare.js?v=2.9.0" defer></script>

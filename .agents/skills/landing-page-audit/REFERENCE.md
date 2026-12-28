@@ -19,6 +19,7 @@ Tài liệu này chứa các quy tắc nghiệp vụ, giải pháp thiết kế 
     *   **Google Ads Enhanced Conversions**: E.164 **CÓ `+`** (`+84888813838` → SHA-256 `sha256_phone_number`).
     *   **Meta Pixel/CAPI**: Digits-only **KHÔNG `+`** (`84888813838` → SHA-256 `ph`). **CẤM gọi `fbq('init')` 2 lần** trên 1 trang (dùng Automatic Advanced Matching + CAPI server-side).
     *   **TikTok Pixel (`ttq.identify`) & Events API 2.0**: E.164 **CÓ `+`** (`+84888813838`), `contents` array, `ttclid`/`_ttp`, cửa sổ dedup 48h (gộp tham số 5 phút), kiểm tra SDK bằng `window.ttq && typeof window.ttq.track === 'function'`.
+    *   **OpenAI / ChatGPT Ads Pixel (`oaiq`) & CAPI (`bzr.openai.com/v1/events`)**: Digits-only **KHÔNG `+`** giống Meta (`84888813838` → `user.phone_numbers_sha256`), tắt `debug: true` trên production, gọi tường minh `oaiq("measure", "page_viewed", ...)` sau `init`, bắt buộc `type` (`contents`/`customer_action`), `amount` VND giữ nguyên số nguyên (zero-decimal), bảo toàn `?oppref=` (`__oppref` 30 ngày, `__obref` 365 ngày), dedup 48h qua `event_id` ↔ CAPI `id`, và tách UTM Paid Ads khỏi Organic `utm_source=chatgpt.com` trong GA4.
 *   **Mã Khử Trùng Lặp (Deduplication Event ID — 48h Window)**:
     ```javascript
     const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 11);

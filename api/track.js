@@ -1,6 +1,6 @@
 /**
  * Auto 28 — Server-Side Conversions Relay (Vercel Serverless Function)
- * Supports: Meta Conversions API (Graph API v21.0) + TikTok Events API 2.0 (/open_api/v1.3/event/track/)
+ * Supports: Meta Conversions API (Graph API v21.0) + TikTok Events API 2.0 + OpenAI / ChatGPT Ads CAPI (bzr.openai.com/v1/events)
  * Security: Zero hardcoded secrets (Env Vars only), strict Origin check, Bot UA filter, SHA-256 validation
  */
 
@@ -10,8 +10,10 @@ const crypto = require('crypto');
 
 const DEFAULT_META_PIXEL_ID = '537471081061777';
 const DEFAULT_TIKTOK_PIXEL_ID = 'D802OM3C77UEKU3Q3HPG';
+const DEFAULT_OPENAI_PIXEL_ID = 'K4dFYDnpJkUwqmoPvid4Hj';
 const META_API_VERSION = 'v21.0';
 const TIKTOK_EAPI_ENDPOINT = 'https://business-api.tiktok.com/open_api/v1.3/event/track/';
+const OPENAI_CAPI_ENDPOINT = 'https://bzr.openai.com/v1/events';
 const UPSTREAM_TIMEOUT_MS = 4500;
 const MAX_BODY_BYTES = 16384;
 
@@ -23,16 +25,16 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const EVENT_MAP = {
-  PageView: { meta: 'PageView', tiktok: null },
-  generate_lead: { meta: 'Lead', tiktok: 'CompleteRegistration' },
-  Lead: { meta: 'Lead', tiktok: 'CompleteRegistration' },
-  CompleteRegistration: { meta: 'Lead', tiktok: 'CompleteRegistration' },
-  SubmitForm: { meta: 'Lead', tiktok: 'SubmitForm' },
-  view_item: { meta: 'ViewContent', tiktok: 'ViewContent' },
-  ViewContent: { meta: 'ViewContent', tiktok: 'ViewContent' },
-  verified_phone_call: { meta: 'Contact', tiktok: 'Contact' },
-  zalo_click: { meta: 'Contact', tiktok: 'Contact' },
-  Contact: { meta: 'Contact', tiktok: 'Contact' }
+  PageView: { meta: 'PageView', tiktok: null, openai: null },
+  generate_lead: { meta: 'Lead', tiktok: 'CompleteRegistration', openai: 'lead_created' },
+  Lead: { meta: 'Lead', tiktok: 'CompleteRegistration', openai: 'lead_created' },
+  CompleteRegistration: { meta: 'Lead', tiktok: 'CompleteRegistration', openai: 'lead_created' },
+  SubmitForm: { meta: 'Lead', tiktok: 'SubmitForm', openai: 'lead_created' },
+  view_item: { meta: 'ViewContent', tiktok: 'ViewContent', openai: 'contents_viewed' },
+  ViewContent: { meta: 'ViewContent', tiktok: 'ViewContent', openai: 'contents_viewed' },
+  verified_phone_call: { meta: 'Contact', tiktok: 'Contact', openai: null },
+  zalo_click: { meta: 'Contact', tiktok: 'Contact', openai: null },
+  Contact: { meta: 'Contact', tiktok: 'Contact', openai: null }
 };
 
 const BOT_UA_REGEX = /(googlebot|bingbot|oai-searchbot|gptbot|chatgpt-user|claudebot|claude-searchbot|claude-user|perplexitybot|perplexity-user|applebot|amazonbot|bytespider|facebookexternalhit|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|yandexbot|baiduspider|duckduckbot|slurp|headlesschrome|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|curl\/|wget\/|python-requests|go-http-client|axios\/|node-fetch)/i;
@@ -255,6 +257,60 @@ function buildTikTokPayload(input, context, tiktokPixelId) {
   return body;
 }
 
+function buildOpenAIPayload(input, context) {
+  const user = {};
+  if (context.obref) user.obref = context.obref;
+  // OpenAI CAPI requires digits-only WITHOUT leading '+' (same normalization as Meta phone_meta_sha256)
+  if (isValidSha256(input.user_data.phone_meta_sha256)) {
+    user.phone_numbers_sha256 = [input.user_data.phone_meta_sha256];
+  }
+  if (isValidSha256(input.user_data.email_sha256)) {
+    user.emails_sha256 = [input.user_data.email_sha256];
+  }
+  if (context.clientIp) user.ip_address = context.clientIp;
+  if (context.userAgent) user.user_agent = context.userAgent;
+
+  let data;
+  if (input.mapped.openai === 'contents_viewed') {
+    const item = {
+      id: input.contentId,
+      name: input.contentName,
+      content_type: 'product',
+      quantity: 1
+    };
+    const roundedVnd = Math.round(input.value);
+    if (roundedVnd > 0) {
+      item.amount = roundedVnd;
+      item.currency = 'VND';
+    }
+    data = {
+      type: 'contents',
+      contents: [item]
+    };
+  } else {
+    data = {
+      type: 'customer_action'
+    };
+  }
+
+  const eventObj = {
+    id: input.eventId,
+    type: input.mapped.openai,
+    timestamp_ms: context.eventTimeMs,
+    source_url: context.sourceUrl,
+    action_source: 'web',
+    data: data
+  };
+  if (context.oppref) eventObj.oppref = context.oppref;
+  if (Object.keys(user).length > 0) eventObj.user = user;
+
+  const body = { events: [eventObj] };
+  if (process.env.OPENAI_CAPI_VALIDATE_ONLY === 'true') {
+    body.validate_only = true;
+  }
+  return body;
+}
+
 async function postJsonWithTimeout(url, headers, body, fetchImpl) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -361,8 +417,10 @@ async function handler(req, res) {
     || sanitizeString(req.headers && req.headers.referer, 1024)
     || 'https://www.auto28.com.vn/';
 
+  const nowMs = Date.now();
   const context = {
-    eventTime: Math.floor(Date.now() / 1000),
+    eventTime: Math.floor(nowMs / 1000),
+    eventTimeMs: nowMs,
     clientIp: extractClientIp(req),
     userAgent: userAgent,
     sourceUrl: sourceUrl,
@@ -370,7 +428,9 @@ async function handler(req, res) {
     fbp: sanitizeString(rawAttr.fbp || cookies._fbp, 128),
     fbc: sanitizeString(rawAttr.fbc || cookies._fbc, 256),
     ttp: sanitizeString(rawAttr.ttp || cookies._ttp, 128),
-    ttclid: sanitizeString(rawAttr.ttclid, 256)
+    ttclid: sanitizeString(rawAttr.ttclid, 256),
+    oppref: sanitizeString(rawAttr.oppref || cookies.__oppref, 256),
+    obref: sanitizeString(rawAttr.obref || cookies.__obref, 128)
   };
 
   const fetchImpl = (typeof handler._fetch === 'function') ? handler._fetch : global.fetch;
@@ -378,6 +438,8 @@ async function handler(req, res) {
   const metaPixelId = process.env.META_PIXEL_ID || DEFAULT_META_PIXEL_ID;
   const tiktokToken = process.env.TIKTOK_EVENTS_API_TOKEN || '';
   const tiktokPixelId = process.env.TIKTOK_PIXEL_ID || DEFAULT_TIKTOK_PIXEL_ID;
+  const openaiToken = process.env.OPENAI_CAPI_ACCESS_TOKEN || '';
+  const openaiPixelId = process.env.OPENAI_PIXEL_ID || DEFAULT_OPENAI_PIXEL_ID;
 
   const tasks = [];
 
@@ -418,6 +480,26 @@ async function handler(req, res) {
     tasks.push(Promise.resolve({ platform: 'tiktok', result: { ok: true, status: 0, detail: 'skipped_missing_token' } }));
   }
 
+  if (!mapped.openai) {
+    tasks.push(Promise.resolve({ platform: 'openai', result: { ok: true, status: 0, detail: 'skipped_browser_only_event' } }));
+  } else if (openaiToken) {
+    const oaiBody = buildOpenAIPayload(input, context);
+    const oaiUrl = `${OPENAI_CAPI_ENDPOINT}?pid=${encodeURIComponent(openaiPixelId)}`;
+    tasks.push(
+      postJsonWithTimeout(
+        oaiUrl,
+        {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${openaiToken}`
+        },
+        oaiBody,
+        fetchImpl
+      ).then((r) => ({ platform: 'openai', result: r }))
+    );
+  } else {
+    tasks.push(Promise.resolve({ platform: 'openai', result: { ok: true, status: 0, detail: 'skipped_missing_token' } }));
+  }
+
   const settled = await Promise.all(tasks);
   const allOk = settled.every((item) => item && item.result && item.result.ok);
   const summary = { ok: allOk, event_id: eventId };
@@ -430,5 +512,6 @@ async function handler(req, res) {
 
 handler._buildMetaPayload = buildMetaPayload;
 handler._buildTikTokPayload = buildTikTokPayload;
+handler._buildOpenAIPayload = buildOpenAIPayload;
 
 module.exports = handler;

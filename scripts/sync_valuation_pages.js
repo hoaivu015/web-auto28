@@ -18,7 +18,8 @@ const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const VERSION = '2.8.0';
 const CSS_VERSION = '2.9.1';
-const AI_VALUATION_VERSION = '2.8.4';
+const AI_VALUATION_VERSION = '2.9.5';
+const TRACKING_PIPELINE_VERSION = '2.9.4';
 const DEFAULT_OG_BANNER = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
 const COMPARE_SLUG_MAP = {
   'lux-a': { url: '/so-sanh-lux-a', label: 'So sánh phiên bản Lux A2.0' },
@@ -37,18 +38,20 @@ const MODELS = {
     name: 'VinFast VF 3',
     segment: 'Mini e-SUV đô thị',
     isGas: false,
-    yearRange: '2024–2026',
-    years: ['2026', '2025', '2024'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 3 mở bán 05/2024, bắt đầu bàn giao lô đầu ngày 01/08/2024 và đang tiếp tục sản xuất (đời 2024 – 2026).',
+    yearRange: '2024–2027',
+    years: ['2027', '2026', '2025', '2024'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 3 mở bán 05/2024, bắt đầu bàn giao lô đầu ngày 01/08/2024 và đang tiếp tục sản xuất (đời 2024 – 2027).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 },
-      { label: 'Đời 2024', mult: 0.94 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 },
+      { label: 'Đời 2024', mult: 0.82 }
     ],
     base: { min: 180, max: 210 },
     related: ['vf5', 'fadil', 'vfe34'],
-    answerFirst: 'Auto 28 thu mua xe điện VinFast VF 3 lướt (xe mua pin chính hãng, đời 2024–2026) tại TP.HCM, Bình Dương, Đồng Nai, Long An với mức giá 160 – 210 triệu VNĐ tùy ODO và gói phụ kiện đã lên. Thẩm định tận nhà miễn phí trong 30 phút, giải ngân chuyển khoản 100% ngay khi công chứng.',
+    answerFirst: 'Auto 28 thu mua xe điện VinFast VF 3 lướt (xe mua pin chính hãng, đời 2024–2027) tại TP.HCM, Bình Dương, Đồng Nai, Long An với mức giá 135 – 210 triệu VNĐ tùy đời xe, ODO và gói phụ kiện đã lên. Thẩm định tận nhà miễn phí trong 30 phút, giải ngân chuyển khoản 100% ngay khi công chứng.',
     criteria: [
       'Tình trạng pin LFP (đọc SOH thực tế từ cổng OBD-II/BMS, ưu tiên SOH ≥ 94% cho xe siêu lướt).',
       'Hình thức sở hữu: Xe mua pin có hóa đơn/chứng nhận đầy đủ được cộng thêm biên độ định giá cao và thanh khoản nhanh trong ngày.',
@@ -58,7 +61,7 @@ const MODELS = {
     faqs: [
       {
         q: 'Giá thu mua xe VinFast VF 3 cũ tại Auto 28 hiện nay bao nhiêu?',
-        a: 'Auto 28 thu mua VinFast VF 3 lướt từ 180 – 210 triệu VNĐ cho xe đời 2025–2026 ODO dưới 10.000 km, và điều chỉnh sát thị trường theo ODO thực tế cùng gói phụ kiện đã lắp đặt. Mức giá thu mua luôn cao hơn mặt bằng tự do từ 10 – 15 triệu VNĐ.'
+        a: 'Auto 28 thu mua VinFast VF 3 lướt từ 180 – 210 triệu VNĐ cho xe đời 2027 ODO dưới 10.000 km (đời 2026 từ 169 – 197 triệu VNĐ, đời 2025 từ 158 – 185 triệu VNĐ), điều chỉnh sát thị trường theo ODO thực tế cùng gói phụ kiện đã lắp đặt. Mức giá thu mua luôn cao hơn mặt bằng tự do từ 10 – 15 triệu VNĐ.'
       },
       {
         q: 'Xe VinFast VF 3 đã độ màn hình, ghế da, mâm đúc có được cộng thêm tiền khi bán không?',
@@ -74,19 +77,21 @@ const MODELS = {
     name: 'VinFast VF 5 Plus',
     segment: 'A-SUV điện đô thị',
     isGas: false,
-    yearRange: '2023–2026',
-    years: ['2026', '2025', '2024', '2023'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 5 Plus mở bán 12/2022, bắt đầu bàn giao ngày 21/04/2023 và đang tiếp tục sản xuất (đời 2023 – 2026, song song bản dịch vụ Herio Green từ 2025).',
+    yearRange: '2023–2027',
+    years: ['2027', '2026', '2025', '2024', '2023'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 5 Plus mở bán 12/2022, bắt đầu bàn giao ngày 21/04/2023 và đang tiếp tục sản xuất (đời 2023 – 2027, song song bản dịch vụ Herio Green từ 2025).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 },
-      { label: 'Đời 2024', mult: 0.94 },
-      { label: 'Đời 2023', mult: 0.88 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 },
+      { label: 'Đời 2024', mult: 0.82 },
+      { label: 'Đời 2023', mult: 0.76 }
     ],
     base: { min: 310, max: 370 },
     related: ['vf3', 'vf6', 'vfe34'],
-    answerFirst: 'Auto 28 thu mua xe điện VinFast VF 5 Plus cũ (đời 2023–2026, đủ cả xe mua pin và xe thuê pin, xe gia đình lẫn xe biển vàng) tại TP.HCM và các tỉnh lân cận với khung giá 265 – 370 triệu VNĐ. Cam kết định giá minh bạch trong 2 phút, hỗ trợ sang tên hợp đồng pin và tất toán ngân hàng trong 1 giờ.',
+    answerFirst: 'Auto 28 thu mua xe điện VinFast VF 5 Plus cũ (đời 2023–2027, đủ cả xe mua pin và xe thuê pin, xe gia đình lẫn xe biển vàng) tại TP.HCM và các tỉnh lân cận với khung giá 210 – 370 triệu VNĐ. Cam kết định giá minh bạch trong 2 phút, hỗ trợ sang tên hợp đồng pin và tất toán ngân hàng trong 1 giờ.',
     criteria: [
       'Phân loại rõ xe gia đình (biển trắng, ODO thấp) và xe kinh doanh dịch vụ; xe gia đình giữ gìn kỹ được cộng giá ưu tiên.',
       'Đọc trực tiếp chỉ số sức khỏe pin SOH và độ cân bằng cell pin qua máy chẩn đoán VinFast; xe mua pin được định giá sát khung cao nhất.',
@@ -112,19 +117,21 @@ const MODELS = {
     name: 'VinFast VF 6',
     segment: 'B-SUV gia đình thông minh',
     isGas: false,
-    yearRange: '2023–2026',
-    years: ['2026', '2025', '2024', '2023'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 6 ra mắt 09/2023, bàn giao lô đầu ngày 30/12/2023 (phổ biến rộng từ 2024) và đang tiếp tục sản xuất (đời 2023 – 2026).',
+    yearRange: '2023–2027',
+    years: ['2027', '2026', '2025', '2024', '2023'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 6 ra mắt 09/2023, bàn giao lô đầu ngày 30/12/2023 (phổ biến rộng từ 2024) và đang tiếp tục sản xuất (đời 2023 – 2027).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 },
-      { label: 'Đời 2024', mult: 0.94 },
-      { label: 'Đời 2023', mult: 0.88 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 },
+      { label: 'Đời 2024', mult: 0.82 },
+      { label: 'Đời 2023', mult: 0.76 }
     ],
     base: { min: 490, max: 560 },
     related: ['vf5', 'vf7', 'vfe34'],
-    answerFirst: 'Auto 28 chuyên thu mua VinFast VF 6 lướt (bản Eco & Plus đời 2023–2026) giá cao tận nhà từ 415 – 560 triệu VNĐ tại TP.HCM, Bình Dương, Đồng Nai. Kiểm định pin SOH và gói ADAS tận nơi miễn phí, nhận tiền chuyển khoản 100% trong 30 phút.',
+    answerFirst: 'Auto 28 chuyên thu mua VinFast VF 6 lướt (bản Eco & Plus đời 2023–2027) giá cao tận nhà từ 335 – 560 triệu VNĐ tại TP.HCM, Bình Dương, Đồng Nai. Kiểm định pin SOH và gói ADAS tận nơi miễn phí, nhận tiền chuyển khoản 100% trong 30 phút.',
     criteria: [
       'Phân biệt chính xác phiên bản VF 6 Eco và VF 6 Plus (công suất 201 mã lực, gói trợ lái ADAS, màn hình HUD, cửa sổ trời).',
       'Kiểm tra hoạt động cảm biến radar, camera 360, hệ thống giữ làn ADAS và phiên bản phần mềm (Firmware) mới nhất.',
@@ -137,7 +144,7 @@ const MODELS = {
         a: 'Tùy năm sản xuất và ODO thực tế, VinFast VF 6 Plus thường có giá thu mua cao hơn bản VF 6 Eco từ 50 – 75 triệu VNĐ nhờ trang bị gói ADAS đầy đủ, công suất động cơ lớn hơn và nội thất cao cấp hơn.'
       },
       {
-        q: 'Xe VF 6 đời 2024–2026 chạy dưới 15.000 km có được định giá cao hơn thị trường không?',
+        q: 'Xe VF 6 đời 2025–2027 chạy dưới 15.000 km có được định giá cao hơn thị trường không?',
         a: 'Có. Với các xe VF 6 siêu lướt ODO dưới 15.000 km, sơn zin nguyên bản và pin SOH trên 95%, Auto 28 luôn áp dụng quỹ thu mua ưu tiên cao hơn thị trường tự do từ 10 – 20 triệu VNĐ để bổ sung kho xe tuyển chọn.'
       },
       {
@@ -150,18 +157,20 @@ const MODELS = {
     name: 'VinFast VF 7',
     segment: 'C-SUV thể thao & AWD',
     isGas: false,
-    yearRange: '2024–2026',
-    years: ['2026', '2025', '2024'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 7 ra mắt 11/2023, bắt đầu bàn giao lô xe thương mại đầu tiên cuối tháng 03/2024 và đang tiếp tục sản xuất (đời 2024 – 2026).',
+    yearRange: '2024–2027',
+    years: ['2027', '2026', '2025', '2024'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 7 ra mắt 11/2023, bắt đầu bàn giao lô xe thương mại đầu tiên cuối tháng 03/2024 và đang tiếp tục sản xuất (đời 2024 – 2027).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 },
-      { label: 'Đời 2024', mult: 0.94 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 },
+      { label: 'Đời 2024', mult: 0.82 }
     ],
     base: { min: 540, max: 680 },
     related: ['vf6', 'vf8', 'vf5'],
-    answerFirst: 'Auto 28 thu mua VinFast VF 7 lướt (đời 2024–2026: Eco, Plus AWD, trần kính toàn cảnh và bản giới hạn Hỏa Long Độc Bản) giá cao từ 460 – 680 triệu VNĐ. Thẩm định 176 hạng mục tận nhà tại TP.HCM & miền Nam, giải ngân tức thì ngay khi công chứng.',
+    answerFirst: 'Auto 28 thu mua VinFast VF 7 lướt (đời 2024–2027: Eco, Plus AWD, trần kính toàn cảnh và bản giới hạn Hỏa Long Độc Bản) giá cao từ 400 – 680 triệu VNĐ. Thẩm định 176 hạng mục tận nhà tại TP.HCM & miền Nam, giải ngân tức thì ngay khi công chứng.',
     criteria: [
       'Định giá tách biệt chuẩn xác theo từng phiên bản: VF 7 Eco, VF 7 Plus 2 cầu AWD (349 mã lực), tùy chọn trần kính toàn cảnh và bản Hỏa Long Độc Bản.',
       'Kiểm tra hệ truyền động 2 mô-tơ AWD, cân bằng cell pin cao áp LFP/CATL, hệ thống phanh tái sinh và bộ sạc tích hợp OBC.',
@@ -171,7 +180,7 @@ const MODELS = {
     faqs: [
       {
         q: 'Auto 28 thu mua VinFast VF 7 Plus AWD và bản Hỏa Long Độc Bản giá bao nhiêu?',
-        a: 'Với VinFast VF 7 đời 2024–2026 ODO dưới 10.000 km, khung giá thu mua dự kiến từ 540 – 680 triệu VNĐ tùy phiên bản Eco hay Plus AWD và tùy chọn trần kính. Bản Hỏa Long Độc Bản siêu lướt sẽ được định giá ưu tiên theo độ hiếm.'
+        a: 'Với VinFast VF 7 đời 2027 ODO dưới 10.000 km, khung giá thu mua dự kiến từ 540 – 680 triệu VNĐ (đời 2026 từ 508 – 639 triệu VNĐ, đời 2025 từ 475 – 598 triệu VNĐ) tùy phiên bản Eco hay Plus AWD và tùy chọn trần kính. Bản Hỏa Long Độc Bản siêu lướt sẽ được định giá ưu tiên theo độ hiếm.'
       },
       {
         q: 'Xe VinFast VF 7 mới mua vài tháng, ODO dưới 2.000 km bán lại có bị ép giá không?',
@@ -187,22 +196,24 @@ const MODELS = {
     name: 'VinFast VF 8',
     segment: 'D-SUV 2 cầu AWD cao cấp',
     isGas: false,
-    yearRange: '2022–2026',
-    years: ['2026', '2025', '2024', '2023', '2022'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 8 mở bán 01/2022, bàn giao lô đầu ngày 10/09/2022 và đang tiếp tục sản xuất (đời 2022 – 2026).',
+    yearRange: '2022–2027',
+    years: ['2027', '2026', '2025', '2024', '2023', '2022'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 8 mở bán 01/2022, bàn giao lô đầu ngày 10/09/2022 và đang tiếp tục sản xuất (đời 2022 – 2027).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 },
-      { label: 'Đời 2024', mult: 0.94 },
-      { label: 'Đời 2023', mult: 0.88 },
-      { label: 'Đời 2022', mult: 0.82 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 },
+      { label: 'Đời 2024', mult: 0.82 },
+      { label: 'Đời 2023', mult: 0.76 },
+      { label: 'Đời 2022', mult: 0.70 }
     ],
     base: { min: 510, max: 710 },
     related: ['vf7', 'vf9', 'vfe34'],
-    answerFirst: 'Auto 28 thu mua xe điện VinFast VF 8 lướt (Eco, Plus AWD, VF 8S / VF 8 Lux, cả pin SDI và pin CATL, xe mua pin & xe thuê pin) giá cao từ 420 – 710 triệu VNĐ. Định giá online 2 phút, xem xe tận nhà 0đ, giải ngân 100% trong 30 phút.',
+    answerFirst: 'Auto 28 thu mua xe điện VinFast VF 8 lướt (Eco, Plus AWD, VF 8S / VF 8 Lux đời 2022–2027, cả pin SDI và pin CATL, xe mua pin & xe thuê pin) giá cao từ 320 – 710 triệu VNĐ. Định giá online 2 phút, xem xe tận nhà 0đ, giải ngân 100% trong 30 phút.',
     criteria: [
-      'Xác định rõ đời xe & cấu hình: VF 8 2022–2023 pin SDI/CATL hay VF 8S / VF 8 Lux đời 2024–2026 (cải tiến phuộc, phần mềm và gói nội thất).',
+      'Xác định rõ đời xe & cấu hình: VF 8 2022–2023 pin SDI/CATL hay VF 8S / VF 8 Lux đời 2024–2027 (cải tiến phuộc, phần mềm và gói nội thất).',
       'Đo trực tiếp SOH pin từ hệ thống BMS (pin CATL dung lượng cao & SOH > 92% được định giá ở phân khúc cao nhất).',
       'Kiểm tra hệ thống dẫn động 2 cầu toàn thời gian AWD (349–402 mã lực), giảm xóc cải tiến, thước lái và độ êm khoang cabin.',
       'Kiểm tra tình trạng hợp đồng pin: hỗ trợ xử lý cả xe mua pin lẫn chuyển nhượng hợp đồng xe thuê pin chính chủ trong 24h.'
@@ -217,8 +228,8 @@ const MODELS = {
         a: 'Được. Auto 28 có tệp khách hàng tìm mua VF 8 xe thuê pin rất lớn nên thu mua liên tục cả bản Eco và Plus đời 2022–2023, đồng thời hỗ trợ làm trọn gói thủ tục chuyển nhượng hợp đồng thuê pin với VinFast.'
       },
       {
-        q: 'Khung giá thu mua VinFast VF 8 Lux / VF 8 Plus đời 2024–2026 hiện tại là bao nhiêu?',
-        a: 'Với VF 8 Plus / VF 8 Lux đời 2024–2026 ODO dưới 10.000 km, khung giá thu mua dự kiến đạt 510 – 710 triệu VNĐ tùy phiên bản, hình thức xe mua pin hay xe thuê pin và chất lượng thân vỏ thực tế.'
+        q: 'Khung giá thu mua VinFast VF 8 Lux / VF 8 Plus đời 2025–2027 hiện tại là bao nhiêu?',
+        a: 'Với VF 8 Plus / VF 8 Lux đời 2027 ODO dưới 10.000 km, khung giá thu mua dự kiến đạt 510 – 710 triệu VNĐ (đời 2026 từ 479 – 667 triệu VNĐ, đời 2025 từ 449 – 625 triệu VNĐ) tùy phiên bản, hình thức xe mua pin hay xe thuê pin và chất lượng thân vỏ thực tế.'
       }
     ]
   },
@@ -226,19 +237,21 @@ const MODELS = {
     name: 'VinFast VF 9',
     segment: 'E-SUV Full-size 6/7 chỗ chủ tịch',
     isGas: false,
-    yearRange: '2023–2026',
-    years: ['2026', '2025', '2024', '2023'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 9 mở bán 01/2022, bắt đầu bàn giao lô đầu ngày 27/03/2023 và đang tiếp tục sản xuất (đời 2023 – 2026).',
+    yearRange: '2023–2027',
+    years: ['2027', '2026', '2025', '2024', '2023'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF 9 mở bán 01/2022, bắt đầu bàn giao lô đầu ngày 27/03/2023 và đang tiếp tục sản xuất (đời 2023 – 2027).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 },
-      { label: 'Đời 2024', mult: 0.94 },
-      { label: 'Đời 2023', mult: 0.88 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 },
+      { label: 'Đời 2024', mult: 0.82 },
+      { label: 'Đời 2023', mult: 0.76 }
     ],
     base: { min: 915, max: 1050 },
     related: ['vf8', 'vf7', 'lux-sa'],
-    answerFirst: 'Auto 28 chuyên thu mua VinFast VF 9 lướt (đời 2023–2026: Eco & Plus, cấu hình 7 chỗ hoặc 6 chỗ ghế cơ trưởng Captain, trần kính toàn cảnh, xe mua pin & xe thuê pin) từ 750 triệu – 1,05 tỷ VNĐ. Thẩm định bảo mật tận nhà, chuyển khoản 100% trong 5 phút.',
+    answerFirst: 'Auto 28 chuyên thu mua VinFast VF 9 lướt (đời 2023–2027: Eco & Plus, cấu hình 7 chỗ hoặc 6 chỗ ghế cơ trưởng Captain, trần kính toàn cảnh, xe mua pin & xe thuê pin) từ 625 triệu – 1,05 tỷ VNĐ. Thẩm định bảo mật tận nhà, chuyển khoản 100% trong 5 phút.',
     criteria: [
       'Cấu hình nội thất cao cấp: bản Plus 6 chỗ ghế cơ trưởng Captain (massage, sưởi/làm mát), trần kính toàn cảnh và màn hình giải trí hàng ghế sau luôn có giá thu mua vượt trội.',
       'Kiểm định chuyên sâu gói pin dung lượng lớn 123 kWh (CATL) hoặc 92 kWh (SDI) qua chỉ số SOH BMS và lịch sử bảo dưỡng hãng.',
@@ -267,7 +280,7 @@ const MODELS = {
     yearRange: '2021–2024',
     years: ['2024', '2023', '2022', '2021'],
     defaultYear: '2024',
-    subtitle: 'Áp dụng xe đời 2021 – 2024, ODO dưới 10.000 km',
+    subtitle: 'Áp dụng xe đời 2024, ODO dưới 10.000 km',
     lifecycleNote: 'Vòng đời sản xuất: VinFast VF e34 ra mắt 10/2021, bàn giao lô đầu ngày 25/12/2021; ngừng phân phối bán lẻ tên VF e34 cuối 12/2024 và từ 01/01/2025 đổi tên thành Nerio Green cho mảng dịch vụ (đời VF e34: 2021 – 2024).',
     yearRows: [
       { label: 'Đời 2024', mult: 1.0 },
@@ -275,9 +288,9 @@ const MODELS = {
       { label: 'Đời 2022', mult: 0.88 },
       { label: 'Đời 2021', mult: 0.82 }
     ],
-    base: { min: 220, max: 350 },
+    base: { min: 205, max: 330 },
     related: ['vf5', 'vf6', 'vf8'],
-    answerFirst: 'Auto 28 thu mua xe điện VinFast VF e34 cũ (đời 2021–2024; từ 01/2025 đổi tên thành Nerio Green cho xe dịch vụ, nhận cả xe thuê pin và xe mua pin) với mức giá 180 – 350 triệu VNĐ tại TP.HCM và các tỉnh miền Nam. Hỗ trợ xử lý trọn gói hợp đồng thuê pin VinFast trong 24 giờ, thanh toán 100% tại chỗ.',
+    answerFirst: 'Auto 28 thu mua xe điện VinFast VF e34 cũ (đời 2021–2024; từ 01/2025 đổi tên thành Nerio Green cho xe dịch vụ, nhận cả xe thuê pin và xe mua pin) với mức giá 150 – 330 triệu VNĐ tại TP.HCM và các tỉnh miền Nam. Hỗ trợ xử lý trọn gói hợp đồng thuê pin VinFast trong 24 giờ, thanh toán 100% tại chỗ.',
     criteria: [
       'Đo độ chai pin SOH thực tế từ BMS và kiểm tra lịch sử đổi pin/bảo dưỡng hệ thống cao áp tại xưởng dịch vụ chính hãng VinFast.',
       'Phân biệt rõ xe sử dụng gia đình (ODO dưới 40.000 km) và xe chạy dịch vụ; kiểm tra kỹ tình trạng thước lái, giảm xóc và hệ thống điều hòa.',
@@ -287,7 +300,7 @@ const MODELS = {
     faqs: [
       {
         q: 'Xe VinFast VF e34 đời 2021–2024 đang thuê pin có bán lại được giá tốt không?',
-        a: 'Có. VinFast VF e34 có không gian hàng ghế sau rộng rãi và chi phí vận hành rất thấp nên nhu cầu mua lại tại TP.HCM và các tỉnh rất ổn định. Auto 28 định giá từ 220 – 350 triệu VNĐ tùy ODO, năm sản xuất và hình thức pin.'
+        a: 'Có. VinFast VF e34 có không gian hàng ghế sau rộng rãi và chi phí vận hành rất thấp nên nhu cầu mua lại tại TP.HCM và các tỉnh rất ổn định. Auto 28 định giá từ 205 – 330 triệu VNĐ (mốc chuẩn đời 2024, ODO dưới 10.000 km) và điều chỉnh sát thị trường theo đời xe, ODO và hình thức pin.'
       },
       {
         q: 'Xe VF e34 đang nợ cước thuê pin hoặc chưa chuyển đổi gói cước có bán được không?',
@@ -303,17 +316,19 @@ const MODELS = {
     name: 'VinFast LIMO Green',
     segment: 'MPV 7 chỗ điện chuyên nghiệp',
     isGas: false,
-    yearRange: '2025–2026',
-    years: ['2026', '2025'],
-    defaultYear: '2025',
-    subtitle: 'Áp dụng xe đời 2025 – 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast LIMO Green ra mắt ngày 09/01/2025, bắt đầu bàn giao lô đầu ngày 05/08/2025 và đang tiếp tục sản xuất (đời 2025 – 2026).',
+    yearRange: '2025–2027',
+    years: ['2027', '2026', '2025'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast LIMO Green ra mắt ngày 09/01/2025, bắt đầu bàn giao lô đầu ngày 05/08/2025 và đang tiếp tục sản xuất (đời 2025 – 2027).',
     yearRows: [
-      { label: 'Đời 2025 – 2026', mult: 1.0 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 },
+      { label: 'Đời 2025', mult: 0.88 }
     ],
     base: { min: 450, max: 550 },
     related: ['mpv', 'vf5', 'vf6'],
-    answerFirst: 'Auto 28 chuyên thu mua xe điện 7 chỗ VinFast LIMO Green lướt (đời 2025–2026, xe mua pin chính hãng) với khung giá cao 385 – 550 triệu VNĐ tại TP.HCM và toàn khu vực miền Nam. Thẩm định tận nơi miễn phí, hỗ trợ tất toán ngân hàng và giải ngân trong ngày.',
+    answerFirst: 'Auto 28 chuyên thu mua xe điện 7 chỗ VinFast LIMO Green lướt (đời 2025–2027, xe mua pin chính hãng) với khung giá cao 355 – 550 triệu VNĐ tại TP.HCM và toàn khu vực miền Nam. Thẩm định tận nơi miễn phí, hỗ trợ tất toán ngân hàng và giải ngân trong ngày.',
     criteria: [
       'Xác minh hồ sơ xe mua pin chính hãng, kiểm tra chỉ số SOH pin thực tế qua cổng chẩn đoán BMS và lịch sử sạc nhanh DC.',
       'Đánh giá đúng thực tế ODO và tình trạng nội thất 3 hàng ghế (7 chỗ), hệ thống điều hòa 2 giàn lạnh và cửa gió hàng ghế sau.',
@@ -322,8 +337,8 @@ const MODELS = {
     ],
     faqs: [
       {
-        q: 'Giá thu mua VinFast LIMO Green lướt đời 2025–2026 tại Auto 28 bao nhiêu?',
-        a: 'Với VinFast LIMO Green xe mua pin đời 2025–2026 ODO dưới 10.000 km, khung giá thu mua tại Auto 28 dao động 450 – 550 triệu VNĐ tùy thực tế thân vỏ, lịch sử sạc và gói phụ kiện đã trang bị.'
+        q: 'Giá thu mua VinFast LIMO Green lướt đời 2025–2027 tại Auto 28 bao nhiêu?',
+        a: 'Với VinFast LIMO Green xe mua pin đời 2027 ODO dưới 10.000 km, khung giá thu mua tại Auto 28 dao động 450 – 550 triệu VNĐ (đời 2026 từ 423 – 517 triệu VNĐ, đời 2025 từ 396 – 484 triệu VNĐ) tùy thực tế thân vỏ, lịch sử sạc và gói phụ kiện đã trang bị.'
       },
       {
         q: 'Auto 28 có thu mua VinFast LIMO Green biển vàng chạy dịch vụ không?',
@@ -339,17 +354,18 @@ const MODELS = {
     name: 'VinFast MPV 7',
     segment: 'MPV 7 chỗ điện đa dụng gia đình',
     isGas: false,
-    yearRange: '2026',
-    years: ['2026'],
-    defaultYear: '2026',
-    subtitle: 'Áp dụng xe đời 2026, ODO dưới 10.000 km',
-    lifecycleNote: 'Vòng đời sản xuất: VinFast VF MPV 7 chính thức ra mắt ngày 20/01/2026, bắt đầu bàn giao tháng 02/2026 và đang tiếp tục sản xuất (chỉ có đời 2026).',
+    yearRange: '2026–2027',
+    years: ['2027', '2026'],
+    defaultYear: '2027',
+    subtitle: 'Áp dụng xe đời 2027, ODO dưới 10.000 km',
+    lifecycleNote: 'Vòng đời sản xuất: VinFast VF MPV 7 chính thức ra mắt ngày 20/01/2026, bắt đầu bàn giao tháng 02/2026 và đang tiếp tục sản xuất (đời 2026 – 2027).',
     yearRows: [
-      { label: 'Đời 2026', mult: 1.0 }
+      { label: 'Đời 2027', mult: 1.0 },
+      { label: 'Đời 2026', mult: 0.94 }
     ],
     base: { min: 460, max: 550 },
     related: ['limo', 'vf6', 'vf7'],
-    answerFirst: 'Auto 28 thu mua xe điện 7 chỗ VinFast MPV 7 lướt (đời 2026, xe mua pin chính hãng) với khung giá 390 – 550 triệu VNĐ tại TP.HCM, Bình Dương, Đồng Nai, Long An. Kiểm định 176 hạng mục tận nơi miễn phí, nhận đủ 100% tiền trong 30 phút.',
+    answerFirst: 'Auto 28 thu mua xe điện 7 chỗ VinFast MPV 7 lướt (đời 2026–2027, xe mua pin chính hãng) với khung giá 390 – 550 triệu VNĐ tại TP.HCM, Bình Dương, Đồng Nai, Long An. Kiểm định 176 hạng mục tận nơi miễn phí, nhận đủ 100% tiền trong 30 phút.',
     criteria: [
       'Đọc dung lượng pin thực tế (SOH) qua hệ thống BMS chính hãng và kiểm tra chứng từ xe mua pin đầy đủ.',
       'Kiểm tra vận hành toàn bộ 3 hàng ghế, hệ thống làm mát khoang hành khách, màn hình trung tâm và cảm biến an toàn.',
@@ -359,7 +375,7 @@ const MODELS = {
     faqs: [
       {
         q: 'Khung giá thu mua VinFast MPV 7 lướt tại Auto 28 hiện nay như thế nào?',
-        a: 'VinFast MPV 7 đời 2026 xe mua pin ODO dưới 10.000 km được Auto 28 định giá thu mua trong khoảng 460 – 550 triệu VNĐ, tùy tình trạng thân vỏ, nội thất và phụ kiện đi kèm.'
+        a: 'VinFast MPV 7 đời 2027 xe mua pin ODO dưới 10.000 km được Auto 28 định giá thu mua trong khoảng 460 – 550 triệu VNĐ (đời 2026 từ 432 – 517 triệu VNĐ), tùy tình trạng thân vỏ, nội thất và phụ kiện đi kèm.'
       },
       {
         q: 'Bán xe VinFast MPV 7 có cần giữ lại biển số định danh không?',
@@ -378,7 +394,7 @@ const MODELS = {
     yearRange: '2019–2022',
     years: ['2022', '2021', '2020', '2019'],
     defaultYear: '2022',
-    subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km',
+    subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km',
     lifecycleNote: 'Vòng đời sản xuất: VinFast Lux A2.0 ra mắt 10/2018, bắt đầu bàn giao ngày 28/07/2019 và ngừng sản xuất tháng 07–08/2022 cùng toàn bộ dải xe xăng VinFast (đời 2019 – 2022).',
     yearRows: [
       { label: 'Đời 2022', mult: 1.0 },
@@ -417,7 +433,7 @@ const MODELS = {
     yearRange: '2019–2022',
     years: ['2022', '2021', '2020', '2019'],
     defaultYear: '2022',
-    subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km',
+    subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km',
     lifecycleNote: 'Vòng đời sản xuất: VinFast Lux SA2.0 ra mắt 10/2018, bắt đầu bàn giao ngày 28/07/2019 và ngừng sản xuất tháng 07–08/2022 cùng toàn bộ dải xe xăng VinFast (đời 2019 – 2022).',
     yearRows: [
       { label: 'Đời 2022', mult: 1.0 },
@@ -456,7 +472,7 @@ const MODELS = {
     yearRange: '2019–2022',
     years: ['2022', '2021', '2020', '2019'],
     defaultYear: '2022',
-    subtitle: 'Áp dụng xe đời 2019 – 2022, ODO dưới 10.000 km',
+    subtitle: 'Áp dụng xe đời 2022, ODO dưới 10.000 km',
     lifecycleNote: 'Vòng đời sản xuất: VinFast Fadil ra mắt 11/2018, bắt đầu bàn giao ngày 17/06/2019 và ngừng sản xuất tháng 07–08/2022 cùng toàn bộ dải xe xăng VinFast (đời 2019 – 2022).',
     yearRows: [
       { label: 'Đời 2022', mult: 1.0 },
@@ -500,6 +516,26 @@ function formatPriceRange(minEst, maxEst) {
   return `${minEst} – ${maxEst} Triệu`;
 }
 
+function formatBadgePriceRange(minEst, maxEst) {
+  if (minEst >= 1000) {
+    return `${(minEst / 1000).toFixed(2).replace('.', ',')} – ${(maxEst / 1000).toFixed(2).replace('.', ',')} Tỷ VNĐ`;
+  }
+  if (maxEst >= 1000) {
+    return `${minEst} Triệu – ${(maxEst / 1000).toFixed(2).replace('.', ',')} Tỷ VNĐ`;
+  }
+  return `${minEst} – ${maxEst} Triệu VNĐ`;
+}
+
+function formatHeroSubPriceRange(minEst, maxEst) {
+  if (minEst >= 1000) {
+    return `${(minEst / 1000).toFixed(2).replace('.', ',')} – ${(maxEst / 1000).toFixed(2).replace('.', ',')} tỷ VNĐ`;
+  }
+  if (maxEst >= 1000) {
+    return `${minEst} triệu – ${(maxEst / 1000).toFixed(2).replace('.', ',')} tỷ VNĐ`;
+  }
+  return `${minEst} – ${maxEst} triệu VNĐ`;
+}
+
 function formatOgImage(url) {
   if (!url || url.includes('og-banner')) return DEFAULT_OG_BANNER;
   if (url.includes('cloudinary.com') && url.includes('/upload/')) {
@@ -527,7 +563,7 @@ function buildValuationHubSectionHtml() {
     <section id="valuation-model-hub" class="reveal" style="max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem;">
         <div style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid #E1E9F6; border-radius: 28px; padding: 2rem 1.75rem; box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.08);">
             <div style="text-align: center; max-width: 48rem; margin: 0 auto 1.75rem;">
-                <span class="hero__badge" style="background: rgba(37,99,235,0.08); color: #2563EB; border: 1px solid rgba(37,99,235,0.18);">BẢNG GIÁ THU MUA CHUYÊN BIỆT 2026</span>
+                <span class="hero__badge" style="background: rgba(37,99,235,0.08); color: #2563EB; border: 1px solid rgba(37,99,235,0.18);">BẢNG GIÁ THU MUA CHUYÊN BIỆT 2027</span>
                 <h2 style="font-family: var(--font-display); font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.5rem;">Định Giá Thu Mua Chi Tiết Theo 12 Dòng Xe VinFast</h2>
                 <p style="font-size: 0.95rem; color: #1E293B; line-height: 1.6;">Chọn đúng dòng xe của bạn để xem bảng khung giá thu mua theo từng năm sản xuất, mốc ODO thực tế và tiêu chí thẩm định riêng tại Auto 28.</p>
             </div>
@@ -569,7 +605,7 @@ function buildModelGuideSectionHtml(slug, m) {
     <section id="model-valuation-guide" class="reveal" style="max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem;">
         <div style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid #E1E9F6; border-radius: 28px; padding: 2rem 1.75rem; box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.08);">
             <span class="hero__badge" style="background: rgba(37,99,235,0.08); color: #2563EB; border: 1px solid rgba(37,99,235,0.18);">CHUYÊN MỤC ĐỊNH GIÁ ${m.name.toUpperCase()}</span>
-            <h2 style="font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.75rem;">Bảng Khung Giá Thu Mua ${m.name} Theo Đời Xe &amp; ODO (2026)</h2>
+            <h2 style="font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; color: #020B14; letter-spacing: -0.03em; margin: 0.65rem 0 0.75rem;">Bảng Khung Giá Thu Mua ${m.name} Theo Đời Xe &amp; ODO (2027)</h2>
             <p style="font-size: 0.96rem; color: #1E293B; line-height: 1.65; margin-bottom: 1.5rem;">${m.answerFirst}</p>
 
             <div style="overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 18px; margin-bottom: 0.85rem; background: #FFFFFF;">
@@ -681,6 +717,30 @@ const PIXEL_LOADER_SNIPPET = `    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CW
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -761,11 +821,17 @@ function syncFile(fileName, slug) {
     `$1\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">`
   );
 
-  // 2. Add Web Manifest link if missing
+  // 2. Add Web Manifest link & OpenAI dns-prefetch if missing
   if (!html.includes('rel="manifest"')) {
     html = html.replace(
       /(<link\s+rel="apple-touch-icon"[^>]*>)/i,
       `$1\n    <link rel="manifest" href="./manifest.json">`
+    );
+  }
+  if (!html.includes('href="https://bzrcdn.openai.com"')) {
+    html = html.replace(
+      /(<link\s+rel="dns-prefetch"\s+href="https:\/\/analytics\.tiktok\.com">)/i,
+      `$1\n    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">`
     );
   }
 
@@ -825,24 +891,34 @@ function syncFile(fileName, slug) {
     `\n\n${section1b}\n$1`
   );
 
-  // 7. On the 12 model valuation pages, sync static year dropdown, badge subtitle, targeted copy & verbatim FAQs
+  // 7. Sync static year dropdown, badge price/subtitle (all 13 pages, hub defaults to VF 8) + model-specific hero copy & verbatim FAQs
+  const activeHeroModel = model || MODELS['vf8'];
+  const yearOptionsHtml = activeHeroModel.years.map(y =>
+    `                                    <option value="${y}"${y === activeHeroModel.defaultYear ? ' selected' : ''}>${y}</option>`
+  ).join('\n');
+  html = html.replace(
+    /(<select\s+id="year"\s+name="year">)[\s\S]*?(<\/select>)/i,
+    `$1\n${yearOptionsHtml}\n                                $2`
+  );
+  html = html.replace(
+    /(<div\s+class="ai-price-range"\s+id="ai-price-range-val">)[^<]*(<\/div>)/i,
+    `$1${formatBadgePriceRange(activeHeroModel.base.min, activeHeroModel.base.max)}$2`
+  );
+  html = html.replace(
+    /(<div\s+class="ai-badge-footer"\s+id="ai-price-subtitle">)[^<]*(<\/div>)/i,
+    `$1${activeHeroModel.subtitle}$2`
+  );
+
   if (model) {
-    const yearOptionsHtml = model.years.map(y =>
-      `                                    <option value="${y}"${y === model.defaultYear ? ' selected' : ''}>${y}</option>`
-    ).join('\n');
     html = html.replace(
-      /(<select\s+id="year"\s+name="year">)[\s\S]*?(<\/select>)/i,
-      `$1\n${yearOptionsHtml}\n                                $2`
-    );
-    html = html.replace(
-      /(<div\s+class="ai-badge-footer"\s+id="ai-price-subtitle">)[^<]*(<\/div>)/i,
-      `$1${model.subtitle}$2`
+      /(Biên độ thu mua dự kiến\s+)[^.]+(\.)/i,
+      `$1${formatHeroSubPriceRange(model.base.min, model.base.max)}$2`
     );
     if (slug === 'limo') {
-      html = html.replace(/VinFast LIMO Green lướt đời 2025(?!–2026)/g, 'VinFast LIMO Green lướt đời 2025–2026');
+      html = html.replace(/VinFast LIMO Green lướt đời 2025(?:–2026)?(?!–2027)/g, 'VinFast LIMO Green lướt đời 2025–2027');
     }
     if (slug === 'vf6') {
-      html = html.replace(/\(Eco & Plus đời 2024–2025\)/g, '(Eco & Plus đời 2023–2026)');
+      html = html.replace(/\(Eco & Plus đời 202[34]–202[56]\)/g, '(Eco & Plus đời 2023–2027)');
     }
     html = html.replace(
       /[ \t]*<section id="faq" class="faq">[\s\S]*?<\/section>/i,
@@ -876,6 +952,7 @@ function syncFile(fileName, slug) {
   html = html.replace(/\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `?v=${VERSION}`);
   html = html.replace(/(\.\/style\.css)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${CSS_VERSION}`);
   html = html.replace(/(\.\/modules\/ai-valuation\.js)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${AI_VALUATION_VERSION}`);
+  html = html.replace(/(\.\/modules\/tracking-pipeline\.js)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${TRACKING_PIPELINE_VERSION}`);
 
   // Clean up excessive blank lines around removed tags
   html = html.replace(/\n{3,}/g, '\n\n');

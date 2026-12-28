@@ -21,7 +21,7 @@ graph TD
         LA["Landing Page Audit (Form, DataLayer, GEO/SEO AI, CWV)"]
         VA["Visual & WCAG 2.2 Audit (Headless Screenshots & Contrast)"]
         SA["AI Code & Spacing Audit (4px/8px Grid, Zero Ghost Spacing)"]
-        TPX["Tracking Pixel Sync (Google Ads, Meta CAPI, GA4, TikTok)"]
+        TPX["Tracking Pixel Sync (GTM, Meta CAPI, TikTok, ChatGPT Ads oaiq)"]
         RF["Refactor Codebase & Safe Splitting Engine"]
     end
 
@@ -67,8 +67,8 @@ graph TD
 ### 3. 📐 `ai-code-spacing-audit` (Chuẩn hóa Spacing & Giao diện)
 * **Mục tiêu**: Triệt tiêu các lỗi Spacing số lẻ (chỉ dùng bội số 4px/8px), loại bỏ khoảng trống ma (Ghost Spacing), tình trạng lồng thẻ thừa (`div-itis`) và lộ API keys.
 
-### 4. 🎯 `tracking-pixel-sync` (Đồng bộ Pixel, CAPI, Tag Gateway & Consent Mode v2 — 2026)
-* **Mục tiêu**: Đảm bảo GTM (`GTM-PPKRWBPC` quản lý tập trung GA4 & Google Ads, 0 `gtag.js` rời, 0 Double GTM), Meta Dataset/Pixel (`537471081061777`, CẤM gọi trùng `fbq('init')`, CAPI + Dataset Quality API) và TikTok Pixel (`D802OM3C77UEKU3Q3HPG`, Events API 2.0 + `contents`) đồng bộ trên cả **29 trang HTML công khai**; chuẩn hóa **Google Tag Gateway (First-Party Mode)**, **Consent Mode v2**, và **Ma trận băm SHA-256 SĐT đa nền tảng** (`+84` cho Google/TikTok vs `84` cho Meta).
+### 4. 🎯 `tracking-pixel-sync` (Đồng bộ Pixel, CAPI, Tag Gateway, Consent Mode v2 & ChatGPT Ads — 2026)
+* **Mục tiêu**: Đảm bảo GTM (`GTM-PPKRWBPC` quản lý tập trung GA4 & Google Ads, 0 `gtag.js` rời, 0 Double GTM), Meta Dataset/Pixel (`537471081061777`, CẤM gọi trùng `fbq('init')`, CAPI + Dataset Quality API), TikTok Pixel (`D802OM3C77UEKU3Q3HPG`, Events API 2.0 + `contents`) và chuẩn tích hợp **OpenAI / ChatGPT Ads Measurement Pixel (`oaiq` — `bzrcdn.openai.com/sdk/oaiq.min.js`) + CAPI (`bzr.openai.com/v1/events`)** (tắt `debug: true`, gọi tường minh `page_viewed`, bắt buộc Data Shape `type`, VND zero-decimal `amount`, `oppref`/`__oppref`/`__obref`, dedup 48h, tách GA4 Organic `utm_source=chatgpt.com` vs Paid Ads) đồng bộ trên cả **38 trang HTML công khai**; chuẩn hóa **Google Tag Gateway (First-Party Mode)**, **Consent Mode v2**, và **Ma trận băm SHA-256 SĐT đa nền tảng** (`+84` cho Google/TikTok vs `84` cho Meta & OpenAI CAPI).
 
 ### 5. ⚡ `cro-ab-testing-engine` (Thử nghiệm Biến thể & CRO)
 * **Mục tiêu**: Thiết lập và quản lý các thử nghiệm biến thể A/B/n (Hero Banner, tiêu đề, màu nút CTA, layout Form), ngăn ngừa nhấp nháy giao diện (Flicker-Free) và đồng bộ sự kiện `ab_test_exposure` tới DataLayer.
@@ -131,6 +131,6 @@ graph TD
 > **Vận hành tự động & Tối ưu Token**: Bộ 22 Skills này đã được tích hợp trực tiếp vào tệp quy tắc [`.agents/AGENTS.md`](file:///Users/phanvu/Desktop/lading-page/.agents/AGENTS.md) theo kiến trúc Modular v3.0 và hệ thống lưu trữ bộ nhớ `.agents/scratch/`.
 
 > [!NOTE]
-> **Cập nhật lần cuối**: 2026-12-07 — Nâng cấp toàn diện kiến thức **SEO, Schema.org 2026, GEO/AEO & Tracking Pixel/CAPI 2026** (Google khai tử Vehicle Listing giữa 2025 & FAQ Rich Results 07/05/2026, Google AI Overviews/AI Mode, 3-tier AI Crawlers, `llms.txt`, IndexNow, CWV LoAF/Speculation Rules, Chrome 3P Cookie reversal, Google Tag Gateway First-Party Mode, Consent Mode v2, Ma trận SHA-256 SĐT `+84` vs `84`, Meta Dataset Quality API & anti-double-`fbq('init')`, TikTok Events API 2.0) đồng bộ thực tế Auto 28 v2.7.2.
+> **Cập nhật lần cuối**: 2026-12-28 — Bổ sung đặc tả **OpenAI / ChatGPT Ads Measurement Pixel (`oaiq`) + Conversions API (`bzr.openai.com/v1/events`) + GA4 AI Referral/Paid Attribution** chuẩn cuối 2026 (kiểm chứng tam giác từ tài liệu OpenAI, Stape GTM/sGTM, Reddit & cộng đồng Analytics) vào `tracking-pixel-sync` (v2.1), `attribution_tracking_architect` (v3.1), `agent_weights.json`, `landing-page-audit` và cập nhật mốc **38 trang HTML công khai** đồng bộ codebase v2.9.3.
 
 

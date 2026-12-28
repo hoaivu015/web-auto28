@@ -39,6 +39,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="style" href="./style.css?v=2.9.1">
 
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
@@ -365,6 +366,30 @@
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -444,7 +469,7 @@
             </nav>
 
             <div>
-                <span class="compare-hero-badge">⚖️ TRUNG TÂM SO SÁNH XE VINFAST LƯỚT 2026</span>
+                <span class="compare-hero-badge">⚖️ TRUNG TÂM SO SÁNH XE VINFAST LƯỚT 2027</span>
             </div>
             <h1>So Sánh Các Phiên Bản <span class="text-gradient">Xe VinFast Lướt</span>:<br>Chọn Đúng Bản, Đúng Ngân Sách</h1>
 
@@ -482,27 +507,27 @@
                     <span class="compare-related-sub">Tiêu chuẩn vs Nâng cao vs Cao cấp · Tiết kiệm 35% – 45% so với giá lăn bánh ban đầu</span>
                 </a>
                 <a href="/so-sanh-vf6" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2023 – 2026 · 🟢 7 xe sẵn kho</span>
+                    <span class="compare-related-tag">Đời 2023 – 2027 · 🟢 7 xe sẵn kho</span>
                     <span class="compare-related-title">So Sánh VinFast VF 6</span>
                     <span class="compare-related-sub">VF 6 Eco vs VF 6 Plus · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
                 <a href="/so-sanh-vf7" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2024 – 2026 · 🟢 7 xe sẵn kho</span>
+                    <span class="compare-related-tag">Đời 2024 – 2027 · 🟢 7 xe sẵn kho</span>
                     <span class="compare-related-title">So Sánh VinFast VF 7</span>
                     <span class="compare-related-sub">VF 7 Eco vs VF 7 Plus vs Hỏa Long · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
                 <a href="/so-sanh-vf8" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2022 – 2026 · 🟢 1 xe sẵn kho</span>
+                    <span class="compare-related-tag">Đời 2022 – 2027 · 🟢 1 xe sẵn kho</span>
                     <span class="compare-related-title">So Sánh VinFast VF 8</span>
                     <span class="compare-related-sub">VF 8 Eco vs VF 8 Plus · Tiết kiệm 20% – 30% so với giá lăn bánh xe mới</span>
                 </a>
                 <a href="/so-sanh-vf9" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2023 – 2026 · 🔎 Nhận đặt tìm 48h</span>
+                    <span class="compare-related-tag">Đời 2023 – 2027 · 🔎 Nhận đặt tìm 48h</span>
                     <span class="compare-related-title">So Sánh VinFast VF 9</span>
                     <span class="compare-related-sub">VF 9 Eco vs VF 9 Plus · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
                 <a href="/so-sanh-limo-mpv7" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2025 – 2026 · 🟢 6 xe sẵn kho</span>
+                    <span class="compare-related-tag">Đời 2025 – 2027 · 🟢 6 xe sẵn kho</span>
                     <span class="compare-related-title">So Sánh VinFast LIMO Green vs MPV 7</span>
                     <span class="compare-related-sub">LIMO Green vs MPV 7 · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
@@ -767,7 +792,7 @@
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
     <script src="./trims_data.js?v=2.9.0" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/trim-compare.js?v=2.9.0" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>

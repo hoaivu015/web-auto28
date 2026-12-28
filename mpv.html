@@ -40,6 +40,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="script" href="./cars_data.js?v=e95c35d0">
     <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.4">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
@@ -307,7 +308,7 @@
           "name": "Mua Bán VinFast MPV 7 Cũ Lướt Tháng 12/2026 | Auto 28",
           "description": "Mua bán VinFast MPV 7 cũ lướt uy tín tháng 12/2026 tại Auto 28 TP.HCM. Đặt tìm xe trong 48h, tiết kiệm 15% – 25%, bao test 176 hạng mục.",
           "inLanguage": "vi",
-          "dateModified": "2026-12-19",
+          "dateModified": "2026-12-28",
           "isPartOf": {
                     "@id": "https://www.auto28.com.vn/#website"
           },
@@ -396,6 +397,30 @@
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -481,7 +506,7 @@
                     Mua Bán VinFast MPV 7 Cũ Tháng 12/2026 – <br><span class="text-gradient">Nhận Đặt Tìm Xe Mua Pin Trong 48h.</span>
                 </h1>
             <p id="hero-direct-answer" class="hero__sub" style="text-align: center; max-width: 48rem; margin-bottom: 1rem; font-size: 16px; line-height: 1.6;">
-                    Cập nhật tháng 12/2026 (19/12/2026): Xe VinFast MPV 7 cũ lướt (đời 2026) tại Auto 28 vừa bàn giao hết trong đợt gần nhất. Showroom tiếp nhận xe mới mỗi ngày tại TP.HCM, Bình Dương, Đồng Nai và nhận đặt tìm đúng phiên bản trong 48h — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe 24h.
+                    Cập nhật tháng 12/2026 (28/12/2026): Xe VinFast MPV 7 cũ lướt (đời 2026–2027) tại Auto 28 vừa bàn giao hết trong đợt gần nhất. Showroom tiếp nhận xe mới mỗi ngày tại TP.HCM, Bình Dương, Đồng Nai và nhận đặt tìm đúng phiên bản trong 48h — tiết kiệm 15% – 25% so với giá lăn bánh xe mới. Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe 24h.
                 </p>
             <div class="hero__trust-badge" style="margin-bottom: 0.5rem;">
                 Đã bàn giao 1.245+ xe VinFast trên toàn quốc
@@ -606,9 +631,9 @@
     <section id="product-grid-section" class="product-grid-section">
         <div class="section-header reveal">
             <h2 id="grid-section-title">Kho Xe VinFast MPV 7 Cũ Lướt Tháng 12/2026</h2>
-            <p id="grid-section-desc">Vòng đời 2026 • Nhận đặt tìm đúng phiên bản & màu sắc trong 48h • MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.</p>
+            <p id="grid-section-desc">Vòng đời 2026–2027 • Nhận đặt tìm đúng phiên bản & màu sắc trong 48h • MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.</p>
             <div class="inventory-status-bar" style="display: inline-flex; align-items: center; gap: 0.75rem; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 0.75rem;">
-                <span class="inventory-timestamp"><i class="fas fa-clock" style="color: var(--color-accent-blue); margin-right: 0.35rem;"></i>Kho xe &amp; bảng giá cập nhật: <time id="live-inventory-date" datetime="2026-12-19" data-ssr-date="19/12/2026" data-month-year="12/2026" style="color: var(--color-text-primary); font-weight: 800;">19/12/2026</time></span>
+                <span class="inventory-timestamp"><i class="fas fa-clock" style="color: var(--color-accent-blue); margin-right: 0.35rem;"></i>Kho xe &amp; bảng giá cập nhật: <time id="live-inventory-date" datetime="2026-12-28" data-ssr-date="28/12/2026" data-month-year="12/2026" style="color: var(--color-text-primary); font-weight: 800;">28/12/2026</time></span>
                 <span style="color: rgba(255,255,255,0.2);">•</span>
                 <span class="inventory-badge-live" style="color: #10B981; font-weight: 600;">🟢 Sẵn sàng giao dịch</span>
             </div>
@@ -1372,10 +1397,10 @@
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
     <script src="./cars_data.js?v=e95c35d0" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
-    <script src="./modules/car-filter.js?v=2.9.3" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.9.5" defer></script>
+    <script src="./modules/car-filter.js?v=2.9.5" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/car-modal.js?v=2.8.4" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>

@@ -1,7 +1,7 @@
 {
   "version": "3.1",
   "protocol": "IEEE P3172 Weighted Consensus + DNA Guard",
-  "last_updated": "2026-11-07",
+  "last_updated": "2026-12-28",
   "standard": "Auto 28 Multi-Agent Protocol v3.1 (13 Agents Unified)",
   "decision_log_path": ".agents/scratch/decisions.jsonl",
   "reference": ".agents/orchestrator_protocol.md",
@@ -147,6 +147,10 @@
       "veto_triggers": [
         "missing_event_id_deduplication",
         "unhashed_pii_violation",
+        "wrong_platform_phone_hash_format",
+        "double_fbq_init_detected",
+        "wrong_openai_payload_shape",
+        "openai_debug_mode_in_production",
         "emq_score_below_8_5",
         "broken_lead_webhook",
         "forbidden_360_tracking_detected"
@@ -154,9 +158,15 @@
       "dna_guardian": false,
       "authority_domains": [
         "server_side_tracking",
+        "google_tag_gateway",
+        "consent_mode_v2",
         "meta_capi",
+        "meta_dataset_quality_api",
         "ga4_server_protocol",
-        "tiktok_events_api",
+        "tiktok_events_api_2",
+        "openai_chatgpt_ads_pixel",
+        "openai_capi",
+        "ai_referral_attribution",
         "google_ads_enhanced_conversions",
         "datalayer_taxonomy",
         "event_deduplication",

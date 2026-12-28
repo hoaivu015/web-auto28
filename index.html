@@ -40,6 +40,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="script" href="./cars_data.js?v=e95c35d0">
     <link rel="preload" as="script" href="./modules/car-modal.js?v=2.8.4">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
@@ -301,7 +302,7 @@
           "name": "Mua Bán Xe VinFast Cũ Lướt Tháng 12/2026 | Auto 28",
           "description": "Mua bán xe VinFast cũ lướt tháng 12/2026 tại Auto 28 TP.HCM: sẵn 47 xe (9 dòng, ODO từ 181 km), bao test 176 hạng mục.",
           "inLanguage": "vi",
-          "dateModified": "2026-12-19",
+          "dateModified": "2026-12-28",
           "isPartOf": {
                     "@id": "https://www.auto28.com.vn/#website"
           },
@@ -665,6 +666,30 @@
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -750,7 +775,7 @@
                     Mua Bán Xe VinFast Cũ Lướt Tháng 12/2026 – <br><span class="text-gradient">Sẵn 47 Xe Tuyển Chọn, Bao Test Hãng 176 Hạng Mục.</span>
                 </h1>
             <p id="hero-direct-answer" class="hero__sub" style="text-align: center; max-width: 48rem; margin-bottom: 1rem; font-size: 16px; line-height: 1.6;">
-                    Cập nhật tháng 12/2026 (19/12/2026): Auto 28 sẵn 47 xe VinFast cũ lướt chính hãng thuộc 9 dòng xe (Lux A2.0 (11), VF 7 (7), VF 6 (7), LIMO Green (6), VF 5 Plus (6)...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 80% và đổi trả 7 ngày.
+                    Cập nhật tháng 12/2026 (28/12/2026): Auto 28 sẵn 47 xe VinFast cũ lướt chính hãng thuộc 9 dòng xe (Lux A2.0 (11), VF 7 (7), VF 6 (7), LIMO Green (6), VF 5 Plus (6)...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 80% và đổi trả 7 ngày.
                 </p>
             <div class="hero__trust-badge" style="margin-bottom: 0.5rem;">
                 Đã bàn giao 1.245+ xe VinFast trên toàn quốc
@@ -875,9 +900,9 @@
     <section id="product-grid-section" class="product-grid-section">
         <div class="section-header reveal">
             <h2 id="grid-section-title">Kho Xe VinFast Cũ Lướt Tháng 12/2026 (47 Xe)</h2>
-            <p id="grid-section-desc">Cập nhật 19/12/2026: sẵn 47 xe thuộc 9 dòng VinFast • ODO từ 181 km • Bao test hãng 176 hạng mục, hỗ trợ sang tên.</p>
+            <p id="grid-section-desc">Cập nhật 28/12/2026: sẵn 47 xe thuộc 9 dòng VinFast • ODO từ 181 km • Bao test hãng 176 hạng mục, hỗ trợ sang tên.</p>
             <div class="inventory-status-bar" style="display: inline-flex; align-items: center; gap: 0.75rem; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 0.75rem;">
-                <span class="inventory-timestamp"><i class="fas fa-clock" style="color: var(--color-accent-blue); margin-right: 0.35rem;"></i>Kho xe &amp; bảng giá cập nhật: <time id="live-inventory-date" datetime="2026-12-19" data-ssr-date="19/12/2026" data-month-year="12/2026" style="color: var(--color-text-primary); font-weight: 800;">19/12/2026</time></span>
+                <span class="inventory-timestamp"><i class="fas fa-clock" style="color: var(--color-accent-blue); margin-right: 0.35rem;"></i>Kho xe &amp; bảng giá cập nhật: <time id="live-inventory-date" datetime="2026-12-28" data-ssr-date="28/12/2026" data-month-year="12/2026" style="color: var(--color-text-primary); font-weight: 800;">28/12/2026</time></span>
                 <span style="color: rgba(255,255,255,0.2);">•</span>
                 <span class="inventory-badge-live" style="color: #10B981; font-weight: 600;">🟢 Sẵn sàng giao dịch</span>
             </div>
@@ -3005,10 +3030,10 @@
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
     <script src="./cars_data.js?v=e95c35d0" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
-    <script src="./modules/car-filter.js?v=2.9.3" defer></script>
+    <script src="./modules/ai-valuation.js?v=2.9.5" defer></script>
+    <script src="./modules/car-filter.js?v=2.9.5" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/car-modal.js?v=2.8.4" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>

@@ -39,6 +39,7 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="style" href="./style.css?v=2.9.1">
 
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
@@ -250,8 +251,8 @@
       "headline": "So Sánh VinFast VF 9 Eco & Plus (6 Chỗ / 7 Chỗ)",
       "description": "So sánh VinFast VF 9 Eco và Plus (6 chỗ Captain vs 7 chỗ): massage ghế, màn sau 8 inch, điều hòa 3 vùng, pin 92 vs 123 kWh & mua VF 9 lướt.",
       "image": "https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg",
-      "datePublished": "2026-12-14",
-      "dateModified": "2026-12-14",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
       "author": {
         "@id": "https://www.auto28.com.vn/#autodealer"
       },
@@ -331,6 +332,30 @@
                 ttq.load('D802OM3C77UEKU3Q3HPG');
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
+
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
 
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
@@ -413,7 +438,7 @@
             </nav>
 
             <div>
-                <span class="compare-hero-badge">⚖️ E-SUV Điện Full-Size 6–7 Chỗ · Bảo hành 10 năm · Đời 2023 – 2026</span>
+                <span class="compare-hero-badge">⚖️ E-SUV Điện Full-Size 6–7 Chỗ · Bảo hành 10 năm · Đời 2023 – 2027</span>
             </div>
             <h1>So Sánh <span class="text-gradient">VinFast VF 9 Eco &amp; Plus</span>:<br>Chọn 7 Chỗ Hay 6 Chỗ Captain?</h1>
 
@@ -566,7 +591,7 @@
                     <div class="mobile-spec-rows" id="mobile-spec-rows"></div>
                 </div>
 
-                <p class="compare-spec-footnote">ℹ️ Thông số tiêu chuẩn VinFast VF 9 đời 2023–2026. Pin tiêu chuẩn 92 kWh (SDI) hoặc pin dung lượng lớn 123 kWh (CATL, quãng đường tới ~602–626 km WLTP) tùy lô sản xuất.</p>
+                <p class="compare-spec-footnote">ℹ️ Thông số tiêu chuẩn VinFast VF 9 đời 2023–2027. Pin tiêu chuẩn 92 kWh (SDI) hoặc pin dung lượng lớn 123 kWh (CATL, quãng đường tới ~602–626 km WLTP) tùy lô sản xuất.</p>
             </div>
         </section>
 
@@ -641,7 +666,7 @@
             </div>
             <div class="compare-related-grid">
                 <a href="/so-sanh-vf8" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2022 – 2026</span>
+                    <span class="compare-related-tag">Đời 2022 – 2027</span>
                     <span class="compare-related-title">So Sánh VinFast VF 8</span>
                     <span class="compare-related-sub">D-SUV Điện 2 Cầu AWD · Bảo hành 10 năm · Tiết kiệm 20% – 30% so với giá lăn bánh xe mới</span>
                 </a>
@@ -651,7 +676,7 @@
                     <span class="compare-related-sub">SUV 7 chỗ hạng E · Động cơ xăng 2.0L Turbo · Tiết kiệm 50% – 60% so với giá lăn bánh ban đầu</span>
                 </a>
                 <a href="/so-sanh-limo-mpv7" class="compare-related-card">
-                    <span class="compare-related-tag">Đời 2025 – 2026</span>
+                    <span class="compare-related-tag">Đời 2025 – 2027</span>
                     <span class="compare-related-title">So Sánh VinFast LIMO Green vs MPV 7</span>
                     <span class="compare-related-sub">MPV Điện 7 Chỗ Thế Hệ Mới · Xe mua pin · Tiết kiệm 15% – 25% so với giá lăn bánh xe mới</span>
                 </a>
@@ -906,7 +931,7 @@
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
     <script src="./cars_data.js?v=e95c35d0" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=2.9.4" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/car-modal.js?v=2.8.4" defer></script>
     <script src="./modules/trim-compare.js?v=2.9.0" defer></script>

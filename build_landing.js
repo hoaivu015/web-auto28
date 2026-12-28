@@ -2,8 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const CAR_FILTER_VERSION = '2.9.3';
+const CAR_FILTER_VERSION = '2.9.5';
 const CAR_MODAL_VERSION = '2.8.4';
+const AI_VALUATION_VERSION = '2.9.5';
+const TRACKING_PIPELINE_VERSION = '2.9.4';
 
 function getCarsDataHash() {
   try {
@@ -123,7 +125,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 3',
     titlePrefix: 'Mua Bán VinFast VF 3 Cũ Lướt',
     isElectric: true,
-    lifecycleYears: '2024–2026',
+    lifecycleYears: '2024–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -137,7 +139,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 5 Plus',
     titlePrefix: 'Mua Bán VinFast VF 5 Plus Cũ',
     isElectric: true,
-    lifecycleYears: '2023–2026',
+    lifecycleYears: '2023–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -151,7 +153,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 6',
     titlePrefix: 'Mua Bán VinFast VF 6 Cũ Lướt',
     isElectric: true,
-    lifecycleYears: '2023–2026',
+    lifecycleYears: '2023–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -165,7 +167,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 7',
     titlePrefix: 'Mua Bán VinFast VF 7 Cũ Lướt',
     isElectric: true,
-    lifecycleYears: '2024–2026',
+    lifecycleYears: '2024–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -179,7 +181,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 8',
     titlePrefix: 'Mua Bán VinFast VF 8 Cũ Lướt',
     isElectric: true,
-    lifecycleYears: '2022–2026',
+    lifecycleYears: '2022–2027',
     warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
     savingPct: '20% – 30%',
     savingBase: 'giá lăn bánh xe mới',
@@ -193,7 +195,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast VF 9',
     titlePrefix: 'Mua Bán VinFast VF 9 Cũ Lướt',
     isElectric: true,
-    lifecycleYears: '2023–2026',
+    lifecycleYears: '2023–2027',
     warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -221,7 +223,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast LIMO Green',
     titlePrefix: 'Mua Bán VinFast LIMO Green Cũ',
     isElectric: true,
-    lifecycleYears: '2025–2026',
+    lifecycleYears: '2025–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -235,7 +237,7 @@ const SEO_ROUTES_CONFIG = {
     modelName: 'VinFast MPV 7',
     titlePrefix: 'Mua Bán VinFast MPV 7 Cũ Lướt',
     isElectric: true,
-    lifecycleYears: '2026',
+    lifecycleYears: '2026–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
     savingPct: '15% – 25%',
     savingBase: 'giá lăn bánh xe mới',
@@ -775,6 +777,7 @@ ${ogImageDimensionsMeta}
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://connect.facebook.net">
     <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+    <link rel="dns-prefetch" href="https://bzrcdn.openai.com">
     <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
     <link rel="preload" as="script" href="./modules/car-modal.js?v=${CAR_MODAL_VERSION}">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
@@ -1079,6 +1082,30 @@ ${inventoryItemListJson}
                 ttq.page({ event_id: window.__auto28_pv_id });
             }(window, document, 'ttq');
 
+            // OpenAI / ChatGPT Ads Measurement Pixel (Official SDK Standard — Production: debug disabled)
+            !function (w, d, s, u) {
+                if (w.oaiq) return;
+                var q = function () { q.q.push(arguments); };
+                q.q = [];
+                w.oaiq = q;
+                var j = d.createElement(s);
+                j.async = true;
+                j.src = u;
+                var f = d.getElementsByTagName(s)[0];
+                f.parentNode.insertBefore(j, f);
+            }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+            oaiq('init', { pixelId: 'K4dFYDnpJkUwqmoPvid4Hj' });
+            oaiq('measure', 'page_viewed', {
+                type: 'contents',
+                contents: [{
+                    id: (window.location && window.location.pathname) ? window.location.pathname : '/',
+                    name: document.title || 'Auto 28',
+                    content_type: 'page'
+                }]
+            }, {
+                event_id: window.__auto28_pv_id
+            });
+
             if (typeof window.__auto28_onPixelsLoaded === 'function') {
                 window.__auto28_onPixelsLoaded();
             }
@@ -1140,9 +1167,9 @@ ${inventoryItemListJson}
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
     <script src="./cars_data.js?v=${carsDataHash}" defer></script>
-    <script src="./modules/tracking-pipeline.js?v=2.8.0" defer></script>
+    <script src="./modules/tracking-pipeline.js?v=${TRACKING_PIPELINE_VERSION}" defer></script>
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
-    <script src="./modules/ai-valuation.js?v=2.8.4" defer></script>
+    <script src="./modules/ai-valuation.js?v=${AI_VALUATION_VERSION}" defer></script>
     <script src="./modules/car-filter.js?v=${CAR_FILTER_VERSION}" defer></script>
     <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
     <script src="./modules/car-modal.js?v=${CAR_MODAL_VERSION}" defer></script>
