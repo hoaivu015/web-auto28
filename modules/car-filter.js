@@ -53,7 +53,7 @@
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
             savingPct: '15% – 25%',
             savingBase: 'giá lăn bánh xe mới',
-            heroSubAccent: 'Xe Mua Pin Chính Hãng, Giao Ngay TP.HCM.',
+            heroSubAccent: 'Mua Pin Chính Hãng, Giao Ngay TP.HCM.',
             heroZeroAccent: 'Đặt Tìm Xe Mua Pin Trong 48h.',
             commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và giao xe tận nhà 24h.',
             h2BaseDesc: 'Mini e-SUV đô thị siêu lướt, xe mua pin chính hãng, bao test hãng 176 hạng mục.'
@@ -144,7 +144,7 @@
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
             savingPct: '15% – 25%',
             savingBase: 'giá lăn bánh xe mới',
-            heroSubAccent: 'Xe Mua Pin Chính Hãng, Sẵn Giao Ngay.',
+            heroSubAccent: 'Mua Pin Chính Hãng, Sẵn Giao Ngay.',
             heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
             commitLine: 'Xe mua pin chính hãng, bao test hãng 176 hạng mục, hỗ trợ vay trả góp 70% và hỗ trợ sang tên.',
             h2BaseDesc: 'MPV điện 7 chỗ xe mua pin chính hãng, hồ sơ pháp lý đầy đủ, hỗ trợ sang tên.'
