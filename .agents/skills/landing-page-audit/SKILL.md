@@ -3,9 +3,9 @@ name: landing-page-audit
 description: Phân tích, đánh giá, kiểm thử và chấm điểm chất lượng kỹ thuật Landing Page theo Tiêu chuẩn Công nghiệp Quốc tế 2027. Bao gồm Core Web Vitals (LCP, INP/LoAF, CLS, Speculation Rules, Soft Navigations), Hybrid Conversion Tracking (DataLayer, Meta CAPI, TikTok EAPI, OpenAI oaiq), Google SEO & GEO 2027 (AI Overviews, AI Mode, MUVERA/Query Fan-Out, Googlebot 2MB Cap), WCAG 2.2 Accessibility và Mobile UX 8pt Grid Spacing System. Use when analyzing landing page code, assessing HTML/CSS/JS form structure, checking SEO elements, validating analytics event tracking, or when user mentions auditing landing pages.
 ---
 
-# Landing Page Audit Skill (International Standard 2026)
+# Landing Page Audit Skill (International Standard 2027)
 
-Kỹ năng này giúp AI phân tích mã nguồn thực tế của Landing Page, phát hiện lỗi cấu trúc và chấm điểm dựa trên bộ tiêu chuẩn công nghiệp quốc tế mới nhất 2026.
+Kỹ năng này giúp AI phân tích mã nguồn thực tế của Landing Page, phát hiện lỗi cấu trúc và chấm điểm dựa trên bộ tiêu chuẩn công nghiệp quốc tế mới nhất 2027 (CWV, Hybrid Tracking/OCT, Google SEO & GEO 2027, Automotive CRO 2027 & WCAG 2.2).
 
 ## Quick Start
 
@@ -29,19 +29,19 @@ AI Agent thực hiện quy trình phân tích Landing Page theo 5 bước tiêu 
 *   [ ] **Cache Busting Parity**: Mọi thay đổi CSS/JS đã tăng phiên bản `?v=X.Y.Z` đồng bộ trong `package.json`, `sw.js`, `build_landing.js` và các trang tĩnh (vì `vercel.json` cache `.css`/`.js` dạng `immutable`, HTML `max-age=0, must-revalidate`).
 *   [ ] Đối chiếu với các quy tắc kiểm thử chi tiết trong [REFERENCE.md](REFERENCE.md).
 
-### Bước 2: Kiểm tra Hiệu năng & Core Web Vitals 2026 (CWV Field Data, LoAF & Speculation Rules)
+### Bước 2: Kiểm tra Hiệu năng & Core Web Vitals 2027 (CWV Field Data, LoAF & Speculation Rules)
 *   [ ] **LCP ≤ 2.5s (target < 2.0s)** trên CrUX 75th Percentile (cả Mobile & Desktop): Tải ảnh Hero nhanh, hỗ trợ `fetchpriority="high"`, định dạng WebP/AVIF (< 250KB) và `loading="lazy"` cho ảnh Below the fold.
 *   [ ] **INP ≤ 200ms (target < 150ms)**: Phản hồi tương tác tức thì, dùng **Long Animation Frames (LoAF) API** để soi tác vụ > 50ms và cô lập 3rd-party pixels qua `requestIdleCallback`.
 *   [ ] **CLS ≤ 0.1 (target < 0.05)**: Bố cục ổn định tuyệt đối, dùng `width`/`height` hoặc `aspect-ratio` cho tất cả media.
 *   [ ] **Resource Hints & Speculation Rules**: Khai báo `<link rel="preconnect">`, `dns-prefetch`, và cân nhắc **Speculation Rules API** (`prefetch`) thay `rel="prefetch"` cũ cho chuyển trang gần tức thời.
 
-### Bước 3: Đánh giá Đo lường Chuyển đổi, Pixel 2026 & Signal Recovery (Hybrid Conversion Tracking)
+### Bước 3: Đánh giá Đo lường Chuyển đổi, Pixel 2027, OCT & Signal Recovery (Hybrid Conversion Tracking)
 *   [ ] **38-Page Pixel Hygiene**: Đủ đúng 1 GTM (`GTM-PPKRWBPC` quản lý tập trung GA4 + Google Ads, 0 `gtag.js` rời, 0 Double GTM), 1 Meta Dataset/Pixel (`537471081061777`), 1 TikTok Pixel (`D802OM3C77UEKU3Q3HPG` đủ `ttq.load()` + kiểm tra `typeof window.ttq.track === 'function'`), 0 trùng `loadThirdPartyPixels()` (loại trừ `auto28-studio.html` & `404.html`).
 *   [ ] **DataLayer, Zero Plaintext PII & Cross-Platform Phone Hashing**: Xác minh `window.dataLayer.push()` chỉ bắn khi gửi thành công với `value` kiểu **Number** và **KHÔNG chứa PII plaintext**. Kiểm tra tách đúng chuẩn SHA-256: **Google Ads Enhanced Conversions & TikTok** băm E.164 **CÓ `+`** (`+84...`), còn **Meta Pixel/CAPI & OpenAI/ChatGPT Ads CAPI** băm digits-only **KHÔNG `+`** (`84...`).
 *   [ ] **Meta CAPI / Deduplication & Anti-Double-Init**: Xác minh `event_id` (`eventID` browser / `event_id` CAPI) đồng bộ trong cửa sổ 48h; CẤM gọi `fbq('init', id, userData)` 2 lần trên 1 trang (dùng Automatic Advanced Matching + CAPI server-side với `phone_meta_sha256`); kiểm tra lộ trình **Google Tag Gateway (First-Party Mode)** & **Consent Mode v2** (4 tín hiệu).
 *   [ ] **TikTok Events API 2.0 Parity**: Kiểm tra `contents` array (`content_id`, `content_type`, `quantity`, `price`), `event_id` (48h dedup + 5p merge), `ttclid` và `_ttp`.
 *   [ ] **OpenAI / ChatGPT Ads Pixel (`oaiq`) & CAPI (khi bật)**: Tắt `debug: true` trên production, gọi tường minh `oaiq("measure", "page_viewed", ...)` sau `init`, đủ `type` (`contents`/`customer_action` — không dùng `custom` cho mục tiêu oCPC), `amount` VND giữ nguyên số nguyên (không nhân 100), bảo toàn `?oppref=` / `__oppref` / `__obref` qua redirect, dedup 48h `event_id` ↔ CAPI `id` (`bzr.openai.com/v1/events`), phân tách UTM Paid Ads vs Organic `utm_source=chatgpt.com` trong GA4.
-*   [ ] **Anti-Spam & User Feedback**: Vô hiệu hóa nút gửi (`submitBtn.disabled = true`) tránh Click Spamming và phản hồi trạng thái `:user-valid` / `:user-invalid`.
+*   [ ] **Anti-Spam, Strategic Friction, OCT & Clarity Hygiene**: Vô hiệu hóa nút gửi (`submitBtn.disabled = true`) tránh Click Spamming, phản hồi `:user-valid` / `:user-invalid`, bảo toàn Click IDs phục vụ Offline Conversion Tracking (OCT), tách kênh GA4 AI Referrals; nếu cài Microsoft Clarity phải nạp non-blocking sau FCP và mask PII input.
 
 ### Bước 4: Phân tích Tối ưu hóa SEO AI (Google SEO & GEO 2027 — AI Overviews, AI Mode, ChatGPT, Perplexity, Copilot)
 *   [ ] **Machine Readability, MUVERA & Query Fan-Out**: Nội dung cốt lõi hiển thị trực tiếp trên HTML tĩnh / SSR (< 250 KB, tránh Googlebot 2MB cap); Google AI Overviews & AI Mode dùng Core Ranking Systems + MUVERA/Query Fan-Out từ chỉ mục `Googlebot`.
@@ -56,6 +56,7 @@ AI Agent thực hiện quy trình phân tích Landing Page theo 5 bước tiêu 
 *   [ ] Đảm bảo độ tương phản màu sắc WCAG Level AA (tỷ lệ tương phản >= 4.5:1).
 *   [ ] **Visual Viewport Boundary & Reflow (WCAG 2.2 SC 1.4.10)**: Kiểm tra trực quan không bị che khuất/cắt cụt Form CTA (Button & Inputs) ở màn hình di động dọc (Mobile Viewport Clipping).
 *   [ ] **Non-Overlapping Element Placement**: Đảm bảo các nút điều khiển (Close Button `X`, Navigation Arrows) không bị chèn đè lên vùng hình ảnh/nội dung sản phẩm gây xung đột thị giác.
+*   [ ] **Automotive CRO 2027 Hygiene**: Không dùng Dark Patterns (countdown giả, voucher ảo, xe `SOLD` Phantom Inventory); kiểm tra **Filter Data Parity** (CẤM lọc giá số học khi xe có `data-price="0"`); đảm bảo AI Traffic Deep-Page Continuity, Objection-Snapping Microcopy ngay sát CTA, nút Zalo nạp sẵn ngữ cảnh xe, thông điệp kỳ vọng `< 5 phút` sau gửi form, chính sách vay **70%**, thuật ngữ **"Xe mua pin"/"Xe thuê pin"** và minh bạch chỉ số pin SoH trên xe điện lướt.
 
 ## Tiêu Chí Chấm Điểm & Đánh Giá (Scoring Integrity)
 *   **Nguyên tắc thành thật & Khắt khe**: Đánh giá dựa 100% trên bằng chứng thực tế từ mã nguồn và script kiểm thử tự động. Tuyệt đối không nâng điểm ảo, không bỏ qua các lỗi tiềm ẩn.

@@ -41,7 +41,7 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 2. **Cam Kết Pin Xe Điện**: Cam kết dung lượng pin thực tế (SOH > 90%), hỗ trợ thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ hoặc bàn giao xe mua pin đầy đủ chứng từ.
 3. **Bảo Vệ Đổi Trả 7 Ngày**: Trải nghiệm lái thử 7 ngày, hoàn tiền 100% nếu phát hiện sai cam kết chất lượng ban đầu.
 4. **Hỗ Trợ Tài Chính**: Hỗ trợ vay trả góp ngân hàng đến 70% giá trị xe lướt (tối đa 5 năm / 60 tháng), duyệt hồ sơ nhanh trong 24 giờ.
-5. **Thu Mua & Định Giá AI Tận Nhà**: Định giá xe nhanh trong 2 phút bằng thuật toán dữ liệu thị trường, giải ngân tất toán ngân hàng trong ngày.
+5. **Thu Mua, Giá Mua Lại & Thu Cũ Đổi Mới (Trade-in) Tận Nhà**: Định giá bán xe VinFast cũ nhanh trong 2 phút, bảng giá mua lại minh bạch 12 dòng xe cao hơn thị trường 10 – 20 triệu VNĐ, hỗ trợ tất toán ngân hàng trong 1 giờ và thu cũ đổi mới nhận xe trong ngày.
 
 ## Bảng So Sánh Quyền Lợi: Mua Xe Tại Auto 28 vs Thị Trường Ngoài
 - **Kiểm định**: Auto 28 bao test 176 hạng mục chính hãng VinFast | Ngoài: Chỉ nhìn mắt thường.
@@ -64,19 +64,19 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 - Xe Điện VinFast VF 9 Lướt: https://www.auto28.com.vn/vf9
 - Xe Điện VinFast LIMO Green Lướt: https://www.auto28.com.vn/limo
 - Xe Điện VinFast MPV 7 Lướt: https://www.auto28.com.vn/mpv
-- Định Giá & Bán Xe (Tổng Hợp): https://www.auto28.com.vn/dinh-gia-ban-xe
-- Định Giá Thu Mua VF 3: https://www.auto28.com.vn/dinh-gia-vf3
-- Định Giá Thu Mua VF 5 Plus: https://www.auto28.com.vn/dinh-gia-vf5
-- Định Giá Thu Mua VF 6: https://www.auto28.com.vn/dinh-gia-vf6
-- Định Giá Thu Mua VF 7: https://www.auto28.com.vn/dinh-gia-vf7
-- Định Giá Thu Mua VF e34: https://www.auto28.com.vn/dinh-gia-vfe34
-- Định Giá Thu Mua VF 8: https://www.auto28.com.vn/dinh-gia-vf8
-- Định Giá Thu Mua VF 9: https://www.auto28.com.vn/dinh-gia-vf9
-- Định Giá Thu Mua LIMO Green: https://www.auto28.com.vn/dinh-gia-limo
-- Định Giá Thu Mua MPV 7: https://www.auto28.com.vn/dinh-gia-mpv
-- Định Giá Thu Mua Lux A2.0: https://www.auto28.com.vn/dinh-gia-lux-a
-- Định Giá Thu Mua Lux SA2.0: https://www.auto28.com.vn/dinh-gia-lux-sa
-- Định Giá Thu Mua Fadil: https://www.auto28.com.vn/dinh-gia-fadil
+- Định Giá & Bán Xe VinFast Cũ / Giá Mua Lại (Tổng Hợp): https://www.auto28.com.vn/dinh-gia-ban-xe
+- Bán & Định Giá VinFast VF 3 Cũ: https://www.auto28.com.vn/dinh-gia-vf3
+- Bán & Định Giá VinFast VF 5 Plus Cũ: https://www.auto28.com.vn/dinh-gia-vf5
+- Bán & Định Giá VinFast VF 6 Cũ: https://www.auto28.com.vn/dinh-gia-vf6
+- Bán & Định Giá VinFast VF 7 Cũ: https://www.auto28.com.vn/dinh-gia-vf7
+- Bán & Định Giá VinFast VF e34 Cũ: https://www.auto28.com.vn/dinh-gia-vfe34
+- Bán & Định Giá VinFast VF 8 Cũ: https://www.auto28.com.vn/dinh-gia-vf8
+- Bán & Định Giá VinFast VF 9 Cũ: https://www.auto28.com.vn/dinh-gia-vf9
+- Bán & Định Giá VinFast LIMO Green Cũ: https://www.auto28.com.vn/dinh-gia-limo
+- Bán & Định Giá VinFast MPV 7 (MPV7) Cũ: https://www.auto28.com.vn/dinh-gia-mpv
+- Bán & Định Giá VinFast Lux A2.0 Cũ: https://www.auto28.com.vn/dinh-gia-lux-a
+- Bán & Định Giá VinFast Lux SA2.0 Cũ: https://www.auto28.com.vn/dinh-gia-lux-sa
+- Bán & Định Giá VinFast Fadil Cũ: https://www.auto28.com.vn/dinh-gia-fadil
 - Dự Toán Trả Góp Ngân Hàng: https://www.auto28.com.vn/tinh-tra-gop
 - Trung Tâm So Sánh Phiên Bản Xe VinFast: https://www.auto28.com.vn/so-sanh-xe
 - So Sánh Phiên Bản Lux A2.0 (Base / Plus / Premium): https://www.auto28.com.vn/so-sanh-lux-a

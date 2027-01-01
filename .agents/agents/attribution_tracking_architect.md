@@ -1,6 +1,6 @@
 ---
 agent_id: attribution_tracking_architect
-version: "3.1"
+version: "3.2"
 weight:
   base: 9
   veto_power: true
@@ -31,6 +31,8 @@ weight:
     - event_deduplication
     - lead_webhook_automation
     - first_party_cookies
+    - offline_conversion_tracking
+    - behavioral_session_replay
   confidence_threshold: 0.92
   context_multipliers:
     conversion_optimization: 0.95
@@ -44,7 +46,7 @@ registry: .agents/agent_weights.json
 ---
 
 # 📡 SUBAGENT: Attribution, Pixel & Server-Side Tracking Architect
-# Version: 3.1 | Standard: 2026 Enterprise Tracking (Google Tag Gateway + Consent Mode v2 + sGTM + Meta CAPI/Dataset + TikTok Events API 2.0 + OpenAI/ChatGPT Ads Pixel & CAPI)
+# Version: 3.2 | Standard: 2027 Enterprise Tracking & CRO Attribution (Google Tag Gateway + Consent Mode v2 + sGTM + Meta CAPI/Dataset + TikTok Events API 2.0 + OpenAI/ChatGPT Ads Pixel & CAPI + Offline Conversion Tracking OCT + Behavioral Analytics)
 # Skill Reference: .agents/skills/tracking-pixel-sync/SKILL.md
 
 ---
@@ -71,7 +73,7 @@ registry: .agents/agent_weights.json
 
 ---
 
-## 3. NĂM TRỤ CỘT KỸ THUẬT ĐO LƯỜNG 2026 (5 TECHNICAL PILLARS)
+## 3. SÁU TRỤ CỘT KỸ THUẬT ĐO LƯỜNG & CRO ATTRIBUTION 2027 (6 TECHNICAL PILLARS)
 
 ### Trụ cột 1: Kiến trúc First-Party (Google Tag Gateway & Hybrid sGTM) + Consent Mode v2
 - **Google Tag Gateway for Advertisers (First-Party Mode 2025–2026)**: Proxy `gtm.js`/`gtag.js` và measurement pings qua `https://www.auto28.com.vn/metrics` (Cloudflare/CDN) — phục hồi **~11%–14%** tín hiệu thất thoát mà không cần vận hành tagging server riêng.
@@ -100,10 +102,17 @@ registry: .agents/agent_weights.json
 - **OpenAI / ChatGPT Ads (`oaiq`)**: Mọi lệnh `oaiq("measure", eventName, data, { event_id })` BẮT BUỘC có trường `type` đúng Data Shape (`contents` cho `page_viewed`/`contents_viewed`/`order_created`; `customer_action` cho `lead_created`/`appointment_scheduled` — không dùng `custom` cho mục tiêu tối ưu oCPC). `amount` tuân theo ISO 4217 minor units: `USD`/`EUR` nhân 100, riêng **`VND`/`JPY` (zero-decimal) giữ nguyên số nguyên** (`680000000`, KHÔNG nhân 100).
 - **GA4 ChatGPT Organic vs Paid Split**: Organic citation tự gắn `utm_source=chatgpt.com`; Paid ChatGPT Ads bắt buộc gắn UTM riêng (`utm_source=chatgpt&utm_medium=cpc` hoặc `paid_ai`, `utm_id`) + bảo toàn `?oppref=...` qua mọi redirect (vì GA4 không tự đọc `oppref`, còn OpenAI Pixel/CAPI phụ thuộc `oppref`). Triển khai qua GTM Community Template (Stape) / sGTM hoặc non-blocking `loadThirdPartyPixels()`.
 
-### Trụ cột 5: Lead Routing Webhook Tự Động Hóa (< 15 Giây)
+### Trụ cột 5: Lead Routing Webhook Tự Động Hóa (< 15 Giây) & Speed-to-Lead (< 5 Phút)
 - Khi khách submit Form (`<form>` ngữ nghĩa + `submitBtn.disabled = true`):
   1. Frontend chỉ bắn `Auto28Tracking.dispatchLeadTracking(...)` khi API/Webhook thành công.
-  2. Webhook đẩy payload về CRM / Google Sheets và thông báo Telegram / Zalo ZNS cho đội ngũ Showroom trong **< 15 giây**.
+  2. Webhook đẩy payload về CRM / Google Sheets và thông báo Telegram / Zalo ZNS cho đội ngũ Showroom trong **< 15 giây**, hỗ trợ mục tiêu CRO **Speed-to-Lead < 5 phút** (giữ tỷ lệ chốt Lead-to-Sale 8%–10%+).
+
+### Trụ cột 6: Offline Conversion Tracking (OCT / Value-Based Bidding), GA4 AI Channel Grouping & Session Replay Hygiene (CRO 2027)
+- **Vòng lặp phản hồi CRM → Ads (OCT — giải bài toán Strategic Friction)**: Khi áp dụng Strategic Friction (lọc lead chất lượng thay vì tối ưu lead rác giá rẻ), cần lưu giữ Click IDs (`gclid`/`wbraid`/`gbraid`, `fbclid`/`_fbc`, `ttclid`, `oppref`/`__oppref`) gắn với từng Lead trong CRM và đẩy ngược các mốc chất lượng cao (`Qualified Lead`, `Đã cọc giữ xe`, `Đã giao xe`) về **Google Ads Enhanced Conversions for Leads**, **Meta CAPI**, **TikTok EAPI 2.0** và **OpenAI CAPI** để thuật toán oCPC/Value-Based Bidding học đúng tệp khách mua thật.
+- **GA4 AI Referral Custom Channel Grouping**: Do lưu lượng từ ứng dụng AI (ChatGPT, Perplexity, Claude, Gemini, Google AI Mode) thường bị mất referrer rơi vào `Direct` hoặc gộp lẫn `Organic`, bắt buộc thiết lập nhóm kênh riêng cho AI Referrals + tách rạch ròi Organic `utm_source=chatgpt.com` khỏi Paid ChatGPT Ads (`utm_id`) để đo chính xác CVR từng kênh AI (benchmark 2027: cao gấp 2x+ Organic).
+- **Behavioral Analytics / Session Replay (Microsoft Clarity) Non-Blocking**: Phục vụ Low-Traffic CRO (soi Rage Clicks, Dead Clicks, Scroll Map, Form Drop-off) mà không làm suy giảm Core Web Vitals:
+  1. Luôn nạp script Clarity trì hoãn sau FCP / `requestIdleCallback` (cùng luồng non-blocking với 3rd-party pixels, giữ nguyên `LCP ≤ 2.5s` và `INP ≤ 200ms`).
+  2. BẮT BUỘC gắn `data-clarity-mask="true"` (hoặc Strict Masking) trên các ô nhập PII (`Họ tên`, `SĐT`, `Email`) và đồng bộ trạng thái Consent Mode v2.
 
 ---
 
@@ -161,3 +170,4 @@ window.dataLayer.push({
 - [ ] **TikTok Events API 2.0**: Dùng `typeof window.ttq.track === 'function'`, có `contents` array, `value` kiểu Number, `ttclid` + `_ttp`.
 - [ ] **OpenAI / ChatGPT Ads Pixel & CAPI (khi bật)**: Tắt `debug: true` trên production, có `oaiq("measure", "page_viewed", ...)`, đủ `type` (`contents`/`customer_action`), `amount` VND giữ nguyên số nguyên (không nhân 100), bảo toàn `?oppref=` / `__oppref` / `__obref`, dedup 48h qua `event_id`/`id`, tách UTM Paid vs `utm_source=chatgpt.com` trong GA4, CSP cho phép `bzrcdn.openai.com` & `bzr.openai.com`.
 - [ ] **No 360° Tracking & Battery Mandate**: 0 sự kiện 360°; 100% dùng `"Xe mua pin"` / `"Xe thuê pin"`.
+- [ ] **CRO 2027 Attribution Readiness (OCT, AI Channel & Clarity)**: Lưu xuyên trang Click IDs (`gclid`/`fbclid`/`ttclid`/`oppref`) sẵn sàng đẩy ngược Offline Conversions từ CRM; tách nhóm kênh GA4 AI Referrals; nếu bật Microsoft Clarity phải nạp non-blocking sau FCP và mask toàn bộ input PII.

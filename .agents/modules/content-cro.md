@@ -38,25 +38,29 @@
 
 ---
 
-## §10. CRO RULES — CONVERSION RATE OPTIMIZATION
+## §10. CRO RULES — CONVERSION RATE OPTIMIZATION (CHUẨN 2027)
 
-### Single-Objective Rule
-- 1 landing page = 1 mục tiêu = 1 primary CTA
-- KHÔNG thêm navigation links, mega-menu, footer links
-- KHÔNG thêm social media icons (phân tâm = giảm CVR)
-- Mỗi section phải dẫn về 1 hành động: điền form / gọi hotline
+> Tham chiếu đầy đủ 6 trụ cột CRO Ô tô & Xe điện lướt 2027 tại [automotive_cro_architect.md](file:///Users/phanvu/Desktop/lading-page/.agents/agents/automotive_cro_architect.md) và quy trình thử nghiệm tại [cro-ab-testing-engine/SKILL.md](file:///Users/phanvu/Desktop/lading-page/.agents/skills/cro-ab-testing-engine/SKILL.md).
 
-### Form Design (Cứng)
-- Tối đa **3 fields**: Họ tên + Số điện thoại + (optional) Ghi chú
-- KHÔNG thêm field khi chưa có A/B test chứng minh cần thiết
-- `submitBtn.disabled = true` trước fetch → chống double-submit
-- Form phải visible above-the-fold trên mobile 375px
-- Placeholder: `"Nhập số điện thoại (VD: 0901 234 567)"`
+### Phân Tách Kiến Trúc Trang (Paid Squeeze Page vs. SEO/AI Showroom Hub)
+- **Paid Squeeze Page (trang chạy quảng cáo đơn mục tiêu)**: Giữ Single-Objective tối đa — lược bỏ mega-menu, link thoát trang và biểu tượng mạng xã hội gây phân tâm; 1 trang = 1 ưu đãi thực + 1 hành động chính.
+- **SEO & AI Showroom Hub (38 trang công khai Auto 28)**: Duy trì thanh điều hướng Capsule Nav gọn 6 mục (`Kho xe · So sánh xe · Tính trả góp · Thu mua xe · Pháp lý · Cẩm nang`) và liên kết ngữ cảnh nội bộ để phục vụ SEO/GEO & **AI Traffic Deep-Page Continuity**, nhưng mọi section vẫn dẫn về các phễu chuyển đổi rõ ràng (Xem chi tiết xe → Modal Form/Zalo ngữ cảnh, Hotline Call Guard, Tính trả góp 70%, Định giá thu mua).
 
-### Message Match
-- Headline phải phản ánh nguồn traffic (Ad copy → Page headline)
-- Ví dụ: Ad *"Xe VinFast lướt giá tốt"* → H1 *"Xe VinFast Lướt — Giá Tốt Nhất TP.HCM"*
-- KHÔNG dùng headline chung chung: "Chào mừng đến Auto 28"
+### Hero Layout, Form Design & Strategic Friction (2027)
+- **Không nhồi form dài ngay Above-the-Fold trên trang Showroom/Inventory**: Dùng Hero gọn (H1 khớp nguồn traffic/AI + Proof + Bộ lọc chính xác + CTA) dẫn vào **Contextual Modal Form** đúng chiếc xe khách quan tâm. Khi Modal mở trên mobile `375px`, input chính và nút CTA phải hiển thị rõ ràng, không bị cắt khuất.
+- **Form tối giản + Ma sát chiến lược (Strategic Friction)**:
+  - Tối đa **2–3 ô nhập tay** (Họ tên + SĐT + optional Ghi chú); mọi thông tin phân loại (Dòng xe, Đời xe, Trả thẳng / Vay 70%) dùng **nút chọn / dropdown không autofill** hoặc **Multi-step Progressive Form 2 bước** để lọc lead rác cho Google PMax / Meta Advantage+ / ChatGPT Ads oCPC.
+  - `submitBtn.disabled = true` trước fetch → chống double-submit; bật `autocomplete="name"/"tel"` và `type="tel"`.
+  - Placeholder SĐT chuẩn: `"Nhập số điện thoại (VD: 0901 234 567)"`.
+  - **Speed-to-Lead Post-Submit**: Màn hình sau gửi form phải chốt kỳ vọng rõ (*"Tư vấn viên Auto 28 sẽ nhắn Zalo / gọi lại trong 5 phút"*).
+- **Zalo ngữ cảnh & Rào chắn Mobile**: Nút Zalo theo xe truyền sẵn `?text=...` tên xe/đời/ODO/loại pin. **CẤM TUYỆT ĐỐI Mobile Sticky Bar (`sticky_footer_mobile.html`)** và **CẤM ảnh 360°**.
+
+### Message Match, AI Traffic, Minh Bạch Giá & Used EV SoH
+- **Message Match & AI Traffic Continuity**: Headline `<h1>` và khối mở đầu 50–150 từ khớp chặt ad copy và ngữ cảnh trích dẫn AI (ChatGPT/Perplexity/Google AI Mode) — bỏ lời chào sáo rỗng (*"Chào mừng đến Auto 28"*), đưa thẳng tồn kho thực, mức tiết kiệm `%`, kiểm định 176 hạng mục.
+- **Filter Data Parity & Minh bạch giá**: CẤM để bộ lọc khoảng giá lọc theo số học khi xe có `sale_price === 0` (`data-price="0"`). Loại bỏ 100% xe `status === 'SOLD'` (chống Phantom Inventory). Ưu tiên công khai giá niêm yết hoặc khung giá tham khảo rõ ràng để giảm ma sát `"Call for Price"`.
+- **Used EV SoH Transparency**: Với xe điện VinFast lướt, ưu tiên hiển thị chỉ số **SoH (%) đo BMS thực tế theo từng xe**, loại `"Xe mua pin"`/`"Xe thuê pin"` và thời hạn bảo hành pin hãng còn lại — tránh nhãn chung chung.
+- **Radical Authenticity & Anti-Dark-Pattern**: CẤM đồng hồ đếm ngược giả, voucher ảo, khan hiếm giả, văn phong AI rập khuôn. Dùng ảnh thật chụp tại showroom, ảnh/video bàn giao thực tế và đánh giá Google Maps xác thực.
+- **Low-Traffic Qualitative CRO**: Trang `< 50.000 phiên/tháng` ưu tiên **Microsoft Clarity** (nạp non-blocking sau FCP soi Rage Clicks/Dead Clicks) + khai thác log chat Zalo/Sales để viết **Objection-Snapping Microcopy** ngay sát nút CTA thay vì chạy A/B test mù màu nút.
 
 ---
 
@@ -68,20 +72,21 @@
 | "Coi gầm", "Check gầm" | "Kiểm tra khung gầm" |
 | "Đòi chủ cũ" | "Yêu cầu bên bán cung cấp" |
 | "Ngon", "Khá hời" | "Đạt tiêu chuẩn tối ưu", "Lựa chọn kinh tế tối ưu" |
-| "Siêu phẩm", "Đỉnh cao", "Tuyệt phẩm" | Mô tả thực tế, cụ thể |
-| "Hãy đến với chúng tôi" | Tên showroom + địa chỉ cụ thể |
-| "Đăng ký ngay", "Click vào đây" | "Nhận Báo Giá Lăn Bánh", "Xem Xe Trực Tiếp" |
+| "Siêu phẩm", "Đỉnh cao", "Tuyệt phẩm" | Mô tả thực tế, cụ thể (đọc hiểu cấp 5–7, súc tích) |
+| "Hãy đến với chúng tôi" | Tên showroom + địa chỉ cụ thể (TP. Thủ Đức, TP.HCM) |
+| "Đăng ký ngay", "Click vào đây", "Mở khóa giá bí mật" | "Nhận Báo Giá Lăn Bánh", "Xem Xe Trực Tiếp", "Kiểm Tra Xe Còn Sẵn" |
+| "Hỗ trợ vay 80%", "Sang tên trọn gói 24h", "Voucher 5 triệu" | "Hỗ trợ vay 70%", "Hỗ trợ sang tên", ưu đãi thực tế kiểm chứng được |
 
 ### Từ Ngữ Thực Chiến Chuẩn
 
 **Chất lượng xe:**
-> "Xe lướt", "Odo chuẩn", "Bao test hãng", "Sơn zin", "Sổ bảo hành hãng", "Chính chủ", "Cam kết không đâm đụng / ngập nước"
+> "Xe lướt", "Odo chuẩn", "Bao test hãng 176 hạng mục", "Đo pin SoH BMS", "Sơn zin", "Sổ bảo hành điện tử hãng", "Chính chủ", "Cam kết không đâm đụng / ngập nước"
 
 **Giao dịch & Giá cả:**
-> "Chốt cọc", "Giữ xe", "Báo giá lăn bánh", "Sang tên trọn gói", "Thương lượng nhẹ", "Hỗ trợ vay 80%", "Giao xe 24h"
+> "Chốt cọc", "Giữ xe 48h", "Báo giá lăn bánh", "Hỗ trợ sang tên", "Thương lượng nhẹ", "Hỗ trợ vay 70%", "Giao xe tận nhà 24h"
 
 **CTA thực chiến:**
-> "Nhận Báo Giá Lăn Bánh" | "Xem Xe Trực Tiếp" | "Chốt Cọc Giữ Xe" | "Bao Test Hãng"
+> "Nhận Báo Giá Lăn Bánh" | "Xem Xe Trực Tiếp" | "Chốt Cọc Giữ Xe" | "Tính Trả Góp 70%" | "Tư Vấn Zalo Ngay"
 
-**Micro-copy giảm lo âu (bắt buộc gắn dưới CTA):**
-> "Bao test hãng toàn quốc" | "Cọc trước 5tr giữ xe 48h - Hoàn 100% nếu không mua" | "Thủ tục sang tên trong ngày"
+**Objection-Snapping Microcopy (bắt buộc gắn ngay sát dưới CTA):**
+> "Bao test hãng 176 hạng mục toàn quốc" | "Cọc 5tr giữ xe 48h - Hoàn 100% nếu không mua" | "Bảo mật 100% SĐT • Tư vấn viên liên hệ trong 5 phút"

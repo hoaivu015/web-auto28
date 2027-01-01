@@ -1,6 +1,6 @@
-# TIÊU CHUẨN KỸ THUẬT & NGHIỆM THU CHI TIẾT LANDING PAGE AUTO 28 (INTERNATIONAL STANDARD 2026)
+# TIÊU CHUẨN KỸ THUẬT & NGHIỆM THU CHI TIẾT LANDING PAGE AUTO 28 (INTERNATIONAL STANDARD 2027)
 
-Tài liệu này chứa các quy tắc nghiệp vụ, giải pháp thiết kế và bộ tiêu chuẩn kiểm thử kỹ thuật cao cấp dành cho Landing Page tuân thủ các chuẩn mực công nghiệp quốc tế mới nhất 2026.
+Tài liệu này chứa các quy tắc nghiệp vụ, giải pháp thiết kế và bộ tiêu chuẩn kiểm thử kỹ thuật cao cấp dành cho Landing Page tuân thủ các chuẩn mực công nghiệp quốc tế mới nhất 2027.
 
 ---
 
@@ -37,7 +37,7 @@ Tài liệu này chứa các quy tắc nghiệp vụ, giải pháp thiết kế 
 
     // 2. Meta Browser Pixel (eventID) <-> Meta CAPI (event_id) | TikTok Pixel <-> Events API 2.0 (event_id)
     ```
-*   **Anti-Spam**: Vô hiệu hóa nút gửi (`submitBtn.disabled = true; submitBtn.textContent = 'Đang xử lý...'`) ngay khi click để tránh đệ trình trùng lặp.
+*   **Anti-Spam, Strategic Friction & OCT Readiness**: Vô hiệu hóa nút gửi (`submitBtn.disabled = true; submitBtn.textContent = 'Đang xử lý...'`) ngay khi click; áp dụng ma sát chiến lược nhẹ (1–2 nút chọn/dropdown không autofill khi chạy Paid Social) + lưu xuyên trang Click IDs (`gclid`/`fbclid`/`ttclid`/`oppref`) phục vụ **Offline Conversion Tracking (OCT)** từ CRM; nếu cài **Microsoft Clarity** phải nạp non-blocking sau FCP và gắn `data-clarity-mask="true"` cho input PII.
 
 ---
 
@@ -87,7 +87,12 @@ Các mô hình tìm kiếm AI (Google AI Overviews, Google AI Mode, ChatGPT Sear
 
 ---
 
-## 📱 4. MOBILE-FIRST UX/UI, SPACING GRID & ACCESSIBILITY (20%)
+## 📱 4. MOBILE-FIRST UX/UI, AUTOMOTIVE CRO 2027, SPACING GRID & ACCESSIBILITY (20%)
+
+### Automotive CRO 2027 Guardrails (Anti-Dark-Pattern, Filter Parity & EV Trust)
+*   **Filter Data Parity**: 100% dropdown/bộ lọc phải khớp dữ liệu thực trong `cars_data.js` (CẤM lọc số học khoảng giá trên xe `data-price="0"` gây trả 0 xe). Lọc bỏ 100% xe `SOLD` (chống Phantom Inventory).
+*   **Zero Dark Patterns & Radical Authenticity**: Cấm đồng hồ đếm ngược giả, voucher ảo, văn phong AI sáo rỗng; ưu tiên ảnh thật showroom, ảnh bàn giao thực, Google Maps Reviews xác thực, minh bạch giá/khung giá và chỉ số pin **SoH% thực tế từng xe** (kèm `"Xe mua pin"`/`"Xe thuê pin"` & bảo hành pin hãng còn lại).
+*   **AI Traffic Continuity & Speed-to-Lead**: Bỏ fluff mở đầu cho khách từ AI (ChatGPT/Perplexity/AI Mode), đặt **Objection-Snapping Microcopy** sát CTA, truyền sẵn ngữ cảnh xe vào link Zalo và chốt kỳ vọng phản hồi **< 5 phút** sau gửi form. Thống nhất chính sách vay **70%** và **"Hỗ trợ sang tên"**.
 
 ### Touch Targets & Mobile Navigation
 *   **Kích thước Chạm (Touch Target)**: Toàn bộ nút liên hệ, nút submit, icon hotline phải đạt kích thước tối thiểu **48px x 48px** (`min-height: 48px; min-width: 48px;`) để thao tác dễ dàng trên di động.

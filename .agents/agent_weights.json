@@ -60,7 +60,14 @@
         "loan_calculator_ux",
         "inspection_report_ux",
         "qualitative_analytics",
-        "ab_testing_rigor"
+        "ab_testing_rigor",
+        "ai_traffic_cro",
+        "strategic_friction",
+        "low_traffic_qualitative_cro",
+        "ev_soh_trust_ux",
+        "pricing_transparency_ux",
+        "anti_dark_pattern",
+        "speed_to_lead_handoff"
       ],
       "confidence_threshold": 0.9,
       "context_multipliers": {
@@ -174,7 +181,9 @@
         "datalayer_taxonomy",
         "event_deduplication",
         "lead_webhook_automation",
-        "first_party_cookies"
+        "first_party_cookies",
+        "offline_conversion_tracking",
+        "behavioral_session_replay"
       ],
       "confidence_threshold": 0.92,
       "context_multipliers": {

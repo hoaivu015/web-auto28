@@ -592,6 +592,10 @@ function buildSpokePage(key, page, allVehicles, shared) {
                 </article>`).join('\n');
 
   // Inventory Widget (SSR Cards + Modal Support)
+  const valuationButtonsHtml = Array.isArray(page.valuationLinks) && page.valuationLinks.length > 0
+    ? page.valuationLinks.map((vl) => `<a href="/${vl.slug}" class="compare-btn-secondary">💰 ${escapeHtml(vl.label)}</a>`).join('\n                ')
+    : `<a href="/${page.valuationSlug}" class="compare-btn-secondary">💰 Định Giá Bán ${escapeHtml(page.shortLabel)} Cũ</a>`;
+
   const inventoryBlockHtml = matchedCars.length > 0
     ? `            <div class="fluid-product-grid" id="cars-grid" data-ssr-filtered="true">
 ${buildSsrCarCards(matchedCars)}
@@ -599,7 +603,7 @@ ${buildSsrCarCards(matchedCars)}
             <div class="compare-hero-actions" style="margin-top: 1.5rem;">
                 <a href="/${page.primaryShowroomSlug}" class="compare-btn-primary">Xem Toàn Bộ Kho ${escapeHtml(page.modelName)} (${matchedCars.length} Xe) ➜</a>
                 <a href="/tinh-tra-gop" class="compare-btn-secondary">💳 Dự Toán Trả Góp ${escapeHtml(page.shortLabel)}</a>
-                <a href="/${page.valuationSlug}" class="compare-btn-secondary">💰 Định Giá Bán ${escapeHtml(page.shortLabel)} Cũ</a>
+                ${valuationButtonsHtml}
             </div>`
     : `            <div id="cars-empty-state" class="cars-empty-state" style="display: flex;">
                 <span class="cars-empty-badge">Kho xe cập nhật hàng ngày</span>

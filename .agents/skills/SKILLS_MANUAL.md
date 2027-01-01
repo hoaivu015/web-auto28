@@ -26,7 +26,7 @@ graph TD
     end
 
     subgraph "⚡ NHÓM NÂNG CAO ENTERPRISE & CRO"
-        AB["CRO A/B Testing Engine (Flicker-Free Variant & Analytics)"]
+        AB["CRO 2027 & Experimentation (Low-Traffic Clarity, Strategic Friction, Flicker-Free A/B)"]
         IMG["Image Optimization Pipeline (WebP/AVIF, Srcset, LCP Hero)"]
         FWE["Form Lead E2E & Webhook Tester (Anti-Spam & Webhook Validation)"]
         GSEO["Google SEO & GEO 2027 (AI Mode, MUVERA, Query Fan-Out, GSC/Bing AI)"]
@@ -60,8 +60,8 @@ graph TD
 
 ## 🛠️ CHI TIẾT 23 CORE SKILLS DỰ ÁN
 
-### 1. 🚀 `landing-page-audit` (Trọng tâm Đánh giá Landing Page 2026)
-* **Mục tiêu**: Kiểm thử tự động và chấm điểm chất lượng kỹ thuật Landing Page chuẩn 2026 (HTML5 Form, Zero Plaintext PII DataLayer, Cross-Platform Phone SHA-256, Google Tag Gateway & Consent Mode v2, Core Web Vitals CrUX/LoAF/Speculation Rules, Schema Lifecycle 2026, GEO/AEO AI Overviews & AI Mode, `llms.txt`, 3-tier AI Crawlers).
+### 1. 🚀 `landing-page-audit` (Trọng tâm Đánh giá Landing Page 2027)
+* **Mục tiêu**: Kiểm thử tự động và chấm điểm chất lượng kỹ thuật Landing Page chuẩn 2027 (HTML5 Form, Zero Plaintext PII DataLayer, Cross-Platform Phone SHA-256, Google Tag Gateway & Consent Mode v2, OCT & Clarity non-blocking, Core Web Vitals CrUX/LoAF/Speculation Rules, Schema Lifecycle 2027, GEO/AEO AI Overviews & AI Mode, `llms.txt`, 3-tier AI Crawlers, và Automotive CRO 2027: Filter Parity, Used EV SoH, Anti-Dark-Pattern).
 * **Script thực thi**: `node .agents/skills/landing-page-audit/scripts/audit-helper.js` (Yêu cầu đạt 90 - 100đ).
 
 ### 2. 👁️ `visual-wcag-audit` (Kiểm thử Thị giác & Accessibility Đa Thiết bị)
@@ -73,8 +73,8 @@ graph TD
 ### 4. 🎯 `tracking-pixel-sync` (Đồng bộ Pixel, CAPI, Tag Gateway, Consent Mode v2 & ChatGPT Ads — 2026)
 * **Mục tiêu**: Đảm bảo GTM (`GTM-PPKRWBPC` quản lý tập trung GA4 & Google Ads, 0 `gtag.js` rời, 0 Double GTM), Meta Dataset/Pixel (`537471081061777`, CẤM gọi trùng `fbq('init')`, CAPI + Dataset Quality API), TikTok Pixel (`D802OM3C77UEKU3Q3HPG`, Events API 2.0 + `contents`) và chuẩn tích hợp **OpenAI / ChatGPT Ads Measurement Pixel (`oaiq` — `bzrcdn.openai.com/sdk/oaiq.min.js`) + CAPI (`bzr.openai.com/v1/events`)** (tắt `debug: true`, gọi tường minh `page_viewed`, bắt buộc Data Shape `type`, VND zero-decimal `amount`, `oppref`/`__oppref`/`__obref`, dedup 48h, tách GA4 Organic `utm_source=chatgpt.com` vs Paid Ads) đồng bộ trên cả **38 trang HTML công khai**; chuẩn hóa **Google Tag Gateway (First-Party Mode)**, **Consent Mode v2**, và **Ma trận băm SHA-256 SĐT đa nền tảng** (`+84` cho Google/TikTok vs `84` cho Meta & OpenAI CAPI).
 
-### 5. ⚡ `cro-ab-testing-engine` (Thử nghiệm Biến thể & CRO)
-* **Mục tiêu**: Thiết lập và quản lý các thử nghiệm biến thể A/B/n (Hero Banner, tiêu đề, màu nút CTA, layout Form), ngăn ngừa nhấp nháy giao diện (Flicker-Free) và đồng bộ sự kiện `ab_test_exposure` tới DataLayer.
+### 5. ⚡ `cro-ab-testing-engine` (CRO Ô tô 2027, Chẩn đoán Định tính & Thử nghiệm Biến thể — v2.0)
+* **Mục tiêu**: Vận hành CRO chuẩn 2027 cho trang bán ô tô/xe điện lướt: **Cổng lưu lượng thấp (Low-Traffic Gate)** ưu tiên chẩn đoán định tính bằng **Microsoft Clarity** (non-blocking) + log Zalo/Sales + **Big Swings** (CXL ResearchXL/Speero) khi dưới 50k phiên/tháng; áp dụng **Strategic Friction + OCT**, **AI Traffic Continuity**, **Filter Data Parity**, **Used EV SoH**, **Anti-Dark-Pattern**; và triển khai **Flicker-Free A/B/n Testing** có **CRM Lead Quality Guardrail** khi đủ ngưỡng lưu lượng.
 
 ### 6. 🖼️ `image-optimization-pipeline` (Tối ưu Ảnh WebP/AVIF & LCP)
 * **Mục tiêu**: Tự động chuyển đổi và nén ảnh sang định dạng WebP/AVIF (< 250KB), sinh thẻ `<picture>` đa độ phân giải (`srcset`), gắn `fetchpriority="high"` cho Hero Image để đạt chỉ số LCP < 2.5s.
@@ -138,6 +138,6 @@ graph TD
 > **Vận hành tự động & Tối ưu Token**: Bộ 23 Skills này đã được tích hợp trực tiếp vào tệp quy tắc [`.agents/AGENTS.md`](file:///Users/phanvu/Desktop/lading-page/.agents/AGENTS.md) theo kiến trúc Modular v3.1 và hệ thống lưu trữ bộ nhớ `.agents/scratch/`.
 
 > [!NOTE]
-> **Cập nhật lần cuối**: 2027-01-01 — Xây dựng mới skill chuyên sâu **`google-seo-geo`** (v1.0: `SKILL.md` + `REFERENCE.md`) theo tri thức nền tảng Google Search Central 2027, nâng cấp đồng bộ `seo_specialist` (v4.0), `guide_content_specialist` (v2.1), `web_performance_architect` (v3.1), `agent_weights.json`, `seo-schema-autogen` (v5.0), `landing-page-audit`, `modules/content-cro.md`, `modules/technical.md` lên chuẩn **38 trang công khai** & **Google SEO/GEO 2027** (không sửa mã nguồn production).
+> **Cập nhật lần cuối**: 2027-01-01 — Nâng cấp toàn diện tri thức **Automotive CRO 2027** (6 trụ cột: AI Traffic CRO, Strategic Friction + OCT, Minh bạch giá & Filter Data Parity, Used EV SoH theo từng xe, Low-Traffic Qualitative/Clarity, Anti-AI-Fatigue/Dark-Pattern & Speed-to-Lead < 5 phút) trên `automotive_cro_architect` (v4.0), `cro-ab-testing-engine` (v2.0), `modules/content-cro.md`, `guide_content_specialist` (v2.2), `attribution_tracking_architect` (v3.2), `agent_weights.json`, `orchestrator_protocol.md` và `landing-page-audit` (v2027); đồng thời hoàn tất vá sạch drift `"Hỗ trợ vay 80%"` → `"70%"` (không sửa mã nguồn production).
 
 

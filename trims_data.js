@@ -1022,6 +1022,10 @@
       modelSlugs: ['limo', 'mpv'],
       primaryShowroomSlug: 'limo',
       valuationSlug: 'dinh-gia-limo',
+      valuationLinks: [
+        { slug: 'dinh-gia-limo', label: 'Định Giá Bán LIMO Green Cũ' },
+        { slug: 'dinh-gia-mpv', label: 'Định Giá Bán MPV 7 Cũ' }
+      ],
       modelName: 'VinFast LIMO Green vs MPV 7',
       shortLabel: 'LIMO vs MPV 7',
       segment: 'MPV Điện 7 Chỗ Thế Hệ Mới · Xe mua pin',

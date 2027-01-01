@@ -49,10 +49,10 @@ TẦNG 6 — DECISION LOG      Ghi vào .agents/scratch/decisions.jsonl
 Khi 2 agent mâu thuẫn → agent nào đang nói trong domain của mình được ưu tiên.
 Cả hai cùng domain → xuống Tầng 4.
 
-- `automotive_cro_architect` (gộp `cro_specialist`) → form, CTA, CVR, UX friction, MECLABS, trả góp, kiểm định 176 hạng mục
+- `automotive_cro_architect` (gộp `cro_specialist`, v4.0) → form, CTA, CVR 2027, UX friction & Strategic Friction, AI Traffic CRO, Used EV SoH & minh bạch giá, Filter Data Parity, Low-Traffic Qualitative/Clarity, Anti-Dark-Pattern, Speed-to-Lead, MECLABS, trả góp 70%, kiểm định 176 hạng mục
 - `landing-page-auditor` → technical audit, healthcheck, scoring, DOM parity
 - `web_performance_architect` → Core Web Vitals, page load architecture, LCP/INP/CLS, CRP, caching, SW
-- `attribution_tracking_architect` → Server-side tracking, Meta CAPI, GA4, TikTok Events API, DataLayer, Webhook
+- `attribution_tracking_architect` (v3.2) → Server-side tracking, Google Tag Gateway, Consent Mode v2, Meta CAPI, GA4 & AI Channel Grouping, TikTok EAPI 2.0, OpenAI Pixel `oaiq` + CAPI, Offline Conversion Tracking (OCT), Clarity non-blocking, DataLayer, Webhook
 - `seo_specialist` → SEO, AEO, GEO, schema, JSON-LD, meta, 12 trang đích dòng xe
 - `guide_content_specialist` → guide content, HowTo, E-E-A-T, ngôn từ mua bán chuẩn
 - `auto_technical_inspector` → automotive specs, EV metrics (SoH, BTMS, CCS2), ISO/TCVN standards
