@@ -1,7 +1,7 @@
 /**
  * 📡 AUTO 28 - ENTERPRISE SERVER-SIDE TRACKING & ATTRIBUTION PIPELINE (2026 TIER-1)
  * Standard: Event ID Deduplication, Cross-Platform SHA-256 E.164/Meta/OpenAI Hashing, TikTok EAPI 2.0, OpenAI oaiq/CAPI & sGTM Hybrid Support
- * Version: 2.6.0
+ * Version: 2.7.0
  */
 
 (function (window) {
@@ -506,9 +506,12 @@
         window.dataLayer.push(payload);
 
         var standardMap = {
-            'view_item': { fb: 'ViewContent', ttq: 'ViewContent', oaiq: 'contents_viewed' },
-            'verified_phone_call': { fb: 'Contact', ttq: 'Contact', oaiq: null },
-            'zalo_click': { fb: 'Contact', ttq: 'Contact', oaiq: null }
+            'view_item': { fb: 'ViewContent', ttq: 'ViewContent', oaiq: 'contents_viewed', oaiqShape: 'contents' },
+            'verified_phone_call': { fb: 'Contact', ttq: 'Contact', oaiq: 'lead_created', oaiqShape: 'customer_action' },
+            'zalo_click': { fb: 'Contact', ttq: 'Contact', oaiq: 'lead_created', oaiqShape: 'customer_action' },
+            'calculate_loan': { fb: null, ttq: null, oaiq: 'custom', oaiqShape: 'custom', oaiqCustomName: 'calculate_loan' },
+            'loan_script_copied': { fb: null, ttq: null, oaiq: 'custom', oaiqShape: 'custom', oaiqCustomName: 'loan_script_copied' },
+            'directions_click': { fb: 'FindLocation', ttq: 'Contact', oaiq: 'custom', oaiqShape: 'custom', oaiqCustomName: 'directions_click' }
         };
         var mapped = standardMap[eventName];
         if (mapped) {
@@ -516,7 +519,7 @@
             var contentName = params.vehicle_name || params.car_model || eventName;
             var contentId = String(params.vehicle_id || params.car_id || eventName);
             var numericValue = (typeof params.value === 'number' && isFinite(params.value)) ? params.value : 0;
-            if (typeof window.fbq === 'function') {
+            if (mapped.fb && typeof window.fbq === 'function') {
                 try {
                     window.fbq('track', mapped.fb, {
                         content_ids: [contentId],
@@ -528,7 +531,7 @@
                     }, { eventID: eventId });
                 } catch (e) {}
             }
-            if (window.ttq && typeof window.ttq.track === 'function') {
+            if (mapped.ttq && window.ttq && typeof window.ttq.track === 'function') {
                 try {
                     window.ttq.track(mapped.ttq, {
                         contents: [{
@@ -546,21 +549,34 @@
             }
             if (mapped.oaiq && typeof window.oaiq === 'function') {
                 try {
-                    var oaiItem = {
-                        id: contentId,
-                        name: contentName,
-                        content_type: 'product',
-                        quantity: 1
-                    };
-                    var roundedVnd = Math.round(numericValue);
-                    if (roundedVnd > 0) {
-                        oaiItem.amount = roundedVnd;
-                        oaiItem.currency = 'VND';
+                    if (mapped.oaiqShape === 'contents') {
+                        var oaiItem = {
+                            id: contentId,
+                            name: contentName,
+                            content_type: 'product',
+                            quantity: 1
+                        };
+                        var roundedVnd = Math.round(numericValue);
+                        if (roundedVnd > 0) {
+                            oaiItem.amount = roundedVnd;
+                            oaiItem.currency = 'VND';
+                        }
+                        window.oaiq('measure', mapped.oaiq, {
+                            type: 'contents',
+                            contents: [oaiItem]
+                        }, { event_id: eventId });
+                    } else if (mapped.oaiqShape === 'custom') {
+                        window.oaiq('measure', 'custom', {
+                            type: 'custom'
+                        }, {
+                            custom_event_name: mapped.oaiqCustomName || eventName,
+                            event_id: eventId
+                        });
+                    } else {
+                        window.oaiq('measure', mapped.oaiq, {
+                            type: 'customer_action'
+                        }, { event_id: eventId });
                     }
-                    window.oaiq('measure', mapped.oaiq, {
-                        type: 'contents',
-                        contents: [oaiItem]
-                    }, { event_id: eventId });
                 } catch (e) {}
             }
             sendServerEvent({

@@ -24,7 +24,8 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const COMP_DIR = path.join(ROOT_DIR, 'src', 'components');
 const ASSET_VERSION = '2.9.0';
 const CSS_VERSION = '2.9.1';
-const TRACKING_PIPELINE_VERSION = '2.9.4';
+const TRACKING_PIPELINE_VERSION = '2.9.6';
+const UI_EFFECTS_VERSION = '2.9.6';
 const DATE_MODIFIED = '2026-12-28';
 const DEFAULT_OG = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
 
@@ -459,7 +460,7 @@ ${includeLeadModal ? leadModalHtml : ''}
 
     <!-- ⚡ SCRIPTS LOAD ORDER -->
 ${includeLeadModal ? `    <script src="./cars_data.js?v=${carsDataHash}" defer></script>\n` : ''}${includeTrimsScript ? `    <script src="./trims_data.js?v=${ASSET_VERSION}" defer></script>\n` : ''}    <script src="./modules/tracking-pipeline.js?v=${TRACKING_PIPELINE_VERSION}" defer></script>
-    <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
+    <script src="./modules/ui-effects.js?v=${UI_EFFECTS_VERSION}" defer></script>
 ${includeLeadModal ? `    <script src="./modules/car-modal.js?v=2.8.4" defer></script>\n` : ''}    <script src="./modules/trim-compare.js?v=${ASSET_VERSION}" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
 

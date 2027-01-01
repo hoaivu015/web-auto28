@@ -32,9 +32,12 @@ const EVENT_MAP = {
   SubmitForm: { meta: 'Lead', tiktok: 'SubmitForm', openai: 'lead_created' },
   view_item: { meta: 'ViewContent', tiktok: 'ViewContent', openai: 'contents_viewed' },
   ViewContent: { meta: 'ViewContent', tiktok: 'ViewContent', openai: 'contents_viewed' },
-  verified_phone_call: { meta: 'Contact', tiktok: 'Contact', openai: null },
-  zalo_click: { meta: 'Contact', tiktok: 'Contact', openai: null },
-  Contact: { meta: 'Contact', tiktok: 'Contact', openai: null }
+  verified_phone_call: { meta: 'Contact', tiktok: 'Contact', openai: 'lead_created' },
+  zalo_click: { meta: 'Contact', tiktok: 'Contact', openai: 'lead_created' },
+  Contact: { meta: 'Contact', tiktok: 'Contact', openai: 'lead_created' },
+  calculate_loan: { meta: null, tiktok: null, openai: 'custom', openaiCustomName: 'calculate_loan' },
+  loan_script_copied: { meta: null, tiktok: null, openai: 'custom', openaiCustomName: 'loan_script_copied' },
+  directions_click: { meta: 'FindLocation', tiktok: 'Contact', openai: 'custom', openaiCustomName: 'directions_click' }
 };
 
 const BOT_UA_REGEX = /(googlebot|bingbot|oai-searchbot|gptbot|chatgpt-user|claudebot|claude-searchbot|claude-user|perplexitybot|perplexity-user|applebot|amazonbot|bytespider|facebookexternalhit|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|yandexbot|baiduspider|duckduckbot|slurp|headlesschrome|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|curl\/|wget\/|python-requests|go-http-client|axios\/|node-fetch)/i;
@@ -287,6 +290,10 @@ function buildOpenAIPayload(input, context) {
       type: 'contents',
       contents: [item]
     };
+  } else if (input.mapped.openai === 'custom') {
+    data = {
+      type: 'custom'
+    };
   } else {
     data = {
       type: 'customer_action'
@@ -301,6 +308,9 @@ function buildOpenAIPayload(input, context) {
     action_source: 'web',
     data: data
   };
+  if (input.mapped.openai === 'custom' && input.mapped.openaiCustomName) {
+    eventObj.custom_event_name = input.mapped.openaiCustomName;
+  }
   if (context.oppref) eventObj.oppref = context.oppref;
   if (Object.keys(user).length > 0) eventObj.user = user;
 
@@ -443,7 +453,9 @@ async function handler(req, res) {
 
   const tasks = [];
 
-  if (metaToken) {
+  if (!mapped.meta) {
+    tasks.push(Promise.resolve({ platform: 'meta', result: { ok: true, status: 0, detail: 'skipped_browser_only_event' } }));
+  } else if (metaToken) {
     const metaBody = buildMetaPayload(input, context);
     const metaUrl = `https://graph.facebook.com/${META_API_VERSION}/${encodeURIComponent(metaPixelId)}/events`;
     tasks.push(

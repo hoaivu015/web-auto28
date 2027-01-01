@@ -5,7 +5,8 @@ const crypto = require('crypto');
 const CAR_FILTER_VERSION = '2.9.5';
 const CAR_MODAL_VERSION = '2.8.4';
 const AI_VALUATION_VERSION = '2.9.5';
-const TRACKING_PIPELINE_VERSION = '2.9.4';
+const TRACKING_PIPELINE_VERSION = '2.9.6';
+const UI_EFFECTS_VERSION = '2.9.6';
 
 function getCarsDataHash() {
   try {
@@ -1171,7 +1172,7 @@ ${inventoryItemListJson}
     <script src="./modules/hero-slideshow.js?v=2.8.0" defer></script>
     <script src="./modules/ai-valuation.js?v=${AI_VALUATION_VERSION}" defer></script>
     <script src="./modules/car-filter.js?v=${CAR_FILTER_VERSION}" defer></script>
-    <script src="./modules/ui-effects.js?v=2.8.0" defer></script>
+    <script src="./modules/ui-effects.js?v=${UI_EFFECTS_VERSION}" defer></script>
     <script src="./modules/car-modal.js?v=${CAR_MODAL_VERSION}" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
     <script>

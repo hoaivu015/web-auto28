@@ -407,13 +407,22 @@
             });
         }
 
-        // 2. Global Event Interceptor for tel: links & Zalo click tracking
+        // 2. Global Event Interceptor for tel: links, Zalo & Google Maps directions tracking
         document.body.addEventListener('click', (e) => {
             const zaloLink = e.target.closest('a[href*="zalo.me"]');
             if (zaloLink) {
                 if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
                     window.Auto28Tracking.trackEvent('zalo_click', {
                         link_url: zaloLink.href,
+                        time_on_page: Math.round((Date.now() - startTime) / 1000)
+                    });
+                }
+            }
+            const mapsLink = e.target.closest('a[href*="google.com/maps"], a[href*="maps.google."], a[href*="maps.app.goo.gl"], a[href*="goo.gl/maps"]');
+            if (mapsLink) {
+                if (window.Auto28Tracking && typeof window.Auto28Tracking.trackEvent === 'function') {
+                    window.Auto28Tracking.trackEvent('directions_click', {
+                        link_url: mapsLink.href,
                         time_on_page: Math.round((Date.now() - startTime) / 1000)
                     });
                 }

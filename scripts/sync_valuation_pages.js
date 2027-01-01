@@ -19,7 +19,8 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const VERSION = '2.8.0';
 const CSS_VERSION = '2.9.1';
 const AI_VALUATION_VERSION = '2.9.5';
-const TRACKING_PIPELINE_VERSION = '2.9.4';
+const TRACKING_PIPELINE_VERSION = '2.9.6';
+const UI_EFFECTS_VERSION = '2.9.6';
 const DEFAULT_OG_BANNER = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
 const COMPARE_SLUG_MAP = {
   'lux-a': { url: '/so-sanh-lux-a', label: 'So sánh phiên bản Lux A2.0' },
@@ -953,6 +954,7 @@ function syncFile(fileName, slug) {
   html = html.replace(/(\.\/style\.css)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${CSS_VERSION}`);
   html = html.replace(/(\.\/modules\/ai-valuation\.js)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${AI_VALUATION_VERSION}`);
   html = html.replace(/(\.\/modules\/tracking-pipeline\.js)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${TRACKING_PIPELINE_VERSION}`);
+  html = html.replace(/(\.\/modules\/ui-effects\.js)\?v=[0-9]+\.[0-9]+\.[0-9]+/g, `$1?v=${UI_EFFECTS_VERSION}`);
 
   // Clean up excessive blank lines around removed tags
   html = html.replace(/\n{3,}/g, '\n\n');
