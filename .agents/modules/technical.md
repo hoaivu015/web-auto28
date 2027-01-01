@@ -27,19 +27,19 @@
 - `submitBtn.disabled = true` trước fetch → chống double-submit
 - `window.dataLayer.push({ event: 'form_lead_success', ... })` sau response thành công
 
-### SEO & GEO/AEO
-- JSON-LD: `AutoDealer` + `Car` + `FAQPage` trên mọi trang
-- FAQ accordion schema — ưu tiên AI search engine citation
-- Cấu trúc nội dung kim tự tháp ngược (Inverted Pyramid)
-- Bảng `<table>` thông số kỹ thuật xe — không dùng div grid
+### SEO & GEO/AEO Google 2027
+- JSON-LD 2027 (38 trang công khai): `AutoDealer` + `WebSite` + `BreadcrumbList` (+ `CollectionPage`/`ItemList`/`Car`, `Article`, `FAQPage` verbatim 100% — xem `.agents/skills/google-seo-geo/SKILL.md` & `seo-schema-autogen/SKILL.md`)
+- Googlebot 2MB uncompressed cap: HTML mỗi trang < 250 KB, JSON-LD đặt sớm trong `<head>`
+- Cấu trúc nội dung kim tự tháp ngược (Inverted Pyramid) + Passage-Level Citability (40–80 từ độc lập) phục vụ MUVERA / Query Fan-Out
+- Bảng `<table>` thông số kỹ thuật xe — không dùng div grid; quy trình dùng `<ol>` ngữ nghĩa
 
-### Core Web Vitals 2026 & Page Load Architecture (Chuẩn Công Nghiệp)
+### Core Web Vitals 2027 & Page Load Architecture (Chuẩn Công Nghiệp)
 
-| Chỉ số | Target Đạt | Ngưỡng Cảnh Báo | Veto Trigger (Block) | Công cụ đo |
+| Chỉ số | Target Đạt | Ngưỡng Cảnh Báo | Veto Trigger (Block) | Công cụ đo (2027) |
 |---|---|---|---|---|
-| **LCP** | **< 1.2s** | > 1.8s | **> 2.5s** | Lighthouse / CrUX |
-| **INP** | **< 100ms** | > 150ms | **> 200ms** | CrUX / Web Vitals JS |
-| **CLS** | **≤ 0.02** | > 0.05 | **> 0.1** | Lighthouse |
+| **LCP** | **< 1.2s** (Field < 2.0s) | > 1.8s | **> 2.5s** | CrUX / Speculation Rules / Lighthouse |
+| **INP** | **< 100ms** (Field < 150ms) | > 150ms | **> 200ms** | CrUX / **LoAF API** / Web Vitals JS |
+| **CLS** | **≤ 0.02** (Field < 0.05) | > 0.05 | **> 0.1** | CrUX / Soft Navigations / Lighthouse |
 | **TTFB** | **< 200ms** | > 350ms | **> 500ms** | Server / Edge Telemetry |
 | **FCP** | **< 0.8s** | > 1.2s | **> 1.5s** | Lighthouse |
 | **TBT** | **< 100ms** | > 180ms | **> 250ms** | Lighthouse |

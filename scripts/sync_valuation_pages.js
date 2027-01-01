@@ -17,7 +17,7 @@ const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const VERSION = '2.8.0';
-const CSS_VERSION = '2.9.1';
+const CSS_VERSION = '2.9.7';
 const AI_VALUATION_VERSION = '2.9.5';
 const TRACKING_PIPELINE_VERSION = '2.9.6';
 const UI_EFFECTS_VERSION = '2.9.6';
@@ -756,6 +756,13 @@ const PIXEL_LOADER_SNIPPET = `    <!-- ⚡ NON-BLOCKING THIRD-PARTY TRACKING (CW
         window.addEventListener('scroll', loadThirdPartyPixels, { once: true, passive: true });
     </script>`;
 
+const SAME_AS_SCHEMA = [
+  'https://auto28.bonbanh.com/',
+  'https://www.facebook.com/otoluotsaigon9/',
+  'https://www.tiktok.com/@auto.2828',
+  'https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA'
+];
+
 const AREA_SERVED_SCHEMA = [
   { '@type': 'AdministrativeArea', name: 'Thành phố Hồ Chí Minh' },
   { '@type': 'AdministrativeArea', name: 'Bình Dương' },
@@ -856,6 +863,7 @@ function syncFile(fileName, slug) {
       const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
       if (types.includes('AutoDealer')) {
         node.image = DEFAULT_OG_BANNER;
+        node.sameAs = SAME_AS_SCHEMA;
         node.areaServed = AREA_SERVED_SCHEMA;
         node.knowsAbout = KNOWS_ABOUT_SCHEMA;
       }
@@ -944,8 +952,17 @@ function syncFile(fileName, slug) {
       `<li class="footer-link-item"><a href="/so-sanh-xe">So Sánh Xe VinFast</a></li>\n                        $1`
     );
   }
+  if (!html.includes('https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA" target="_blank"')) {
+    html = html.replace(
+      /(<a href="https:\/\/www\.tiktok\.com\/@auto\.2828"[\s\S]*?<\/a>)/,
+      `$1\n                        <a href="https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA" target="_blank" rel="noopener noreferrer" class="footer-social-pill" title="Kênh YouTube Auto 28">\n                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>\n                            YouTube Auto 28\n                        </a>`
+    );
+  }
 
-  // 9. Remove truly unused showroom scripts (keep hero-slideshow.js!), keep base ?v=2.8.0, bump style.css to ?v=2.9.0 and ai-valuation.js to ?v=2.8.4
+  html = html.replace(/© 2026 <strong>Auto28<\/strong>/g, '© 2027 <strong>Auto28</strong>');
+  html = html.replace(/vay ngân hàng 80%/g, 'vay ngân hàng 70%');
+
+  // 9. Remove truly unused showroom scripts (keep hero-slideshow.js!), keep base ?v=2.8.0, bump style.css to ?v=2.9.7 and ai-valuation.js to ?v=2.9.5
   html = html.replace(/\s*<!-- Local Vehicle Data Store -->\s*/gi, '\n    <!-- Valuation & Tracking Modules -->\n');
   html = html.replace(/\s*<script\s+src="\.\/cars_data\.js[^"]*"[^>]*><\/script>\s*/gi, '\n');
   html = html.replace(/\s*<script\s+src="\.\/modules\/car-filter\.js[^"]*"[^>]*><\/script>\s*/gi, '\n');

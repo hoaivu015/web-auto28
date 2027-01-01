@@ -1,10 +1,10 @@
-# 🛡️ CẨM NĂNG SỬ DỤNG HỆ THỐNG SKILLS — AUTO 28 LANDING PAGE (v3.0)
+# 🛡️ CẨM NĂNG SỬ DỤNG HỆ THỐNG SKILLS — AUTO 28 LANDING PAGE (v3.1)
 
-Chào mừng bạn đến với **Cẩm nang Vận hành Kỹ thuật** của dự án **Auto 28 Standalone Landing Page**. Tài liệu này tổng hợp 22 core skills chuyên sâu dành riêng cho phát triển web tĩnh/landing page cao cấp.
+Chào mừng bạn đến với **Cẩm nang Vận hành Kỹ thuật** của dự án **Auto 28 Standalone Landing Page**. Tài liệu này tổng hợp 23 core skills chuyên sâu dành riêng cho phát triển web tĩnh/landing page cao cấp.
 
 ---
 
-## 🗺️ BẢN ĐỒ TỔNG QUAN 22 CORE SKILLS
+## 🗺️ BẢN ĐỒ TỔNG QUAN 23 CORE SKILLS
 
 ```mermaid
 graph TD
@@ -29,7 +29,8 @@ graph TD
         AB["CRO A/B Testing Engine (Flicker-Free Variant & Analytics)"]
         IMG["Image Optimization Pipeline (WebP/AVIF, Srcset, LCP Hero)"]
         FWE["Form Lead E2E & Webhook Tester (Anti-Spam & Webhook Validation)"]
-        SEO["SEO Schema AutoGen (Car, Vehicle, AutoDealer, FAQPage JSON-LD)"]
+        GSEO["Google SEO & GEO 2027 (AI Mode, MUVERA, Query Fan-Out, GSC/Bing AI)"]
+        SEO["SEO Schema AutoGen (JSON-LD 2027, Sitelinks, 38 URLs)"]
         GEO["Geo Personalization (Local Phone & Showroom Address)"]
     end
 
@@ -48,6 +49,8 @@ graph TD
     AB --> LA
     IMG --> LA
     FWE --> LA
+    GSEO --> LA
+    GSEO --> SEO
     SEO --> LA
     GEO --> DS
     LA --> UD
@@ -55,7 +58,7 @@ graph TD
 
 ---
 
-## 🛠️ CHI TIẾT 22 CORE SKILLS DỰ ÁN
+## 🛠️ CHI TIẾT 23 CORE SKILLS DỰ ÁN
 
 ### 1. 🚀 `landing-page-audit` (Trọng tâm Đánh giá Landing Page 2026)
 * **Mục tiêu**: Kiểm thử tự động và chấm điểm chất lượng kỹ thuật Landing Page chuẩn 2026 (HTML5 Form, Zero Plaintext PII DataLayer, Cross-Platform Phone SHA-256, Google Tag Gateway & Consent Mode v2, Core Web Vitals CrUX/LoAF/Speculation Rules, Schema Lifecycle 2026, GEO/AEO AI Overviews & AI Mode, `llms.txt`, 3-tier AI Crawlers).
@@ -79,58 +82,62 @@ graph TD
 ### 7. 🧪 `form-e2e-webhook-tester` (Kiểm thử Form Lead & Webhook CRM)
 * **Mục tiêu**: Quy trình kiểm thử liên hoàn End-to-End từ khi khách điền Form đến khi dữ liệu bắn về Webhook CRM / Google Sheets, xác minh Anti-Spam và Modal cảm ơn.
 
-### 8. 🔍 `seo-schema-autogen` (SEO, Schema.org 2026, Sitelinks & GEO/AEO AI Search)
-* **Mục tiêu**: Chuẩn hóa vòng đời Schema.org 2026 (`AutoDealer` E.164 `+84888813838` & Maps `10.843539, 106.776187`, `WebSite` Site Name `"Auto 28"`, `BreadcrumbList` `@id` độc bản, `Article`, `ItemList`/`Car` Lựa chọn B bỏ giá 0đ, `FAQPage` 100% verbatim sau mốc Google khai tử FAQ Rich Results 07/05/2026 & Vehicle Listing giữa 2025, loại bỏ `SearchAction` & không bắt buộc `HowTo`), GEO/AEO 2026 (AI Overviews/AI Mode, Answer-First 50 từ, 3-tier AI Crawlers, `llms.txt`, IndexNow, CWV LoAF & Speculation Rules), Clean URLs, 301 aliases và chống Soft 404.
+### 8. 🌐 `google-seo-geo` (Chiến lược Google SEO & GEO 2027 — Mới v1.0)
+* **Mục tiêu**: Bộ tiêu chuẩn và playbook tối ưu **SEO & GEO Google 2027** toàn diện từ tài liệu nền tảng chính thức (Google Search Central 2026–2027, Web.dev, Bing Webmaster Tools, OpenAI/Anthropic/Perplexity): **MUVERA & Query Fan-Out**, **AI Overviews & AI Mode**, **January 2027 Freshness Core Update** (chống fake date churn), **Spam Policies** (Scaled Content Abuse, Site Reputation Abuse), **3-Layer Google AI Controls** (`Google-Extended` + IETF AIPREF `__usage_ai-training`, GSC Search Generative AI Control, `nosnippet`/`data-nosnippet`), **GSC Generative AI Report & API (`scope: "generativeAi"`)**, **Property Groups**, **Googlebot 2MB Cap**, **CWV 2027** (LoAF, Speculation Rules, Soft Navigations), **Near-Duplicate (< 60%) & Cannibalization Guard**, **Local GBP Grounding**, và **Bing AI Performance Report + IndexNow**.
+* **Tài liệu**: `.agents/skills/google-seo-geo/SKILL.md` + `REFERENCE.md` (kèm bộ lệnh Node kiểm toán tự động 38 trang).
 
-### 9. 📍 `geo-personalization` (Cá nhân hóa Theo Vị trí Địa lý)
+### 9. 🔍 `seo-schema-autogen` (Schema.org JSON-LD 2027, Sitelinks & Entity Graph — v5.0)
+* **Mục tiêu**: Chuẩn hóa vòng đời Schema.org 2027 trên **38 trang công khai** (`AutoDealer` E.164 `+84888813838` & Maps `10.843539, 106.776187`, `WebSite` Site Name `"Auto 28"`, `BreadcrumbList` `@id` độc bản, `Article` `inLanguage: "vi"`, `CollectionPage`/`ItemList`/`Car` Lựa chọn B bỏ giá 0đ, `FAQPage` 100% verbatim sau mốc Google ngừng FAQ Rich Results 07/05/2026 & 8 loại Schema khai tử 11/2025–01/2026, loại bỏ `SearchAction` & `HowTo`), ảnh OG `1200×630`, Clean URLs, 301 aliases và chống Soft 404. Liên kết chéo chặt chẽ với `google-seo-geo`.
+
+### 10. 📍 `geo-personalization` (Cá nhân hóa Theo Vị trí Địa lý)
 * **Mục tiêu**: Tự động cập nhật thông tin giao xe tận nhà và Showroom chính Auto 28 TP. Thủ Đức, TP.HCM (`0888 813 838`) theo khu vực khách hàng (TP.HCM, Bình Dương, Đồng Nai & Toàn Quốc).
 
-### 10. 🛡️ `safe-file-refactor` (Safe File Refactoring & Splitting Engine)
+### 11. 🛡️ `safe-file-refactor` (Safe File Refactoring & Splitting Engine)
 * **Mục tiêu**: Engine phân tách tệp lớn (`main.js`, `style.css`, `cars_data.js`) theo chuẩn Martin Fowler 2026 với 3 tầng verification gate không sơ suất.
 
-### 11. 📱 `iphone-native-ui-enforcer` (Giao diện Di động Cao cấp)
+### 12. 📱 `iphone-native-ui-enforcer` (Giao diện Di động Cao cấp)
 * **Mục tiêu**: Đảm bảo giao diện di động mượt mà như app iPhone native: Vùng chạm (Touch Target) >= 48px, Safe Area Padding (`env(safe-area-inset-bottom)`). CẤM Mobile Sticky CTA Bar.
 
-### 12. 🎨 `design-system-guide` (Neural Expressive 2.0)
+### 13. 🎨 `design-system-guide` (Neural Expressive 2.0)
 * **Mục tiêu**: Áp dụng ngôn ngữ thiết kế Liquid Glassmorphic, hiệu ứng mờ kính đa tầng, typography hiện đại và màu sắc harmonious cho toàn bộ các trang dòng xe VinFast.
 
-### 13. 🧠 `thinking-protocol` (Động Cơ Tư Duy Mở Rộng)
+### 14. 🧠 `thinking-protocol` (Động Cơ Tư Duy Mở Rộng)
 * **Mục tiêu**: Phân tích ẩn ý người dùng, phân loại độ phức tạp task, khai báo Confidence Scale và liệt kê 3 rủi ro kỹ thuật lớn nhất trước khi can thiệp mã nguồn.
 
-### 14. ⚖️ `counterfactual-reasoning` (Lập luận Phản thực)
+### 15. ⚖️ `counterfactual-reasoning` (Lập luận Phản thực)
 * **Mục tiêu**: Ngăn chặn "giải pháp đầu tiên xuất hiện trong đầu". Buộc AI phản biện và so sánh ít nhất 2 - 3 phương án kỹ thuật (A/B/C) kèm ưu/nhược điểm (trade-offs) trước khi chốt giải pháp.
 
-### 15. 🔍 `deep-root-cause-analysis` (Chẩn đoán 5 Whys)
+### 16. 🔍 `deep-root-cause-analysis` (Chẩn đoán 5 Whys)
 * **Mục tiêu**: Tuyệt đối cấm band-aid fixes (sửa bề mặt). Đọc log/mã thực tế, áp dụng 5 Whys tìm nguyên nhân kiến trúc gốc rễ và lập Fix Plan trước khi sửa code.
 
-### 16. ✂️ `andrej-karpathy` (Karpathy Mode - Tối giản & Nội soi)
+### 17. ✂️ `andrej-karpathy` (Karpathy Mode - Tối giản & Nội soi)
 * **Mục tiêu**: Đề cao sự đơn giản, không over-engineering. Chỉ sửa đúng những dòng code bị ảnh hưởng (Surgical Precision), giữ nguyên style code hiện tại.
 
-### 17. 🕵️ `scout` (Điều tra Bug & Reproduction)
+### 18. 🕵️ `scout` (Điều tra Bug & Reproduction)
 * **Mục tiêu**: Tìm từng bước tái hiện bug (reproduction steps), xác định chính xác file và dòng code gây lỗi.
 
-### 18. ⚖️ `judge` (Code Review & AI Hallucination Check)
+### 19. ⚖️ `judge` (Code Review & AI Hallucination Check)
 * **Mục tiêu**: Quét code tự động để phát hiện các đoạn code ảo (hallucinated functions/variables) hoặc vi phạm luật dự án.
 
-### 19. 🔄 `refactor-codebase` (Refactor Mã nguồn Tinh gọn)
+### 20. 🔄 `refactor-codebase` (Refactor Mã nguồn Tinh gọn)
 * **Mục tiêu**: Chuẩn hóa HTML5/CSS/Vanilla JS, loại bỏ code thừa, tối ưu dung lượng trang và đảm bảo tính nhất quán giữa các trang xe.
 * **⚠️ CẢNH BÁO TƯƠNG THÍCH**: Skill này chứa code mẫu React/TypeScript không phù hợp với dự án **Vanilla HTML/CSS/JS** này. Chỉ sử dụng phần workflow & checklist, **KHÔNG** áp dụng TypeScript patterns.
 
-### 20. 📝 `update-docs` (Đồng bộ Tài liệu & Mermaid)
+### 21. 📝 `update-docs` (Đồng bộ Tài liệu & Mermaid)
 * **Mục tiêu**: Cập nhật file `README.md`, `SKILLS_MANUAL.md` và sơ đồ Mermaid ngay khi có thay đổi cấu trúc hoặc logic dự án.
 
-### 21. 📁 `file-structure-standard` (Tiêu chuẩn Đặt tên File & Thư mục)
+### 22. 📁 `file-structure-standard` (Tiêu chuẩn Đặt tên File & Thư mục)
 * **Mục tiêu**: Kiểm tra và thực thi tiêu chuẩn quốc tế về đặt tên file và cấu trúc thư mục. Bắt buộc sử dụng lowercase + kebab-case cho mọi file web.
 
-### 22. 🌐 `lang-standards-guardian` (Tiêu chuẩn Ngôn ngữ Quốc tế)
+### 23. 🌐 `lang-standards-guardian` (Tiêu chuẩn Ngôn ngữ Quốc tế)
 * **Mục tiêu**: Kiểm tra và thực thi tiêu chuẩn ngôn ngữ cho 4 tầng kỹ thuật: HTML5, CSS W3C L4, JS ES2025, Node.js OWASP.
 
 ---
 
 > [!IMPORTANT]
-> **Vận hành tự động & Tối ưu Token**: Bộ 22 Skills này đã được tích hợp trực tiếp vào tệp quy tắc [`.agents/AGENTS.md`](file:///Users/phanvu/Desktop/lading-page/.agents/AGENTS.md) theo kiến trúc Modular v3.0 và hệ thống lưu trữ bộ nhớ `.agents/scratch/`.
+> **Vận hành tự động & Tối ưu Token**: Bộ 23 Skills này đã được tích hợp trực tiếp vào tệp quy tắc [`.agents/AGENTS.md`](file:///Users/phanvu/Desktop/lading-page/.agents/AGENTS.md) theo kiến trúc Modular v3.1 và hệ thống lưu trữ bộ nhớ `.agents/scratch/`.
 
 > [!NOTE]
-> **Cập nhật lần cuối**: 2026-12-28 — Bổ sung đặc tả **OpenAI / ChatGPT Ads Measurement Pixel (`oaiq`) + Conversions API (`bzr.openai.com/v1/events`) + GA4 AI Referral/Paid Attribution** chuẩn cuối 2026 (kiểm chứng tam giác từ tài liệu OpenAI, Stape GTM/sGTM, Reddit & cộng đồng Analytics) vào `tracking-pixel-sync` (v2.1), `attribution_tracking_architect` (v3.1), `agent_weights.json`, `landing-page-audit` và cập nhật mốc **38 trang HTML công khai** đồng bộ codebase v2.9.3.
+> **Cập nhật lần cuối**: 2027-01-01 — Xây dựng mới skill chuyên sâu **`google-seo-geo`** (v1.0: `SKILL.md` + `REFERENCE.md`) theo tri thức nền tảng Google Search Central 2027, nâng cấp đồng bộ `seo_specialist` (v4.0), `guide_content_specialist` (v2.1), `web_performance_architect` (v3.1), `agent_weights.json`, `seo-schema-autogen` (v5.0), `landing-page-audit`, `modules/content-cro.md`, `modules/technical.md` lên chuẩn **38 trang công khai** & **Google SEO/GEO 2027** (không sửa mã nguồn production).
 
 

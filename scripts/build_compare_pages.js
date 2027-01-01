@@ -23,11 +23,46 @@ const crypto = require('crypto');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const COMP_DIR = path.join(ROOT_DIR, 'src', 'components');
 const ASSET_VERSION = '2.9.0';
-const CSS_VERSION = '2.9.1';
+const CSS_VERSION = '2.9.7';
+const CAR_MODAL_VERSION = '2.9.7';
 const TRACKING_PIPELINE_VERSION = '2.9.6';
 const UI_EFFECTS_VERSION = '2.9.6';
-const DATE_MODIFIED = '2026-12-28';
+const DATE_MODIFIED = '2027-01-01';
 const DEFAULT_OG = 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg';
+
+const COMPARE_CRITICAL_CSS = `    <style id="critical-css">
+    :root {
+      --color-bg-base: #F3F6FC;
+      --color-surface-glass: #FFFFFF;
+      --color-accent-blue: #2563EB;
+      --color-accent-indigo: #4F46E5;
+      --color-text-primary: #020B14;
+      --color-text-secondary: #1E293B;
+      --color-text-muted: #334155;
+      --border-card: #E1E9F6;
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: #F3F6FC; }
+    body { background-color: #F3F6FC; color: #020B14; font-family: var(--font-body); font-size: 15px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .ambient-canvas-base { position: fixed; inset: 0; z-index: -10; background: radial-gradient(circle at 10% 10%, rgba(96, 165, 250, 0.08) 0%, transparent 40%), #F3F6FC; pointer-events: none; }
+    .floating-nav-capsule { position: fixed; top: 0.75rem; left: 0.75rem; right: 0.75rem; height: 52px; background: rgba(255, 255, 255, 0.98); border: 1px solid rgba(225, 233, 246, 0.95); border-radius: 9999px; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; z-index: 1000; box-shadow: 0 12px 32px -4px rgba(2, 11, 20, 0.12); }
+    .nav-logo { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; letter-spacing: -0.05em; color: #020B14; white-space: nowrap; }
+    .nav-links { display: none; align-items: center; }
+    .nav-link { font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: #1E293B; text-decoration: none; white-space: nowrap; }
+    .btn-nav-hotline { background: #020B14; color: #FFFFFF; height: 38px; padding: 0 1rem; border-radius: 9999px; font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-nav-hamburger { display: none; width: 44px; height: 44px; border: none; background: transparent; align-items: center; justify-content: center; }
+    .btn-nav-hamburger .icon-close { display: none; }
+    @media (min-width: 768px) { .floating-nav-capsule { left: 50%; transform: translateX(-50%); width: 96%; max-width: 58rem; top: 1rem; } .nav-links { display: flex; gap: 1.25rem; } }
+    @media (max-width: 767px) { .btn-nav-hotline { display: none !important; } .btn-nav-hamburger { display: inline-flex; } }
+    .compare-hero { position: relative; padding: 7rem 1.5rem 2rem; max-width: 72rem; margin: 0 auto; text-align: center; }
+    .compare-hero-badge { display: inline-flex; align-items: center; padding: 0.5rem 1.25rem; border-radius: 9999px; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); color: #1D4ED8; font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; }
+    .compare-hero h1 { font-family: var(--font-display); font-size: clamp(1.85rem, 4.4vw, 3rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; color: #020B14; margin: 0 auto 1.25rem; max-width: 56rem; }
+    .text-gradient { background: linear-gradient(90deg, #2563EB, #4F46E5, #EC4899); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .compare-direct-answer { max-width: 56rem; margin: 0 auto 1.5rem; padding: 1.5rem 1.75rem; text-align: left; background: rgba(255, 255, 255, 0.88); border: 1px solid #E1E9F6; border-radius: 24px; }
+    .expressive-modal:not(.open), .gallery-lightbox:not(.open) { display: none !important; }
+    </style>`;
 
 const { COMPARE_PAGES, CROSS_COMPARE_TRIMS, CROSS_COMPARE_ROWS } = require(path.join(ROOT_DIR, 'trims_data.js'));
 
@@ -186,7 +221,8 @@ function buildAutoDealerNode() {
     sameAs: [
       'https://auto28.bonbanh.com/',
       'https://www.facebook.com/otoluotsaigon9/',
-      'https://www.tiktok.com/@auto.2828'
+      'https://www.tiktok.com/@auto.2828',
+      'https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA'
     ],
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Thành phố Hồ Chí Minh' },
@@ -312,9 +348,11 @@ function renderBaseHtml({
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     </noscript>
-    <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=${CSS_VERSION}">
+    <!-- ⚡ CRITICAL ABOVE-THE-FOLD CSS + ASYNC MASTER STYLESHEET (CWV 2027) -->
+${COMPARE_CRITICAL_CSS}
+    <link rel="stylesheet" href="./style.css?v=${CSS_VERSION}" media="print" onload="this.media='all'">
     <noscript>
+        <link rel="stylesheet" href="./style.css?v=${CSS_VERSION}">
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
         </style>
@@ -461,7 +499,7 @@ ${includeLeadModal ? leadModalHtml : ''}
     <!-- ⚡ SCRIPTS LOAD ORDER -->
 ${includeLeadModal ? `    <script src="./cars_data.js?v=${carsDataHash}" defer></script>\n` : ''}${includeTrimsScript ? `    <script src="./trims_data.js?v=${ASSET_VERSION}" defer></script>\n` : ''}    <script src="./modules/tracking-pipeline.js?v=${TRACKING_PIPELINE_VERSION}" defer></script>
     <script src="./modules/ui-effects.js?v=${UI_EFFECTS_VERSION}" defer></script>
-${includeLeadModal ? `    <script src="./modules/car-modal.js?v=2.8.4" defer></script>\n` : ''}    <script src="./modules/trim-compare.js?v=${ASSET_VERSION}" defer></script>
+${includeLeadModal ? `    <script src="./modules/car-modal.js?v=${CAR_MODAL_VERSION}" defer></script>\n` : ''}    <script src="./modules/trim-compare.js?v=${ASSET_VERSION}" defer></script>
     <script type="module" src="./main.js?v=2.8.0"></script>
 
     <!-- ⚡ Speculation Rules API (CWV 2026 Instant Prefetch) -->
@@ -599,6 +637,29 @@ ${buildSsrCarCards(matchedCars)}
                 </a>`;
   }).filter(Boolean).join('\n');
 
+  const relatedShowroomPills = [];
+  if (page.modelSlugs && page.modelSlugs.length > 0) {
+    page.modelSlugs.forEach((mSlug) => {
+      const labelMap = {
+        'vf6': 'VinFast VF 6 lướt', 'vf7': 'VinFast VF 7 lướt', 'vf8': 'VinFast VF 8 lướt',
+        'vf9': 'VinFast VF 9 lướt', 'limo': 'VinFast LIMO Green lướt', 'mpv': 'VinFast MPV 7 lướt',
+        'lux-a': 'VinFast Lux A2.0 lướt', 'lux-sa': 'VinFast Lux SA2.0 lướt', 'fadil': 'VinFast Fadil lướt'
+      };
+      if (labelMap[mSlug]) {
+        relatedShowroomPills.push(`<a href="/${mSlug}" class="model-context-pill">Xem kho ${labelMap[mSlug]} →</a>`);
+      }
+    });
+  }
+  (page.relatedCompares || []).forEach((relSlug) => {
+    const relPage = pageBySlug[relSlug];
+    if (relPage && relPage.primaryShowroomSlug) {
+      relatedShowroomPills.push(`<a href="/${relPage.primaryShowroomSlug}" class="model-context-pill">Xem kho ${escapeHtml(relPage.modelName)} lướt →</a>`);
+    }
+  });
+  const relatedShowroomStripHtml = relatedShowroomPills.length > 0
+    ? `\n            <div class="model-context-links" style="margin-top: 1.25rem;" aria-label="Kho xe VinFast lướt liên quan">\n                ${relatedShowroomPills.join('\n                ')}\n            </div>`
+    : '';
+
   const mainHtml = `        <!-- ⚖️ HERO & DIRECT ANSWER (SEO & AEO 2026) -->
         <section class="compare-hero">
             <nav class="compare-breadcrumb" aria-label="Breadcrumb">
@@ -728,7 +789,7 @@ ${relatedHtml}
                     <span class="compare-related-title">Tất Cả Bảng So Sánh Xe VinFast →</span>
                     <span class="compare-related-sub">Xem danh sách 8 bảng so sánh chuyên sâu và công cụ ghép chéo dòng bất kỳ.</span>
                 </a>
-            </div>
+            </div>${relatedShowroomStripHtml}
         </section>`;
 
   const schemaGraph = [
@@ -951,8 +1012,19 @@ ${ssrHubBodyHtml}
                 <article class="compare-tip-card">
                     <span class="compare-tip-num">e34</span>
                     <h3>VinFast VF e34: Kiểm Tra SOH Pin &amp; Pháp Lý Pin</h3>
-                    <p>Mẫu C-SUV điện tiết kiệm 25% – 35% so với giá ban đầu, có sẵn camera 360° và 6 túi khí. Quan trọng nhất là đọc SOH thực tế từ BMS và kiểm tra lịch sử bảo dưỡng hãng. <a href="/huong-dan-mua-xe-dien" style="color:#2563EB;font-weight:700;">Xem cẩm nang pin →</a></p>
+                    <p>Mẫu C-SUV điện tiết kiệm 25% – 35% so với giá ban đầu, có sẵn camera 360° và 6 túi khí. Quan trọng nhất là đọc SOH thực tế từ BMS và kiểm tra lịch sử bảo dưỡng hãng. <a href="/vfe34" style="color:#2563EB;font-weight:700;">Xem kho VF e34 lướt →</a> · <a href="/huong-dan-mua-xe-dien" style="color:#2563EB;font-weight:700;">Xem cẩm nang pin →</a></p>
                 </article>
+            </div>
+            <div class="model-context-links" style="margin-top: 1.25rem;" aria-label="Xem nhanh kho xe VinFast lướt theo dòng">
+                <a href="/vf6" class="model-context-pill">Kho VinFast VF 6 lướt →</a>
+                <a href="/vf7" class="model-context-pill">Kho VinFast VF 7 lướt →</a>
+                <a href="/vf8" class="model-context-pill">Kho VinFast VF 8 lướt →</a>
+                <a href="/vf9" class="model-context-pill">Kho VinFast VF 9 lướt →</a>
+                <a href="/limo" class="model-context-pill">Kho LIMO Green lướt →</a>
+                <a href="/mpv" class="model-context-pill">Kho VinFast MPV 7 lướt →</a>
+                <a href="/lux-a" class="model-context-pill">Kho Lux A2.0 lướt →</a>
+                <a href="/lux-sa" class="model-context-pill">Kho Lux SA2.0 lướt →</a>
+                <a href="/fadil" class="model-context-pill">Kho VinFast Fadil lướt →</a>
             </div>
         </section>
 

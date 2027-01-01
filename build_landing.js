@@ -1,12 +1,54 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { getModelFaqs, renderModelExpertSection, renderFaqSectionFromList } = require('./scripts/model_seo_profiles.js');
 
-const CAR_FILTER_VERSION = '2.9.5';
-const CAR_MODAL_VERSION = '2.8.4';
+const CSS_VERSION = '2.9.7';
+const CAR_FILTER_VERSION = '2.9.7';
+const CAR_MODAL_VERSION = '2.9.7';
 const AI_VALUATION_VERSION = '2.9.5';
 const TRACKING_PIPELINE_VERSION = '2.9.6';
 const UI_EFFECTS_VERSION = '2.9.6';
+
+const SHOWROOM_CRITICAL_CSS = `    <style id="critical-css">
+    :root {
+      --color-bg-base: #F3F6FC;
+      --color-surface-glass: #FFFFFF;
+      --color-element-glass: rgba(0, 0, 0, 0.03);
+      --color-accent-blue: #2563EB;
+      --color-accent-indigo: #4F46E5;
+      --color-text-primary: #020B14;
+      --color-text-secondary: #1E293B;
+      --color-text-muted: #334155;
+      --gradient-accent: linear-gradient(90deg, #2563EB, #4F46E5);
+      --border-card: #E1E9F6;
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; background-color: #F3F6FC; }
+    body { background-color: #F3F6FC; color: #020B14; font-family: var(--font-body); font-size: 15px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .ambient-canvas-base { position: fixed; inset: 0; z-index: -10; background: radial-gradient(circle at 10% 10%, rgba(96, 165, 250, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 85%, rgba(244, 114, 182, 0.08) 0%, transparent 40%), #F3F6FC; pointer-events: none; }
+    .floating-nav-capsule { position: fixed; top: 0.75rem; left: 0.75rem; right: 0.75rem; height: 52px; background: rgba(255, 255, 255, 0.98); border: 1px solid rgba(225, 233, 246, 0.95); border-radius: 9999px; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; z-index: 1000; box-shadow: 0 12px 32px -4px rgba(2, 11, 20, 0.12); }
+    .nav-logo { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; letter-spacing: -0.05em; color: #020B14; white-space: nowrap; }
+    .nav-links { display: none; align-items: center; }
+    .nav-link { font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: #1E293B; text-decoration: none; white-space: nowrap; }
+    .btn-nav-hotline { background: #020B14; color: #FFFFFF; height: 38px; padding: 0 1rem; border-radius: 9999px; font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-nav-hamburger { display: none; width: 44px; height: 44px; border: none; background: transparent; align-items: center; justify-content: center; }
+    .btn-nav-hamburger .icon-close { display: none; }
+    @media (min-width: 768px) { .floating-nav-capsule { left: 50%; transform: translateX(-50%); width: 96%; max-width: 58rem; top: 1rem; } .nav-links { display: flex; gap: 1.25rem; } }
+    @media (max-width: 767px) { .btn-nav-hotline { display: none !important; } .btn-nav-hamburger { display: inline-flex; } }
+    .hero { position: relative; display: flex; align-items: flex-start; justify-content: center; padding: 7rem 1.5rem 2.5rem; overflow: hidden; }
+    .hero__content { position: relative; z-index: 10; width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .hero__badge { display: inline-block; background: rgba(79, 70, 229, 0.06); border: 1px solid rgba(79, 70, 229, 0.12); padding: 0.375rem 0.875rem; border-radius: 9999px; font-family: var(--font-display); font-weight: 700; font-size: 0.6875rem; letter-spacing: 0.1em; color: #4F46E5; margin-bottom: 1.5rem; text-transform: uppercase; }
+    .hero__headline { font-family: var(--font-display); font-weight: 900; line-height: 1.15; letter-spacing: -0.04em; margin-bottom: 1.25rem; color: #020B14; }
+    .text-gradient { background: linear-gradient(90deg, #2563EB, #4F46E5, #EC4899); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .hero__sub { font-family: var(--font-body); font-size: 16px; font-weight: 500; color: #1E293B; line-height: 1.6; }
+    .bento-filter-pill { width: 100%; max-width: 56rem; background: rgba(255, 255, 255, 0.92); border: 1px solid #E1E9F6; border-radius: 28px; padding: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; box-shadow: 0 16px 36px -10px rgba(2, 11, 20, 0.08); }
+    .expressive-modal:not(.open), .gallery-lightbox:not(.open) { display: none !important; }
+    </style>`;
 
 function getCarsDataHash() {
   try {
@@ -82,7 +124,7 @@ function detectTrimLabel(name, slug) {
 const SEO_ROUTES_CONFIG = {
   'lux-a': {
     modelName: 'VinFast Lux A2.0',
-    titlePrefix: 'Mua Bán VinFast Lux A2.0 Cũ',
+    titlePrefix: 'VinFast Lux A2.0 Lướt',
     isElectric: false,
     lifecycleYears: '2019–2022',
     warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -96,7 +138,7 @@ const SEO_ROUTES_CONFIG = {
   },
   'lux-sa': {
     modelName: 'VinFast Lux SA2.0',
-    titlePrefix: 'Mua Bán VinFast Lux SA2.0 Cũ',
+    titlePrefix: 'VinFast Lux SA2.0 Lướt',
     isElectric: false,
     lifecycleYears: '2019–2022',
     warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -104,13 +146,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh ban đầu',
     heroSubAccent: 'Khung Gầm Chuẩn Đức, Bao Test 176 Hạng Mục.',
     heroZeroAccent: 'Đặt Tìm Chuẩn Hãng Trong 48h.',
-    commitLine: 'SUV 7 chỗ máy 2.0L Turbo nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng, hỗ trợ sang tên trọn gói.',
+    commitLine: 'SUV 7 chỗ máy 2.0L Turbo nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng, hỗ trợ vay 70% và sang tên trọn gói.',
     h2BaseDesc: 'SUV 7 chỗ gầm cao máy 2.0L Turbo BMW N20, kiểm tra khung gầm và bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781707843/inventory/dozwpz3ecfolh3efouce.jpg'
   },
   'fadil': {
     modelName: 'VinFast Fadil',
-    titlePrefix: 'Mua Bán VinFast Fadil Cũ',
+    titlePrefix: 'Mua Bán VinFast Fadil Lướt',
     isElectric: false,
     lifecycleYears: '2019–2022',
     warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -124,7 +166,7 @@ const SEO_ROUTES_CONFIG = {
   },
   'vf3': {
     modelName: 'VinFast VF 3',
-    titlePrefix: 'Mua Bán VinFast VF 3 Cũ Lướt',
+    titlePrefix: 'Mua Bán VinFast VF 3 Lướt',
     isElectric: true,
     lifecycleYears: '2024–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -132,13 +174,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: 'Xe Mua Pin Chính Hãng, Giao Ngay TP.HCM.',
     heroZeroAccent: 'Đặt Tìm Xe Mua Pin Trong 48h.',
-    commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế từ BMS, bao test hãng 176 hạng mục, giao xe tận nhà 24h.',
+    commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và giao xe tận nhà 24h.',
     h2BaseDesc: 'Mini e-SUV đô thị siêu lướt, xe mua pin chính hãng, bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781544317/inventory/kdqmkc6i8urcci3foaew.jpg'
   },
   'vf5': {
     modelName: 'VinFast VF 5 Plus',
-    titlePrefix: 'Mua Bán VinFast VF 5 Plus Cũ',
+    titlePrefix: 'Mua Bán VinFast VF 5 Plus Lướt',
     isElectric: true,
     lifecycleYears: '2023–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -146,13 +188,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: 'SOH > 92%, Bao Test Hãng 176 Hạng Mục.',
     heroZeroAccent: 'Đặt Tìm Đúng Màu Trong 48h.',
-    commitLine: 'Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.',
+    commitLine: 'Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 70% và giao xe 24h.',
     h2BaseDesc: 'A-SUV điện kinh tế tối ưu, đo SOH pin thực tế > 92%, bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709568/inventory/zd6iu9qtpf0jair1jhyx.jpg'
   },
   'vf6': {
     modelName: 'VinFast VF 6',
-    titlePrefix: 'Mua Bán VinFast VF 6 Cũ Lướt',
+    titlePrefix: 'VinFast VF 6 Lướt (Eco, Plus)',
     isElectric: true,
     lifecycleYears: '2023–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -160,13 +202,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: 'Eco/Plus Odo Chuẩn, Bảo Hành Chính Hãng.',
     heroZeroAccent: 'Đặt Tìm Eco/Plus Trong 48h.',
-    commitLine: 'Xe mua pin chính hãng, odo chuẩn, đo SOH pin BMS, bao test hãng 176 hạng mục, hỗ trợ sang tên.',
-    h2BaseDesc: 'B-SUV gia đình hiện đại (Eco / Plus), bảo hành chính hãng dài hạn, hỗ trợ trả góp 80%.',
+    commitLine: 'Xe mua pin chính hãng, odo chuẩn, đo SOH pin BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và sang tên.',
+    h2BaseDesc: 'B-SUV gia đình hiện đại (Eco / Plus), bảo hành chính hãng dài hạn, hỗ trợ trả góp 70%.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709177/inventory/ci5f0omtx7mjovhtvya8.jpg'
   },
   'vf7': {
     modelName: 'VinFast VF 7',
-    titlePrefix: 'Mua Bán VinFast VF 7 Cũ Lướt',
+    titlePrefix: 'VinFast VF 7 Lướt (Eco, Plus)',
     isElectric: true,
     lifecycleYears: '2024–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -174,13 +216,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: 'Eco/Plus AWD, Nguyên Bản 100% Như Mới.',
     heroZeroAccent: 'Đặt Tìm Eco/Plus AWD Trong 48h.',
-    commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.',
+    commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 70%.',
     h2BaseDesc: 'C-SUV thể thao mạnh mẽ (Eco / Plus / Hỏa Long), cam kết nguyên bản 100%, bao test hãng.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709448/inventory/ewa3yyqts4rhldte2buv.jpg'
   },
   'vf8': {
     modelName: 'VinFast VF 8',
-    titlePrefix: 'Mua Bán VinFast VF 8 Cũ Lướt',
+    titlePrefix: 'VinFast VF 8 Lướt (Eco, Plus)',
     isElectric: true,
     lifecycleYears: '2022–2027',
     warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
@@ -188,13 +230,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: '2 Cầu AWD, Bảo Hành Hãng 10 Năm.',
     heroZeroAccent: 'Đặt Tìm Eco/Plus AWD Trong 48h.',
-    commitLine: 'Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 80% và đổi trả 7 ngày.',
+    commitLine: 'Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 70% và đổi trả 7 ngày.',
     h2BaseDesc: 'D-SUV 2 cầu AWD cao cấp (Eco / Plus), cam kết dung lượng pin SOH thực tế, bao test hãng 176 hạng mục.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781705660/inventory/pbrfecxsfpgsfinmzwon.jpg'
   },
   'vf9': {
     modelName: 'VinFast VF 9',
-    titlePrefix: 'Mua Bán VinFast VF 9 Cũ Lướt',
+    titlePrefix: 'VinFast VF 9 Lướt (Eco, Plus)',
     isElectric: true,
     lifecycleYears: '2023–2027',
     warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
@@ -202,13 +244,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: '6/7 Chỗ Chủ Tịch, Bảo Hành Hãng 10 Năm.',
     heroZeroAccent: 'Nhận Đặt Tìm Chuẩn Hãng Trong 48h.',
-    commitLine: 'Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.',
+    commitLine: 'Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục, hỗ trợ vay 70% và bàn giao tận nhà.',
     h2BaseDesc: 'E-SUV Full-size 6 chỗ / 7 chỗ chủ tịch, tiếp nối bảo hành chính hãng 10 năm, bàn giao tận nhà.',
-    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg'
   },
   'vfe34': {
     modelName: 'VinFast VF e34',
-    titlePrefix: 'Mua Bán VinFast VF e34 Cũ Lướt',
+    titlePrefix: 'Mua Bán VinFast VF e34 Lướt',
     isElectric: true,
     lifecycleYears: '2021–2024',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -216,13 +258,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh ban đầu',
     heroSubAccent: 'Đo SOH Pin Thực Tế, Hỗ Trợ Sang Tên.',
     heroZeroAccent: 'Nhận Đặt Tìm Chuẩn Hãng Trong 48h.',
-    commitLine: 'Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin trong 24 giờ.',
+    commitLine: 'Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và chuyển nhượng hợp đồng pin trong 24 giờ.',
     h2BaseDesc: 'C-SUV điện rộng rãi, kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.',
-    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg'
   },
   'limo': {
     modelName: 'VinFast LIMO Green',
-    titlePrefix: 'Mua Bán VinFast LIMO Green Cũ',
+    titlePrefix: 'VinFast LIMO Green Lướt',
     isElectric: true,
     lifecycleYears: '2025–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -230,13 +272,13 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: 'Xe Mua Pin Chính Hãng, Sẵn Giao Ngay.',
     heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
-    commitLine: 'Xe mua pin chính hãng, bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và hỗ trợ sang tên.',
+    commitLine: 'Xe mua pin chính hãng, bao test hãng 176 hạng mục, hỗ trợ vay trả góp 70% và hỗ trợ sang tên.',
     h2BaseDesc: 'MPV điện 7 chỗ xe mua pin chính hãng, hồ sơ pháp lý đầy đủ, hỗ trợ sang tên.',
     ogImage: 'https://res.cloudinary.com/dvh4hnwsy/image/upload/v1781709271/inventory/y0hirczcjktrmkg3hwoq.jpg'
   },
   'mpv': {
     modelName: 'VinFast MPV 7',
-    titlePrefix: 'Mua Bán VinFast MPV 7 Cũ Lướt',
+    titlePrefix: 'Mua Bán VinFast MPV 7 Lướt',
     isElectric: true,
     lifecycleYears: '2026–2027',
     warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -244,9 +286,9 @@ const SEO_ROUTES_CONFIG = {
     savingBase: 'giá lăn bánh xe mới',
     heroSubAccent: '7 Chỗ Đa Dụng, Bao Test 176 Hạng Mục.',
     heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
-    commitLine: 'Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe 24h.',
-    h2BaseDesc: 'MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.',
-    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner.jpg'
+    commitLine: 'Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 70% và giao xe 24h.',
+    h2BaseDesc: 'MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 70%.',
+    ogImage: 'https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg'
   }
 };
 
@@ -442,9 +484,9 @@ function buildDynamicSeoCopy(modelSlug, routeMeta, stats, dateInfo) {
   const { monthYear, vnDate } = dateInfo;
   if (!routeMeta) {
     const pageTitle = `Mua Bán Xe VinFast Cũ Lướt Tháng ${monthYear} | Auto 28`;
-    const metaDesc = `Mua bán xe VinFast cũ lướt tháng ${monthYear} tại Auto 28 TP.HCM: sẵn ${stats.count} xe (${stats.activeModelCount} dòng, ${stats.odoShortText}), bao test 176 hạng mục.`;
+    const metaDesc = `Mua bán xe VinFast cũ lướt tháng ${monthYear} tại Auto 28 TP.HCM: sẵn ${stats.count} xe (${stats.activeModelCount} dòng, ${stats.odoShortText}), vay 70%, bao test 176 hạng mục.`;
     const heroHeadlineHtml = `Mua Bán Xe VinFast Cũ Lướt Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${stats.count} Xe Tuyển Chọn, Bao Test Hãng 176 Hạng Mục.</span>`;
-    const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${stats.count} xe VinFast cũ lướt chính hãng thuộc ${stats.activeModelCount} dòng xe (${stats.topModelsSummary}...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 80% và đổi trả 7 ngày.`;
+    const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${stats.count} xe VinFast cũ lướt chính hãng thuộc ${stats.activeModelCount} dòng xe (${stats.topModelsSummary}...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 70% và đổi trả 7 ngày.`;
     const h2Title = `Kho Xe VinFast Cũ Lướt Tháng ${monthYear} (${stats.count} Xe)`;
     const h2Desc = `Cập nhật ${vnDate}: sẵn ${stats.count} xe thuộc ${stats.activeModelCount} dòng VinFast • ${stats.odoShortText} • Bao test hãng 176 hạng mục, hỗ trợ sang tên.`;
     return { pageTitle, metaDesc, heroHeadlineHtml, heroDirectAnswer, h2Title, h2Desc };
@@ -453,8 +495,8 @@ function buildDynamicSeoCopy(modelSlug, routeMeta, stats, dateInfo) {
   const pageTitle = `${routeMeta.titlePrefix} Tháng ${monthYear} | Auto 28`;
   if (stats.count > 0) {
     const yearPart = stats.yearSpan ? ` ${stats.yearSpan}` : '';
-    const metaDesc = `Mua bán ${routeMeta.modelName} cũ uy tín tháng ${monthYear} tại Auto 28 TP.HCM: sẵn ${stats.count} xe${yearPart}, ${stats.odoShortText}, bao test 176 hạng mục.`;
-    const heroHeadlineHtml = `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${stats.count} Xe ${routeMeta.heroSubAccent}</span>`;
+    const metaDesc = `Mua bán xe ${routeMeta.modelName} cũ lướt tháng ${monthYear} tại Auto 28 TP.HCM: sẵn ${stats.count} xe${yearPart}, ${stats.odoShortText}, tiết kiệm ${routeMeta.savingPct}, bao test 176 mục.`;
+    const heroHeadlineHtml = `Mua Bán Xe ${routeMeta.modelName} Lướt Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${stats.count} Xe ${routeMeta.heroSubAccent}</span>`;
     const detailBits = [stats.trimSummary, stats.yearSpan, stats.odoShortText, routeMeta.isElectric ? stats.batterySummary : ''].filter(Boolean);
     const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${stats.count} xe ${routeMeta.modelName} cũ lướt (${detailBits.join(', ')}) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`;
     const h2Title = `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear} (${stats.count} Xe)`;
@@ -462,8 +504,8 @@ function buildDynamicSeoCopy(modelSlug, routeMeta, stats, dateInfo) {
     return { pageTitle, metaDesc, heroHeadlineHtml, heroDirectAnswer, h2Title, h2Desc };
   }
 
-  const metaDesc = `Mua bán ${routeMeta.modelName} cũ lướt uy tín tháng ${monthYear} tại Auto 28 TP.HCM. Đặt tìm xe trong 48h, tiết kiệm ${routeMeta.savingPct}, bao test 176 hạng mục.`;
-  const heroHeadlineHtml = `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">${routeMeta.heroZeroAccent}</span>`;
+  const metaDesc = `Mua bán xe ${routeMeta.modelName} cũ lướt tháng ${monthYear} tại Auto 28 TP.HCM. Đặt tìm trong 48h, tiết kiệm ${routeMeta.savingPct}, vay 70%, bao test 176 hạng mục.`;
+  const heroHeadlineHtml = `Mua Bán Xe ${routeMeta.modelName} Lướt Tháng ${monthYear} – <br><span class="text-gradient">${routeMeta.heroZeroAccent}</span>`;
   const heroDirectAnswer = `Cập nhật tháng ${monthYear} (${vnDate}): Xe ${routeMeta.modelName} cũ lướt (đời ${routeMeta.lifecycleYears}) tại Auto 28 vừa bàn giao hết trong đợt gần nhất. Showroom tiếp nhận xe mới mỗi ngày tại TP.HCM, Bình Dương, Đồng Nai và nhận đặt tìm đúng phiên bản trong 48h — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`;
   const h2Title = `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear}`;
   const h2Desc = `Vòng đời ${routeMeta.lifecycleYears} • Nhận đặt tìm đúng phiên bản & màu sắc trong 48h • ${routeMeta.h2BaseDesc}`;
@@ -590,6 +632,9 @@ function buildSsrCarsGridHtml(modelSlug) {
       ? vehicles.filter(car => detectModelSlug(car.name) === modelSlug)
       : vehicles;
     const matchCount = targetVehicles.length;
+    const firstImgUrl = (targetVehicles[0] && targetVehicles[0].image_url)
+      ? formatUrl(targetVehicles[0].image_url, 400)
+      : '';
 
     const html = targetVehicles.map((car, idx) => {
       const nameLower = (car.name || '').toLowerCase();
@@ -640,7 +685,7 @@ function buildSsrCarsGridHtml(modelSlug) {
                 </div>
             </article>`;
     }).join('\n');
-    return { html, matchCount, vehicles };
+    return { html, matchCount, vehicles, firstImgUrl };
   } catch (e) {
     return null;
   }
@@ -661,11 +706,58 @@ function generateShowroomHtml(modelSlug) {
   const ssrCarsResult = buildSsrCarsGridHtml(modelSlug);
   const ssrCarsHtml = ssrCarsResult ? ssrCarsResult.html : null;
   const matchCount = ssrCarsResult ? ssrCarsResult.matchCount : 0;
+  const firstImgUrl = ssrCarsResult ? (ssrCarsResult.firstImgUrl || '') : '';
   const allVehicles = ssrCarsResult ? ssrCarsResult.vehicles : [];
   const inventoryStats = computeInventoryStats(allVehicles, modelSlug || 'all');
   const seoCopy = buildDynamicSeoCopy(modelSlug || 'all', routeMeta, inventoryStats, dateInfo);
   const pageTitle = seoCopy.pageTitle;
   const metaDesc = seoCopy.metaDesc;
+
+  const modelExpertHtml = renderModelExpertSection(modelSlug);
+  const modelFaqs = getModelFaqs(modelSlug);
+  const defaultHomepageFaqs = [
+    {
+      q: 'Mua xe VinFast lướt ở đâu uy tín tại TP. Hồ Chí Minh?',
+      a: 'Showroom Auto 28 (tại số 8F Đường Trịnh Hoài Đức, Phường Hiệp Phú, TP. Thủ Đức, TP. Hồ Chí Minh) là địa chỉ chuyên kinh doanh xe VinFast lướt uy tín hàng đầu. Toàn bộ xe (VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Lux A, Lux SA, Fadil) đều có odo chuẩn, sơn zin, cam kết bao test hãng 176 hạng mục tại xưởng dịch vụ chính hãng VinFast, hỗ trợ sang tên trọn gói trong ngày và bảo hành pin chu đáo.'
+    },
+    {
+      q: 'Thủ tục chuyển nhượng hợp đồng pin xe điện có phức tạp không?',
+      a: 'Hoàn toàn không phức tạp. Auto 28 phối hợp chặt chẽ trực tiếp với VinFast hỗ trợ trọn gói thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ. Khách hàng chỉ cần ký giấy ủy quyền mua bán xe và nhận bàn giao xe.'
+    },
+    {
+      q: 'Xe đang vay ngân hàng / trả góp có giao dịch được không?',
+      a: 'Hoàn toàn được! Auto 28 hỗ trợ nguồn vốn tất toán toàn bộ số tiền vay ngân hàng ngay trong ngày, giải phóng giấy tờ xe bản gốc để tiến hành mua bán đúng luật pháp Việt Nam.'
+    },
+    {
+      q: 'Quy trình kiểm định 176 hạng mục gồm những gì?',
+      a: 'Kiểm định toàn diện 4 trụ cột: (1) Thân vỏ & Khung gầm 52 mục không đâm đụng, (2) Pin & Hệ thống điện 44 mục đo SOH thực tế từ BMS, (3) Động cơ điện & Truyền động 42 mục, (4) Quét phần mềm OBD-II & ADAS 38 mục.'
+    },
+    {
+      q: 'Mức giá thu mua xe của Auto 28 được tính toán như thế nào?',
+      a: 'Auto 28 liên tục cập nhật dữ liệu giao dịch thực tế trên thị trường để đưa ra mức giá thu mua sát nhất với giá trị xe, tuyệt đối không ép giá và đảm bảo quyền lợi tối đa cho khách hàng.'
+    },
+    {
+      q: 'Xe VinFast lướt mua tại Auto 28 có được bảo hành chính hãng không?',
+      a: 'Có. Toàn bộ xe VinFast lướt sử dụng cá nhân bán ra đều tiếp nối chế độ bảo hành chính hãng trên Sổ bảo hành điện tử: bảo hành xe 7 - 10 năm (160.000 - 200.000 km) và bảo hành pin cao áp 8 - 10 năm tùy dòng xe (xe từng chạy dịch vụ thương mại áp dụng mốc 3 năm hoặc 100.000 km theo quy định hãng) tại tất cả xưởng dịch vụ VinFast trên toàn quốc.'
+    },
+    {
+      q: 'Auto 28 có giao xe tận nhà tại Bình Dương, Đồng Nai, Long An không?',
+      a: 'Có. Auto 28 cung cấp dịch vụ giao xe bằng xe cứu hộ chuyên dụng tận nơi tại TP.HCM, Bình Dương, Đồng Nai, Long An, Vũng Tàu, Tây Ninh và các tỉnh phía Nam trong vòng 24 giờ.'
+    }
+  ];
+  const activeFaqs = modelFaqs || defaultHomepageFaqs;
+  const faqSchemaJson = JSON.stringify({
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: activeFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  }, null, 10).replace(/^\{/, '        {').replace(/\}$/, '        }');
 
   const inventoryItemListJson = JSON.stringify(buildInventoryItemList(modelSlug, canonicalUrl, allVehicles, dateInfo), null, 10).replace(/^\{/, '        {').replace(/\}$/, '        }');
   const collectionPageJson = JSON.stringify({
@@ -698,7 +790,8 @@ function generateShowroomHtml(modelSlug) {
   const comparisonMatrixHtml = fs.existsSync(path.join(compDir, 'comparison_matrix.html')) ? fs.readFileSync(path.join(compDir, 'comparison_matrix.html'), 'utf8') : '';
   const socialProofHtml = fs.readFileSync(path.join(compDir, 'social_proof.html'), 'utf8');
   const emptyModelLabel = routeMeta ? routeMeta.modelName : 'VinFast';
-  const emptyStateHtml = `        <div id="cars-empty-state" class="cars-empty-state" style="display: ${matchCount === 0 ? 'flex' : 'none'};">
+  const emptyStateHtml = matchCount === 0
+    ? `        <div id="cars-empty-state" class="cars-empty-state" style="display: flex;">
             <span class="cars-empty-badge">Kho xe cập nhật hàng ngày</span>
             <h3 id="cars-empty-title" class="cars-empty-title">Xe ${emptyModelLabel} Lướt Hiện Đã Bàn Giao Hết Trong Hôm Nay</h3>
             <p id="cars-empty-desc" class="cars-empty-desc">Auto 28 đang tiếp nhận thêm xe ${emptyModelLabel} lướt chính chủ mỗi ngày (${routeMeta && !routeMeta.isElectric ? 'odo chuẩn, máy móc nguyên bản' : 'xe mua pin, odo chuẩn'}, bao test hãng 176 hạng mục). Liên hệ Hotline/Zalo để nhận thông báo sớm nhất ngay khi xe về showroom.</p>
@@ -707,7 +800,8 @@ function generateShowroomHtml(modelSlug) {
                 <a href="/#product-grid-section" data-filter-link="all" class="cars-empty-btn-secondary">Xem Tất Cả Xe Sẵn Giao</a>
             </div>
             <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>
-        </div>`;
+        </div>`
+    : `        <div id="cars-empty-state" class="cars-empty-state" style="display: none;" data-nosnippet></div>`;
   const compareBannerCfg = COMPARE_BANNER_CONFIG[modelSlug] || COMPARE_BANNER_CONFIG['all'];
   const compareBannerHtml = `        <div id="showroom-compare-banner" class="showroom-compare-banner">
             <div class="showroom-compare-text">
@@ -731,7 +825,9 @@ function generateShowroomHtml(modelSlug) {
       .replace(`class="filter-pill" data-filter="${modelSlug}"`, `class="filter-pill active" data-filter="${modelSlug}"`);
   }
   const processHtml = fs.existsSync(path.join(compDir, 'process.html')) ? fs.readFileSync(path.join(compDir, 'process.html'), 'utf8') : '';
-  const faqAccordionHtml = fs.readFileSync(path.join(compDir, 'faq_accordion.html'), 'utf8');
+  const faqAccordionHtml = modelFaqs
+    ? renderFaqSectionFromList(modelFaqs, `Câu hỏi thường gặp khi mua ${routeMeta.modelName} lướt`)
+    : fs.readFileSync(path.join(compDir, 'faq_accordion.html'), 'utf8');
   const locationMapHtml = fs.readFileSync(path.join(compDir, 'location_map.html'), 'utf8');
   const footerHtml = fs.readFileSync(path.join(compDir, 'footer.html'), 'utf8');
   const leadModalHtml = fs.readFileSync(path.join(compDir, 'lead_modal.html'), 'utf8');
@@ -782,16 +878,18 @@ ${ogImageDimensionsMeta}
     <link rel="preload" as="script" href="./cars_data.js?v=${carsDataHash}">
     <link rel="preload" as="script" href="./modules/car-modal.js?v=${CAR_MODAL_VERSION}">
     <link rel="modulepreload" href="./main.js?v=2.8.0">
-    <link rel="preload" as="style" href="./style.css?v=2.9.1">
+${firstImgUrl ? `    <link rel="preload" as="image" href="${firstImgUrl}" fetchpriority="high">\n` : ''}    <link rel="preload" as="style" href="./style.css?v=${CSS_VERSION}">
     
     <!-- ⚡ ASYNC GOOGLE FONTS (ZERO EXTERNAL RENDER-BLOCKING) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap">
     </noscript>
-    <!-- 🎨 CRITICAL CSS DESIGN SYSTEM (NEURAL EXPRESSIVE 2.0) -->
-    <link rel="stylesheet" href="./style.css?v=2.9.1">
+    <!-- ⚡ CRITICAL ABOVE-THE-FOLD CSS + ASYNC MASTER STYLESHEET (CWV 2027) -->
+${SHOWROOM_CRITICAL_CSS}
+    <link rel="stylesheet" href="./style.css?v=${CSS_VERSION}" media="print" onload="this.media='all'">
     <noscript>
+        <link rel="stylesheet" href="./style.css?v=${CSS_VERSION}">
         <style>
             .reveal { opacity: 1 !important; transform: none !important; }
         </style>
@@ -869,7 +967,8 @@ ${ogImageDimensionsMeta}
           "sameAs": [
             "https://auto28.bonbanh.com/",
             "https://www.facebook.com/otoluotsaigon9/",
-            "https://www.tiktok.com/@auto.2828"
+            "https://www.tiktok.com/@auto.2828",
+            "https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA"
           ],
           "areaServed": [
             { "@type": "AdministrativeArea", "name": "Thành phố Hồ Chí Minh" },
@@ -977,68 +1076,7 @@ ${ogImageDimensionsMeta}
             }` : ''}
           ]
         },
-        {
-          "@type": "FAQPage",
-          "@id": "${canonicalUrl}#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Mua xe VinFast lướt ở đâu uy tín tại TP. Hồ Chí Minh?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Showroom Auto 28 (tại số 8F Đường Trịnh Hoài Đức, Phường Hiệp Phú, TP. Thủ Đức, TP. Hồ Chí Minh) là địa chỉ chuyên kinh doanh xe VinFast lướt uy tín hàng đầu. Toàn bộ xe (VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Lux A, Lux SA, Fadil) đều có odo chuẩn, sơn zin, cam kết bao test hãng 176 hạng mục tại xưởng dịch vụ chính hãng VinFast, hỗ trợ sang tên trọn gói trong ngày và bảo hành pin chu đáo."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Thủ tục chuyển nhượng hợp đồng pin xe điện có phức tạp không?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Hoàn toàn không phức tạp. Auto 28 phối hợp chặt chẽ trực tiếp với VinFast hỗ trợ trọn gói thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ. Khách hàng chỉ cần ký giấy ủy quyền mua bán xe và nhận bàn giao xe."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Xe đang vay ngân hàng / trả góp có giao dịch được không?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Hoàn toàn được! Auto 28 hỗ trợ nguồn vốn tất toán toàn bộ số tiền vay ngân hàng ngay trong ngày, giải phóng giấy tờ xe bản gốc để tiến hành mua bán đúng luật pháp Việt Nam."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Quy trình kiểm định 176 hạng mục gồm những gì?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Kiểm định toàn diện 4 trụ cột: (1) Thân vỏ & Khung gầm 52 mục không đâm đụng, (2) Pin & Hệ thống điện 44 mục đo SOH thực tế từ BMS, (3) Động cơ điện & Truyền động 42 mục, (4) Quét phần mềm OBD-II & ADAS 38 mục."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Mức giá thu mua xe của Auto 28 được tính toán như thế nào?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Auto 28 liên tục cập nhật dữ liệu giao dịch thực tế trên thị trường để đưa ra mức giá thu mua sát nhất với giá trị xe, tuyệt đối không ép giá và đảm bảo quyền lợi tối đa cho khách hàng."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Xe VinFast lướt mua tại Auto 28 có được bảo hành chính hãng không?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Có. Toàn bộ xe VinFast lướt sử dụng cá nhân bán ra đều tiếp nối chế độ bảo hành chính hãng trên Sổ bảo hành điện tử: bảo hành xe 7 - 10 năm (160.000 - 200.000 km) và bảo hành pin cao áp 8 - 10 năm tùy dòng xe (xe từng chạy dịch vụ thương mại áp dụng mốc 3 năm hoặc 100.000 km theo quy định hãng) tại tất cả xưởng dịch vụ VinFast trên toàn quốc."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Auto 28 có giao xe tận nhà tại Bình Dương, Đồng Nai, Long An không?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Có. Auto 28 cung cấp dịch vụ giao xe bằng xe cứu hộ chuyên dụng tận nơi tại TP.HCM, Bình Dương, Đồng Nai, Long An, Vũng Tàu, Tây Ninh và các tỉnh phía Nam trong vòng 24 giờ."
-              }
-            }
-          ]
-        },
+${faqSchemaJson},
 ${collectionPageJson},
 ${inventoryItemListJson}
       ]
@@ -1149,7 +1187,7 @@ ${inventoryItemListJson}
 
     ${productGridHtml}
 
-    ${comparisonMatrixHtml}
+${modelExpertHtml ? `${modelExpertHtml}\n\n` : ''}    ${comparisonMatrixHtml}
 
     ${socialProofHtml}
 

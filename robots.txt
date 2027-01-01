@@ -1,5 +1,10 @@
-# Auto 28 — Robots.txt Standard (RFC 9309 Compliant + GEO/AEO 2026 3-Tier AI Crawlers)
+# Auto 28 — Robots.txt Standard (RFC 9309 Compliant + Google SEO & GEO 2027 3-Tier AI Crawlers)
 # Note: Every User-agent group explicitly repeats Disallow rules because RFC 9309 does NOT inherit from User-agent: *
+# Google AI 3-Layer Policy (2027):
+#   - Tier 1 Search & Grounding (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot): ALLOW
+#   - Tier 2 Live User Fetchers (ChatGPT-User, Claude-User, Perplexity-User): ALLOW
+#   - Tier 3 Training & Control Tokens (Google-Extended, IETF AIPREF __usage_ai-training, GPTBot, ClaudeBot): ALLOW (brand visibility)
+#   - Search Generative AI Control is enabled in Google Search Console; page-level modal/popup noise guarded via data-nosnippet
 
 User-agent: *
 Allow: /
@@ -21,8 +26,9 @@ Disallow: /package-lock.json
 Disallow: /*.pdf$
 Disallow: /*.pptx$
 
-# 🤖 GEO & AEO 2026 — Tier 1: Search & AI Retrieval Indexers
+# 🤖 GEO & AEO 2027 — Tier 1: Search & AI Retrieval Indexers
 User-agent: Googlebot
+User-agent: GoogleOther
 User-agent: Bingbot
 User-agent: OAI-SearchBot
 User-agent: Claude-SearchBot
@@ -46,10 +52,11 @@ Disallow: /package-lock.json
 Disallow: /*.pdf$
 Disallow: /*.pptx$
 
-# 🤖 GEO & AEO 2026 — Tier 2: Live User-Triggered AI Fetchers
+# 🤖 GEO & AEO 2027 — Tier 2: Live User-Triggered AI Fetchers & Ads Verification
 User-agent: ChatGPT-User
 User-agent: Claude-User
 User-agent: Perplexity-User
+User-agent: OAI-AdsBot
 Allow: /
 Disallow: /scratch/
 Disallow: /.agents/
@@ -69,7 +76,7 @@ Disallow: /package-lock.json
 Disallow: /*.pdf$
 Disallow: /*.pptx$
 
-# 🤖 GEO & AEO 2026 — Tier 3: Training Crawlers & Control Tokens
+# 🤖 GEO & AEO 2027 — Tier 3: Training Crawlers & Control Tokens (incl. IETF AIPREF __usage_ai-training opt-in)
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Applebot-Extended

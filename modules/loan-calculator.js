@@ -258,7 +258,7 @@
 "💳 Tổng thanh toán (Gốc + Lãi): " + formatVND(calc.totalOverallCost) + "\n" +
 "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
 "🛡️ CHÍNH SÁCH HỖ TRỢ VAY TẠI AUTO 28:\n" +
-"✓ Vay tối đa 50% - 60% giá trị xe lướt, thời hạn tối đa 5 năm (60 tháng).\n" +
+"✓ Vay tối đa 70% giá trị xe lướt, thời hạn tối đa 5 năm (60 tháng).\n" +
 "✓ Duyệt hồ sơ nhanh qua CCCD trong 15 phút, giải ngân 24h.\n\n" +
 "📞 Hotline tư vấn: 0888.81.38.38\n" +
 "📍 Showroom: 8F Trịnh Hoài Đức, P. Hiệp Phú, TP. Thủ Đức, TP.HCM\n" +

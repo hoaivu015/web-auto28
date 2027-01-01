@@ -61,23 +61,24 @@ Tài liệu này chứa các quy tắc nghiệp vụ, giải pháp thiết kế 
 
 ---
 
-## 🤖 3. GENERATIVE ENGINE OPTIMIZATION - TỐI ƯU HÓA SEO AI (GEO) (20%)
+## 🤖 3. GOOGLE SEO & GENERATIVE ENGINE OPTIMIZATION — CHUẨN 2027 (20%)
 
-Các mô hình tìm kiếm AI (ChatGPT Search, Gemini, Perplexity, Google AI Overviews) ưu tiên trích xuất nội dung từ các trang web có tính máy đọc cao và thông tin thực tế.
+Các mô hình tìm kiếm AI (Google AI Overviews, Google AI Mode, ChatGPT Search, Perplexity, Microsoft Copilot) ưu tiên trích xuất nội dung từ các trang web có HTML SSR sạch, dữ liệu thực tế mới nhất và cấu trúc đoạn độc lập. Tham chiếu playbook đầy đủ tại `.agents/skills/google-seo-geo/SKILL.md`.
 
-### Tính Khả Đọc Máy (Machine Readability & SSR/Static Content)
-*   Nội dung cốt lõi của Landing Page phải hiển thị trực tiếp trên HTML tĩnh (Static HTML / SSR), không phụ thuộc vào JS Client-Side render chậm làm AI Bot bỏ qua.
+### Tính Khả Đọc Máy, Googlebot 2MB Cap & Factual Freshness (Jan 2027 Core Update)
+*   Nội dung cốt lõi hiển thị trực tiếp trên HTML tĩnh (SSR), dung lượng HTML `< 250 KB` (tránh Googlebot 2MB uncompressed cap cắt cụt JSON-LD/nội dung cuối trang).
+*   Dữ liệu tồn kho, đời xe (2019–2027), ODO và mức tiết kiệm `%` cập nhật thực chất từ `cars_data.js` (**CẤM fake date churn**). Giữ tỷ lệ trùng lặp Near-Duplicate `< 60%` giữa 12 trang dòng xe để tránh chính sách *Scaled Content Abuse*.
 
-### Cấu trúc Answer-First (50-Word Rule) & Dữ liệu Độc quyền
-*   2 câu đầu tiên dưới mỗi heading câu hỏi trả lời trực diện bằng câu khẳng định (cốt lõi giá bán, tình trạng xe, bảo hành ở 150–200 từ đầu trang).
+### Cấu trúc Answer-First, Passage Citability (40–80 từ) & Query Fan-Out (MUVERA)
+*   2 câu đầu dưới mỗi heading câu hỏi và đoạn mở đầu 50–150 từ trả lời trực diện bằng câu khẳng định, tự đứng độc lập để MUVERA / Query Fan-Out trích xuất được cho các câu hỏi phụ (giá/tiết kiệm `%`, so sánh phiên bản, rủi ro pin, bảo hành 7–10 năm, pháp lý sang tên, trả góp).
 *   Đưa số liệu kiểm chứng được (+30–40% tỷ lệ trích dẫn AI): kiểm định 176 hạng mục, SOH pin thực tế BMS, thời gian giao xe 24h, đổi trả 7 ngày.
 
-### Schema JSON-LD 2026, Google Sitelinks & AI Search Ecosystem
-*   Khai báo đầy đủ dữ liệu cấu trúc thực thể (dùng domain canonical `https://www.auto28.com.vn` và Site Name đồng nhất `"Auto 28"`):
-    *   **Rich Results còn hiệu lực**: `AutoDealer`/`LocalBusiness` (`#autodealer` — Thủ Đức TP.HCM, hotline E.164 `+84888813838`, tọa độ Maps `10.843539, 106.776187`, `logo.jpg` 512×512, `og-banner.jpg` 1024×380, giờ mở cửa `08:00-19:30`), `WebSite` (`#website` — `name: "Auto 28"`, **KHÔNG dùng `SearchAction`**), `BreadcrumbList` (`@id` độc bản từng trang), `Article` (trang cẩm nang).
-    *   **Entity / AI Grounding (đã ngừng Google Rich Results)**: `ItemList`/`Car`/`Offer` (Vehicle Listing retired giữa 2025 → giữ theo **Lựa chọn B**: sinh động từ `cars_data.js`, bỏ `offers`/`price` khi `sale_price === 0`, 0 Microdata `Car` lỗi); `FAQPage` (FAQ Rich Results retired 07/05/2026 → chỉ giữ khi **khớp 100% verbatim** với visible HTML); **KHÔNG bắt buộc `HowTo`** (retired 09/2023).
-*   **3-Tier AI Crawlers, `llms.txt` & IndexNow**: `robots.txt` cho phép AI Search Indexers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`) & Live Fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`); duy trì `llms.txt` / `llms-full.txt` đồng bộ cho AI agents; dùng **IndexNow** cho Bing/Copilot/ChatGPT Search và theo dõi **GSC Generative AI Performance Report** cho AI Overviews & AI Mode.
-*   **Clean URLs & Static Model Parity**: Link nội bộ không chứa `.html` hay `?filter=`; 12 trang dòng xe `<slug>.html` được xuất tĩnh từ `build_landing.js` và khớp `vercel.json` rewrite; 6 alias cũ dùng 301 permanent redirect; `sitemap.xml` loại bỏ hoàn toàn `/auto28-studio` `noindex`; trang 0 xe hiển thị `#cars-empty-state` chống Soft 404.
+### Schema JSON-LD 2027, 3-Layer AI Controls & Multi-Platform Telemetry
+*   Khai báo đầy đủ dữ liệu cấu trúc thực thể trên **38 trang công khai** (domain `https://www.auto28.com.vn`, Site Name `"Auto 28"`):
+    *   **Rich Results còn hiệu lực**: `AutoDealer`/`LocalBusiness` (`#autodealer` — Thủ Đức TP.HCM, hotline E.164 `+84888813838`, tọa độ Maps `10.843539, 106.776187`, `logo.jpg` `512×512`, `og-banner-1200x630.jpg` `1200×630`, giờ mở cửa `08:00-19:30`), `WebSite` (`#website` — `name: "Auto 28"`, **KHÔNG dùng `SearchAction`**), `BreadcrumbList` (`@id` độc bản từng trang), `Article` (`inLanguage: "vi"`).
+    *   **Entity / AI Grounding (đã ngừng Google Rich Results)**: `CollectionPage`/`ItemList`/`Car` (Vehicle Listing retired 06/2025–01/2026 → Lựa chọn B: lọc `SOLD`, bỏ `offers`/`price` khi `sale_price === 0`, 0 Microdata `Car` lỗi); `FAQPage` (FAQ Rich Results retired 07/05/2026 → chỉ giữ khi **khớp 100% verbatim** với visible HTML); **KHÔNG dùng** `HowTo` (09/2023) và 7 loại retired 11/2025–01/2026 (`Practice Problems`, `Course Info`, `Claim Review`, `Estimated Salary`, `Learning Video`, `Special Announcement`, `Book Actions`).
+*   **3-Layer AI Controls, 3-Tier Crawlers, `llms.txt` & IndexNow**: Phân tách `Google-Extended` / IETF AIPREF `__usage_ai-training` (training) vs **GSC Search Generative AI Control** (AI Overviews/AI Mode) vs `nosnippet`/`data-nosnippet` (preview); `robots.txt` RFC 9309 mở Tier 1/2 AI Search Bots; duy trì `llms.txt` / `llms-full.txt` (38 URLs); dùng **IndexNow** nuôi Bing/Copilot/ChatGPT Search; theo dõi **GSC Generative AI Report / API (`scope: "generativeAi"`)** + **Bing AI Performance Report**.
+*   **Clean URLs & Static Model Parity**: Link nội bộ không chứa `.html` hay `?filter=`; 12 trang dòng xe `<slug>.html` & 9 trang `so-sanh-*.html` xuất tĩnh khớp `vercel.json` rewrite; 6 alias cũ dùng 301 permanent redirect; `sitemap.xml` đúng **38 URL công khai** (loại `/auto28-studio` `noindex`); trang 0 xe hiển thị `#cars-empty-state` chống Soft 404.
 
 ### Bảng biểu, Danh sách & Conversational FAQ
 *   Trình bày so sánh thông số các phiên bản xe bằng thẻ `<table>`.

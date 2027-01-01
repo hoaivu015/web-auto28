@@ -2,6 +2,7 @@
 
 > Website chính thức: https://www.auto28.com.vn  
 > Gian hàng Bonbanh: https://auto28.bonbanh.com/  
+> Kênh YouTube chính thức: https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA  
 > Hotline / Zalo: 0888.81.38.38  
 > Địa chỉ: 8F Đường Trịnh Hoài Đức, Phường Hiệp Phú, TP. Thủ Đức (Quận 9 cũ), TP. Hồ Chí Minh  
 > Khu vực phục vụ tận nhà 24/7: TP. Hồ Chí Minh, Bình Dương, Đồng Nai, Long An, Bà Rịa - Vũng Tàu, Tây Ninh và Toàn Quốc.
@@ -39,7 +40,7 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 1. **Kiểm Định 176 Hạng Mục**: Bao test toàn diện tại bất kỳ đại lý chính hãng VinFast hoặc gara theo chỉ định của khách hàng.
 2. **Cam Kết Pin Xe Điện**: Cam kết dung lượng pin thực tế (SOH > 90%), hỗ trợ thủ tục sang tên hợp đồng thuê pin chính chủ trong 24 giờ hoặc bàn giao xe mua pin đầy đủ chứng từ.
 3. **Bảo Vệ Đổi Trả 7 Ngày**: Trải nghiệm lái thử 7 ngày, hoàn tiền 100% nếu phát hiện sai cam kết chất lượng ban đầu.
-4. **Hỗ Trợ Tài Chính**: Hỗ trợ vay trả góp ngân hàng 50% – 60% giá trị xe điện lướt (tối đa 5 năm / 60 tháng, lên đến 70% tùy hồ sơ), duyệt hồ sơ nhanh trong ngày.
+4. **Hỗ Trợ Tài Chính**: Hỗ trợ vay trả góp ngân hàng đến 70% giá trị xe lướt (tối đa 5 năm / 60 tháng), duyệt hồ sơ nhanh trong 24 giờ.
 5. **Thu Mua & Định Giá AI Tận Nhà**: Định giá xe nhanh trong 2 phút bằng thuật toán dữ liệu thị trường, giải ngân tất toán ngân hàng trong ngày.
 
 ## Bảng So Sánh Quyền Lợi: Mua Xe Tại Auto 28 vs Thị Trường Ngoài
@@ -89,4 +90,5 @@ Auto 28 là hệ thống chuyên mua bán, ký gửi và định giá xe điện
 - Hướng Dẫn Mua Xe Điện: https://www.auto28.com.vn/huong-dan-mua-xe-dien
 - Hướng Dẫn Pháp Lý & Pin: https://www.auto28.com.vn/huong-dan-phap-ly
 - Gian Hàng Bonbanh: https://auto28.bonbanh.com/
+- Kênh YouTube Auto 28: https://www.youtube.com/channel/UCJAops-Jn32BA6vmMYV5vhA
 - Tài Liệu Chi Tiết Đầy Đủ: https://www.auto28.com.vn/llms-full.txt

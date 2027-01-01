@@ -98,7 +98,7 @@
         const batteryTypeLabel = isElectric
             ? ((car.battery_type === 'Xe thuê pin' || car.battery_type === 'Thuê Pin') ? 'Xe thuê pin' : 'Xe mua pin')
             : 'Động cơ xăng';
-        const prepayEst = Math.round(priceInMillions * 0.2);
+        const prepayEst = Math.round(priceInMillions * 0.3);
         const monthlyEst = (Math.max(3.5, priceInMillions * 0.01)).toFixed(1).replace('.0', '');
         const rawDetails = car.detail_images_list
             ? car.detail_images_list.split(',').map(s => s.trim()).filter(Boolean)
@@ -834,7 +834,7 @@
                         batteryType: 'Xe mua pin',
                         warranty: 'Bảo hành chính hãng',
                         battery: 'Bảo hành pin 8–10 năm hãng',
-                        prepay: '149 Triệu',
+                        prepay: '224 Triệu',
                         monthly: '7.5 Tr/tháng',
                         img: cardPreviewSrc || SVG_FALLBACK_CAR
                     };
@@ -857,7 +857,7 @@
                         batteryType: 'Xe mua pin',
                         warranty: 'Bảo hành chính hãng',
                         battery: 'Bảo hành pin 10 năm / 200k km',
-                        prepay: '149 Triệu',
+                        prepay: '224 Triệu',
                         monthly: '7.5 Tr/tháng',
                         img: SVG_FALLBACK_CAR
                     };

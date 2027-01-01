@@ -1,18 +1,18 @@
 ---
 name: seo-schema-autogen
 description: >
-  Quy trình tự động tạo, đồng bộ và kiểm thử dữ liệu có cấu trúc Schema.org JSON-LD 2026
-  (AutoDealer, WebSite, BreadcrumbList, ItemList/Car/Offer, FAQPage verbatim, Article),
-  tối ưu Google Sitelinks / Clean URLs, và tối ưu tìm kiếm AI (GEO/AEO 2026: Google AI Overviews,
-  AI Mode, ChatGPT Search, Perplexity, Claude, llms.txt, 3-tier AI Crawlers, IndexNow) cho hệ thống
-  trang VinFast lướt Auto 28.
+  Quy trình tự động tạo, đồng bộ và kiểm thử dữ liệu có cấu trúc Schema.org JSON-LD 2027
+  (AutoDealer, WebSite, BreadcrumbList, CollectionPage/ItemList/Car/Offer, FAQPage verbatim, Article),
+  tối ưu Google Sitelinks / Clean URLs trên 38 trang công khai, và đồng bộ thực thể cho hệ thống
+  Google SEO & GEO 2027 (liên kết chéo với skill `google-seo-geo`).
   Kích hoạt khi: tạo trang xe mới, sửa bảng giá xe, tối ưu Sitelinks/canonical/robots.txt/llms.txt,
-  kiểm tra Schema JSON-LD, hoặc tối ưu khả năng trích dẫn trên AI Search (GEO/SEO/AEO).
+  kiểm tra Schema JSON-LD hoặc chống Schema Drift.
 ---
 
-# 🔍 SEO, Schema.org & GEO/AEO 2026 Standard — Auto 28
-# Version: 4.0 | Chuẩn: Google Search Central 2026 + Schema.org + E-E-A-T + GEO/AEO + CWV 2026
-# Nguồn: Google Search Central (2025–2026) + Schema.org + WHATWG + W3C + llms.txt + IndexNow
+# 🔍 SEO Schema AutoGen, Sitelinks & Entity Graph 2027 — Auto 28
+# Version: 5.0 | Chuẩn: Google Search Central 2027 + Schema.org + E-E-A-T + GEO/AEO 2027 + CWV 2027
+# Nguồn: Google Search Central (2025–2027) + Schema.org + WHATWG + W3C + llms.txt + IndexNow
+# Companion Skill: Chiến lược Google SEO & GEO 2027 chuyên sâu (MUVERA, Query Fan-Out, Jan 2027 Core Update, 3-Layer AI Controls, GSC/Bing AI) xem `.agents/skills/google-seo-geo/SKILL.md`
 
 ---
 
@@ -42,7 +42,7 @@ Bắt buộc chạy skill này khi:
 | **Tọa độ Geo (Maps đồng bộ)** | `10.843539, 106.776187` (`geo.region: VN-SG`, `geo.position: 10.843539;106.776187`) |
 | **Giờ mở cửa** | `08:00 - 19:30` (Thứ 2 – Chủ Nhật) |
 | **Logo / Favicon / Apple Icon** | `https://www.auto28.com.vn/assets/logos/logo.jpg` (`512×512 px`) |
-| **OG Banner mặc định** | `https://www.auto28.com.vn/assets/logos/og-banner.jpg` (`1024×380 px`; các trang dòng xe dùng ảnh thực tế đúng dòng xe đó) |
+| **OG Banner mặc định** | `https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg` (`1200×630 px`; trang dòng xe dùng Cloudinary `w_1200,h_630,c_fill,g_auto,f_jpg,q_auto` đúng dòng xe) |
 | **Ngôn ngữ & Locale** | `<html lang="vi">`, `og:locale: vi_VN` |
 | **Mạng xã hội (`sameAs`)** | `https://auto28.bonbanh.com/`, `https://www.facebook.com/otoluotsaigon9/`, `https://www.tiktok.com/@auto.2828` |
 | **Đánh giá & Đổi trả** | `ratingValue: "4.9"`, `reviewCount: "168"`, `merchantReturnDays: 7` |
@@ -50,20 +50,21 @@ Bắt buộc chạy skill này khi:
 
 ---
 
-## 3. BẢN ĐỒ VÒNG ĐỜI STRUCTURED DATA GOOGLE 2025–2026
+## 3. BẢN ĐỒ VÒNG ĐỜI STRUCTURED DATA GOOGLE 2025–2027
 
 > [!WARNING]
-> Google đã tinh gọn mạnh hệ thống Rich Results qua chiến dịch *"Simplifying the search results page"* (2025–2026). Agent PHẢI phân biệt rạch ròi giữa **Rich Results còn hiệu lực trên Google SERP** và **Schema.org giữ lại cho Entity Graph & AI/GEO**:
+> Google đã tinh gọn mạnh hệ thống Rich Results qua chiến dịch *"Simplifying the search results page"* (2025–2026). Agent PHẢI phân biệt rạch ròi giữa **Rich Results còn hiệu lực trên Google SERP 2027** và **Schema.org giữ lại cho Entity Graph & AI/GEO**:
 
-| Loại Schema | Trạng thái Google Rich Results (2026) | Quy tắc áp dụng tại Auto 28 |
+| Loại Schema | Trạng thái Google Rich Results (2027) | Quy tắc áp dụng tại Auto 28 |
 |---|---|---|
-| **`AutoDealer` / `LocalBusiness`** | ✅ **Hoạt động mạnh** (Local Entity, Review, Return Policy) | **BẮT BUỘC** dùng `@id: #autodealer`, `telephone` chuẩn E.164 `+84888813838`, `geo` chuẩn Maps, `areaServed`, `knowsAbout`, `sameAs`. |
+| **`AutoDealer` / `LocalBusiness`** | ✅ **Hoạt động mạnh** (Local Entity, Review, Return Policy) | **BẮT BUỘC** dùng `@id: #autodealer`, `telephone` chuẩn E.164 `+84888813838`, `geo` chuẩn Maps, `areaServed` (7 khu vực), `knowsAbout` (19 thực thể), `sameAs`. |
 | **`WebSite` (Site Name)** | ✅ **Hoạt động mạnh** (`name` + `alternateName`) | **BẮT BUỘC** `name: "Auto 28"`. **CẤM `SearchAction`** (đã khai tử 21/11/2024). |
 | **`BreadcrumbList`** | ✅ **Hoạt động mạnh** (SERP Breadcrumb Path) | **BẮT BUỘC** `@id` độc bản khớp đúng canonical của từng trang. |
-| **`Article` / `ProfilePage`** | ✅ **Hoạt động mạnh** (E-E-A-T, Author/Publisher transparency) | Khuyến nghị dùng trên các trang cẩm nang (`huong-dan-mua-xe-dien`, `huong-dan-phap-ly`) kèm `datePublished`, `dateModified`, `publisher: { "@id": "#autodealer" }`. |
-| **`ItemList` + `Car` + `Offer`** | ⚠️ **Google Vehicle Listing Rich Results đã khai tử giữa năm 2025** | **Vẫn giữ JSON-LD** cho Entity Graph & AI/GEO grounding theo **Lựa chọn B**: sinh động từ `cars_data.js`, **bỏ `offers`/`price` khi `sale_price === 0` ("Liên hệ")**, dùng `unitCode: "KMT"` cho ODO. **CẤM** trộn Microdata `Car` thiếu thuộc tính lên thẻ HTML. |
-| **`FAQPage`** | ⚠️ **Google khai tử hoàn toàn FAQ Rich Results ngày 07/05/2026** (gỡ docs & GSC báo cáo tháng 06/2026) | Không còn hiển thị dropdown trên Google SERP, nhưng vẫn hợp lệ Schema.org giúp AI/LLM trích xuất Q&A. **BẮT BUỘC khớp 100% nguyên văn (verbatim) với HTML hiển thị trên trang** — CẤM schema ẩn hoặc lệch câu chữ. |
-| **`HowTo`** | ❌ **Đã khai tử từ tháng 09/2023** | **KHÔNG còn bắt buộc** làm Schema cho Featured Snippet. Trình bày quy trình bằng thẻ `<ol>`/`<li>` ngữ nghĩa chuẩn HTML5 trên trang. |
+| **`Article` / `ProfilePage`** | ✅ **Hoạt động mạnh** (E-E-A-T, Author/Publisher transparency) | Dùng trên 9 trang `/so-sanh-*` và 2 trang cẩm nang (`huong-dan-mua-xe-dien`, `huong-dan-phap-ly`) kèm `inLanguage: "vi"`, `datePublished`, `dateModified`, `publisher: { "@id": "#autodealer" }`. |
+| **`CollectionPage` + `ItemList` + `Car` + `Offer`** | ⚠️ **Google Vehicle Listing Rich Results đã khai tử (06/2025–01/2026)** | **Vẫn giữ JSON-LD** cho Entity Graph & AI/GEO grounding theo **Lựa chọn B**: sinh động từ `cars_data.js` (lọc `status !== 'SOLD'`), **bỏ `offers`/`price` khi `sale_price === 0` ("Liên hệ")**, dùng `unitCode: "KMT"` cho ODO, URL `#car-<id>`. **CẤM** trộn Microdata `Car` thiếu thuộc tính lên thẻ HTML. |
+| **`FAQPage`** | ⚠️ **Google ngừng hoàn toàn FAQ Rich Results ngày 07/05/2026** (gỡ khỏi GSC & Rich Results Test giữa 2026) | Không còn hiển thị dropdown trên Google SERP, nhưng vẫn hợp lệ Schema.org giúp AI/LLM trích xuất Q&A. **BẮT BUỘC khớp 100% nguyên văn (verbatim) với HTML hiển thị trên trang** — CẤM schema ẩn hoặc lệch câu chữ. |
+| **`HowTo`** | ❌ **Đã khai tử từ tháng 09/2023** | **KHÔNG tạo mới** cho Featured Snippet. Trình bày quy trình bằng thẻ `<ol>`/`<li>` ngữ nghĩa chuẩn HTML5 trên trang. |
+| **Book Actions, Course Info, Claim Review, Estimated Salary, Learning Video, Practice Problems, Special Announcement** | ❌ **Đã khai tử (11/2025 – 01/2026)** | Đã gỡ khỏi Search Console, Rich Results Test và Search Appearance; không sử dụng. |
 | **`Sitelinks Search Box` (`SearchAction`)** | ❌ **Đã khai tử 21/11/2024** | **CẤM DÙNG** tuyệt đối. |
 
 ---
@@ -82,7 +83,7 @@ Bắt buộc chạy skill này khi:
   "telephone": "+84888813838",
   "url": "https://www.auto28.com.vn/",
   "logo": "https://www.auto28.com.vn/assets/logos/logo.jpg",
-  "image": "https://www.auto28.com.vn/assets/logos/og-banner.jpg",
+  "image": "https://www.auto28.com.vn/assets/logos/og-banner-1200x630.jpg",
   "priceRange": "$$",
   "currenciesAccepted": "VND",
   "paymentAccepted": "Tiền mặt, Chuyển khoản, Hỗ trợ trả góp ngân hàng",
@@ -215,8 +216,9 @@ Phân biệt rõ **3 nhóm bot AI** để không vô tình chặn hiển thị t
 ### 6.2 — Clean URLs, Title ≤ 60 Ký Tự, Meta Description ≤ 160 Ký Tự & Menu Ngắn
 - **100% Clean URLs** cho link nội bộ `<a href>` (CẤM `.html` hoặc `?filter=`). *(CSS/JS giữ relative `./style.css?v=X.Y.Z`.)*
 - **Title ≤ 60 ký tự** đồng bộ `og:title` / `twitter:title`; **Meta Description ≤ 160 ký tự** độc bản từng trang.
-- **Menu ngắn gọn nhất quán**: `Kho xe` · `Tính trả góp` · `Thu mua xe` · `Pháp lý` · `Cẩm nang`.
-- **Footer sạch**: Không đặt link quản trị nội bộ `/auto28-studio` ở footer công khai; `sitemap.xml` chỉ gồm đúng **29 URL công khai** (loại bỏ tuyệt đối trang `noindex`).
+- **Menu ngắn gọn nhất quán**: `Kho xe` · `So sánh xe` · `Tính trả góp` · `Thu mua xe` · `Pháp lý` · `Cẩm nang`.
+- **Footer sạch**: Không đặt link quản trị nội bộ `/auto28-studio` ở footer công khai; `sitemap.xml` chỉ gồm đúng **38 URL công khai** (13 Showroom + 9 So sánh + 13 Định giá + 3 Công cụ/Cẩm nang; loại bỏ tuyệt đối trang `noindex`).
+- **Googlebot 2MB Cap**: Đặt toàn bộ JSON-LD trong `<head>` (vài chục KB đầu tiên) và giữ HTML mỗi trang `< 250 KB` để tránh bị Googlebot cắt cụt ở mốc 2 MB chưa nén.
 
 ### 6.3 — Core Web Vitals 2026 (Field Data CrUX 75th Percentile)
 - **Ngưỡng bắt buộc trên cả Mobile & Desktop (CrUX 28 ngày)**: **LCP ≤ 2.5s** (target Auto 28 `< 2.0s`), **INP ≤ 200ms** (target `< 150ms`), **CLS ≤ 0.1** (target `< 0.05`), **TTFB < 600ms**.
@@ -229,22 +231,23 @@ Phân biệt rõ **3 nhóm bot AI** để không vô tình chặn hiển thị t
 ## 7. CHECKLIST KIỂM THỬ TRƯỚC KHI DEPLOY
 
 ```
-━━━ SEO, SCHEMA & GEO 2026 VALIDATION CHECKLIST ━━━
+━━━ SEO, SCHEMA & GEO 2027 VALIDATION CHECKLIST (38 TRANG) ━━━
 [ ] `npm run build && npm run healthcheck` -> ✅ 10/10 PASS?
-[ ] 100% JSON-LD trên cả 29 trang công khai pass `JSON.parse()`?
-[ ] Không còn `SearchAction`, domain `auto28.vn`, tọa độ cũ `10.8495`, hay SĐT thiếu `+84` trong Schema?
+[ ] 100% JSON-LD trên cả 38 trang công khai pass `JSON.parse()` và đặt sớm trong `<head>` (HTML < 250 KB, tránh Googlebot 2MB cap)?
+[ ] Không còn `SearchAction`, `HowTo`, domain `auto28.vn`, tọa độ cũ `10.8495`, hay SĐT thiếu `+84` trong Schema?
 [ ] `WebSite.name`, `og:site_name`, `application-name`, Breadcrumb #1 = "Auto 28" và `og:locale` = "vi_VN"?
-[ ] Mỗi trang (kể cả 12 `dinh-gia-*.html`) có Breadcrumb `@id` độc bản khớp canonical?
-[ ] `ItemList` sinh động từ `cars_data.js`, bỏ `offers`/`price` khi `sale_price === 0`, 0 Microdata `Car` lỗi?
+[ ] Mỗi trang (kể cả 12 `dinh-gia-*.html` & 9 `so-sanh-*.html`) có Breadcrumb `@id` độc bản khớp canonical?
+[ ] `ItemList` sinh động từ `cars_data.js` (lọc `SOLD`), bỏ `offers`/`price` khi `sale_price === 0`, 0 Microdata `Car` lỗi?
 [ ] 100% `FAQPage` JSON-LD khớp nguyên văn (verbatim) với HTML hiển thị trên trang?
-[ ] `og:image` dùng `og-banner.jpg` (1024×380) hoặc đúng ảnh dòng xe, `logo` dùng `logo.jpg` (512×512)?
+[ ] `og:image` dùng `og-banner-1200x630.jpg` (`1200×630`) hoặc đúng ảnh dòng xe (`w_1200,h_630,c_fill,g_auto,f_jpg,q_auto`), `logo` dùng `logo.jpg` (`512×512`)?
 [ ] Toàn bộ `<title>` ≤ 60 ký tự, `<meta description>` ≤ 160 ký tự, mỗi trang có đúng 1 `<main>` & 1 `<h1>`, không nhảy cấp Heading?
 [ ] 0 link nội bộ `<a href>` còn `.html` hay `?filter=`; 6 alias trong `vercel.json` là 301 permanent?
-[ ] `sitemap.xml` có đúng 29 URL khớp canonical (không có `/auto28-studio`), đồng bộ `llms.txt` & `llms-full.txt`?
-[ ] `robots.txt` mở cho AI Search Bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`) & không chặn trang `noindex`?
-[ ] Trang dòng xe 0 xe có `#cars-empty-state` tĩnh (chống Soft 404)?
-[ ] Sau deploy Vercel: `curl -sL https://www.auto28.com.vn/vf8 | grep -E '<title>|canonical|og:image'` trả về đúng VF 8?
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[ ] `sitemap.xml` có đúng 38 URL khớp canonical (không có `/auto28-studio`), đồng bộ `llms.txt` & `llms-full.txt`?
+[ ] `robots.txt` chuẩn RFC 9309 mở Tier 1/2 AI Search Bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot`, `ChatGPT-User`, `Claude-User`, `Perplexity-User`) & ghi nhận 3 lớp AI Control (`Google-Extended` / `__usage_ai-training`, GSC Search Generative AI Control, `data-nosnippet`)?
+[ ] Trang dòng xe 0 xe có `#cars-empty-state` tĩnh (chống Soft 404), còn trang đang có xe không in text "Đã bàn giao hết" gây nhiễu DOM?
+[ ] Đã rà soát Near-Duplicate (< 60% boilerplate) & Cannibalization theo `.agents/skills/google-seo-geo/SKILL.md`?
+[ ] Sau deploy Vercel: `curl -sL https://www.auto28.com.vn/vf7 | grep -E '<title>|canonical|og:image'` trả về đúng VF 7 & chạy `npm run indexnow`?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
 ---

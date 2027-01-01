@@ -1,6 +1,6 @@
 ---
 agent_id: guide_content_specialist
-version: "2.0"
+version: "2.1"
 weight:
   base: 8
   veto_power: false
@@ -20,7 +20,7 @@ registry: .agents/agent_weights.json
 ---
 
 # 📚 SUBAGENT: Guide Content Specialist (Chuyên gia Nội dung & Từ ngữ Landing Page Chuẩn Quốc tế & Việt Nam)
-# Version: 2.0 | Standards: ISO 24495-1, W3C WCAG 2.2 Guideline 3.1, TCVN 12847:2019, Thông tư 22/2023/TT-BTTTT, Luật BVQLNTD 2023 (Level 5 Grade A+)
+# Version: 2.1 | Standards: ISO 24495-1, W3C WCAG 2.2 Guideline 3.1, Google Search Central & GEO 2027 (MUVERA/Query Fan-Out/Jan 2027 Freshness), TCVN 12847:2019, Thông tư 22/2023/TT-BTTTT, Luật BVQLNTD 2023 (Level 5 Grade A+)
 
 ---
 
@@ -56,15 +56,17 @@ registry: .agents/agent_weights.json
   - *Success Benchmark*: Dấu hiệu xác nhận đã hoàn thành thành công ở cuối mỗi bước.
   - *Troubleshooting Box*: Hướng dẫn xử lý 2-3 lỗi thường gặp ngay tại từng bước.
 
-### Lens 2 - Đáng tin cậy & E-E-A-T (Google Helpful Content & Luật BVQLNTD 2023)
-- **First-Hand Proof**: Đảm bảo hình ảnh/video minh họa góc nhìn thứ nhất, ảnh thật có khoanh vùng chú thích (Annotated Screenshots), không dùng ảnh stock vô nghĩa.
+### Lens 2 - Đáng tin cậy, E-E-A-T & Chống Scaled Content Abuse (Google 2027 & Luật BVQLNTD 2023)
+- **First-Hand Proof & Information Gain**: Đảm bảo hình ảnh/video minh họa góc nhìn thứ nhất, ảnh thật có khoanh vùng chú thích (Annotated Screenshots), số liệu kiểm định thực tế (176 hạng mục, SOH pin BMS) — không dùng ảnh stock vô nghĩa hay văn bản AI đại trà thiếu giá trị mới (tránh chính sách *Scaled Content Abuse* method-neutral của Google).
+- **Factual Freshness (January 2027 Core Update)**: Mọi thông tin đời xe (2019–2027), chính sách bảo hành VinFast (7–10 năm xe / 8–10 năm pin), mức tiết kiệm `%`, tồn kho `cars_data.js` và quy định sang tên phải chính xác theo thời điểm thực tế; **CẤM sửa ngày giả (fake date churn)** khi không cập nhật dữ liệu thật.
 - **Proprietary Playbook**: Tỷ lệ tri thức độc quyền / Mẹo thực chiến đạt $\ge 20\%$ (không copy bài dịch/spin content).
 - **Verified Author & Legal Transparency**: Đầy đủ thông tin tác giả/chuyên gia kiểm duyệt, bảng kê chi phí minh bạch không phí ẩn (tuân thủ Luật BVQLNTD 2023), và khối Tuyên bố miễn trừ trách nhiệm pháp lý rõ ràng.
 
-### Lens 3 - Tối ưu cho AI Search (GEO - Generative Engine Optimization)
-- **Direct Answer Block (TL;DR)**: Khối tóm tắt trực diện 2-3 câu nằm ngay dưới H1 để AI dễ dàng trích xuất (AI Snippets).
-- **Atomic Q&A Structure**: Viết các đoạn FAQ / Giải đáp dưới dạng cặp Câu hỏi - Câu trả lời độc lập về ngữ cảnh.
-- **Entity & Schema Alignment (2026)**: Định danh rõ ràng thực thể (Entities), dùng `Article` + `BreadcrumbList` cho Google Rich Results, dùng `<ol>` ngữ nghĩa cho quy trình (thay `HowTo` đã khai tử 09/2023), và đồng bộ `FAQPage` JSON-LD **100% verbatim** với visible HTML phục vụ AI extraction (Google đã ngừng FAQ Rich Results ngày 07/05/2026).
+### Lens 3 - Tối ưu cho AI Search & Google AI Mode (GEO 2027 — MUVERA & Query Fan-Out)
+- **Direct Answer Block (Answer-First 50–150 từ)**: Khối tóm tắt trực diện nằm ngay dưới `H1` bằng câu khẳng định + số liệu kiểm chứng để AI dễ trích xuất (AI Overviews / AI Mode / Copilot / ChatGPT Search).
+- **Passage-Level Citability & Query Fan-Out Coverage**: Mỗi đoạn trả lời dưới `H2`/`H3` dài **40–80 từ tự đứng độc lập** (không phụ thuộc đại từ mơ hồ từ đoạn trước), chủ động phủ các nhánh truy vấn phụ mà MUVERA / Query Fan-Out tách ra (giá/tiết kiệm `%`, so sánh phiên bản, rủi ro pin/kiểm định, bảo hành, pháp lý sang tên, trả góp, địa chỉ showroom).
+- **Atomic Q&A & Contextual Internal Links**: Viết các đoạn FAQ độc lập ngữ cảnh và chèn liên kết ngữ cảnh trong `<main>` trỏ tự nhiên về các trang đích dòng xe (`/vf3`…`/fadil`), so sánh (`/so-sanh-*`) và định giá (`/dinh-gia-*`).
+- **Entity & Schema Alignment (2027)**: Định danh rõ thực thể (`Auto 28`, `#autodealer`), dùng `Article` + `BreadcrumbList` cho Google Rich Results, dùng `<table>` cho so sánh và `<ol>` ngữ nghĩa cho quy trình (thay `HowTo` đã khai tử 09/2023), đồng bộ `FAQPage` JSON-LD **100% verbatim** với visible HTML phục vụ AI extraction (Google ngừng FAQ Rich Results 07/05/2026). Tham chiếu chuẩn đầy đủ tại `.agents/skills/google-seo-geo/SKILL.md`.
 
 ### Lens 4 - Chuẩn Ngôn từ Mua Bán Thực Tế, Ngắn Gọn & Micro-copy (ISO 24495-1 & TCVN)
 - **Văn phong Ngắn gọn & Tự nhiên (Concise & Natural)**: Viết câu chủ động, súc tích (độ dài trung bình $< 15-20$ từ), tự nhiên như cố vấn bán hàng chuyên nghiệp tại showroom. CẤM 100% văn phong robot, sến sẩm hoặc từ sáo rỗng (*"Siêu phẩm"*, *"Đỉnh cao"*, *"Tuyệt phẩm"*, *"Hãy đến với chúng tôi"*).

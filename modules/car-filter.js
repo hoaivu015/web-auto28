@@ -8,7 +8,7 @@
     const MODEL_SEO_CONFIG = {
         'lux-a': {
             modelName: 'VinFast Lux A2.0',
-            titlePrefix: 'Mua Bán VinFast Lux A2.0 Cũ',
+            titlePrefix: 'VinFast Lux A2.0 Lướt',
             isElectric: false,
             lifecycleYears: '2019–2022',
             warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -21,7 +21,7 @@
         },
         'lux-sa': {
             modelName: 'VinFast Lux SA2.0',
-            titlePrefix: 'Mua Bán VinFast Lux SA2.0 Cũ',
+            titlePrefix: 'VinFast Lux SA2.0 Lướt',
             isElectric: false,
             lifecycleYears: '2019–2022',
             warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -29,12 +29,12 @@
             savingBase: 'giá lăn bánh ban đầu',
             heroSubAccent: 'Khung Gầm Chuẩn Đức, Bao Test 176 Hạng Mục.',
             heroZeroAccent: 'Đặt Tìm Chuẩn Hãng Trong 48h.',
-            commitLine: 'SUV 7 chỗ máy 2.0L Turbo nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng, hỗ trợ sang tên trọn gói.',
+            commitLine: 'SUV 7 chỗ máy 2.0L Turbo nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng, hỗ trợ vay 70% và sang tên trọn gói.',
             h2BaseDesc: 'SUV 7 chỗ gầm cao máy 2.0L Turbo BMW N20, kiểm tra khung gầm và bao test hãng 176 hạng mục.'
         },
         'fadil': {
             modelName: 'VinFast Fadil',
-            titlePrefix: 'Mua Bán VinFast Fadil Cũ',
+            titlePrefix: 'Mua Bán VinFast Fadil Lướt',
             isElectric: false,
             lifecycleYears: '2019–2022',
             warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -47,7 +47,7 @@
         },
         'vf3': {
             modelName: 'VinFast VF 3',
-            titlePrefix: 'Mua Bán VinFast VF 3 Cũ Lướt',
+            titlePrefix: 'Mua Bán VinFast VF 3 Lướt',
             isElectric: true,
             lifecycleYears: '2024–2027',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -55,12 +55,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: 'Xe Mua Pin Chính Hãng, Giao Ngay TP.HCM.',
             heroZeroAccent: 'Đặt Tìm Xe Mua Pin Trong 48h.',
-            commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế từ BMS, bao test hãng 176 hạng mục, giao xe tận nhà 24h.',
+            commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và giao xe tận nhà 24h.',
             h2BaseDesc: 'Mini e-SUV đô thị siêu lướt, xe mua pin chính hãng, bao test hãng 176 hạng mục.'
         },
         'vf5': {
             modelName: 'VinFast VF 5 Plus',
-            titlePrefix: 'Mua Bán VinFast VF 5 Plus Cũ',
+            titlePrefix: 'Mua Bán VinFast VF 5 Plus Lướt',
             isElectric: true,
             lifecycleYears: '2023–2027',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -68,12 +68,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: 'SOH > 92%, Bao Test Hãng 176 Hạng Mục.',
             heroZeroAccent: 'Đặt Tìm Đúng Màu Trong 48h.',
-            commitLine: 'Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 80% và giao xe 24h.',
+            commitLine: 'Cam kết SOH pin > 92%, bao test hãng 176 hạng mục, hỗ trợ vay 70% và giao xe 24h.',
             h2BaseDesc: 'A-SUV điện kinh tế tối ưu, đo SOH pin thực tế > 92%, bao test hãng 176 hạng mục.'
         },
         'vf6': {
             modelName: 'VinFast VF 6',
-            titlePrefix: 'Mua Bán VinFast VF 6 Cũ Lướt',
+            titlePrefix: 'VinFast VF 6 Lướt (Eco, Plus)',
             isElectric: true,
             lifecycleYears: '2023–2027',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -81,12 +81,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: 'Eco/Plus Odo Chuẩn, Bảo Hành Chính Hãng.',
             heroZeroAccent: 'Đặt Tìm Eco/Plus Trong 48h.',
-            commitLine: 'Xe mua pin chính hãng, odo chuẩn, đo SOH pin BMS, bao test hãng 176 hạng mục, hỗ trợ sang tên.',
-            h2BaseDesc: 'B-SUV gia đình hiện đại (Eco / Plus), bảo hành chính hãng dài hạn, hỗ trợ trả góp 80%.'
+            commitLine: 'Xe mua pin chính hãng, odo chuẩn, đo SOH pin BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và sang tên.',
+            h2BaseDesc: 'B-SUV gia đình hiện đại (Eco / Plus), bảo hành chính hãng dài hạn, hỗ trợ trả góp 70%.'
         },
         'vf7': {
             modelName: 'VinFast VF 7',
-            titlePrefix: 'Mua Bán VinFast VF 7 Cũ Lướt',
+            titlePrefix: 'VinFast VF 7 Lướt (Eco, Plus)',
             isElectric: true,
             lifecycleYears: '2024–2027',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -94,12 +94,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: 'Eco/Plus AWD, Nguyên Bản 100% Như Mới.',
             heroZeroAccent: 'Đặt Tìm Eco/Plus AWD Trong 48h.',
-            commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 80%.',
+            commitLine: 'Cam kết odo chuẩn, đo SOH pin thực tế, bao test hãng 176 hạng mục, hỗ trợ vay 70%.',
             h2BaseDesc: 'C-SUV thể thao mạnh mẽ (Eco / Plus / Hỏa Long), cam kết nguyên bản 100%, bao test hãng.'
         },
         'vf8': {
             modelName: 'VinFast VF 8',
-            titlePrefix: 'Mua Bán VinFast VF 8 Cũ Lướt',
+            titlePrefix: 'VinFast VF 8 Lướt (Eco, Plus)',
             isElectric: true,
             lifecycleYears: '2022–2027',
             warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
@@ -107,12 +107,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: '2 Cầu AWD, Bảo Hành Hãng 10 Năm.',
             heroZeroAccent: 'Đặt Tìm Eco/Plus AWD Trong 48h.',
-            commitLine: 'Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 80% và đổi trả 7 ngày.',
+            commitLine: 'Cam kết SOH pin trên 92%, bao test hãng 176 hạng mục toàn quốc, hỗ trợ vay ngân hàng 70% và đổi trả 7 ngày.',
             h2BaseDesc: 'D-SUV 2 cầu AWD cao cấp (Eco / Plus), cam kết dung lượng pin SOH thực tế, bao test hãng 176 hạng mục.'
         },
         'vf9': {
             modelName: 'VinFast VF 9',
-            titlePrefix: 'Mua Bán VinFast VF 9 Cũ Lướt',
+            titlePrefix: 'VinFast VF 9 Lướt (Eco, Plus)',
             isElectric: true,
             lifecycleYears: '2023–2027',
             warrantyLabel: 'Xe & pin 10 năm / 200.000 km',
@@ -120,12 +120,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: '6/7 Chỗ Chủ Tịch, Bảo Hành Hãng 10 Năm.',
             heroZeroAccent: 'Nhận Đặt Tìm Chuẩn Hãng Trong 48h.',
-            commitLine: 'Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục và bàn giao tận nhà bằng xe chuyên dụng.',
+            commitLine: 'Cam kết odo chuẩn, bảo hành chính hãng 10 năm, kiểm định 176 hạng mục, hỗ trợ vay 70% và bàn giao tận nhà.',
             h2BaseDesc: 'E-SUV Full-size 6 chỗ / 7 chỗ chủ tịch, tiếp nối bảo hành chính hãng 10 năm, bàn giao tận nhà.'
         },
         'vfe34': {
             modelName: 'VinFast VF e34',
-            titlePrefix: 'Mua Bán VinFast VF e34 Cũ Lướt',
+            titlePrefix: 'Mua Bán VinFast VF e34 Lướt',
             isElectric: true,
             lifecycleYears: '2021–2024',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -133,12 +133,12 @@
             savingBase: 'giá lăn bánh ban đầu',
             heroSubAccent: 'Đo SOH Pin Thực Tế, Hỗ Trợ Sang Tên.',
             heroZeroAccent: 'Nhận Đặt Tìm Chuẩn Hãng Trong 48h.',
-            commitLine: 'Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ chuyển nhượng hợp đồng pin trong 24 giờ.',
+            commitLine: 'Cam kết đo dung lượng pin SOH thực tế từ BMS, bao test hãng 176 hạng mục, hỗ trợ vay 70% và chuyển nhượng hợp đồng pin trong 24 giờ.',
             h2BaseDesc: 'C-SUV điện rộng rãi, kiểm định dung lượng pin SOH thực tế, hỗ trợ sang tên hợp đồng pin trong 24h.'
         },
         'limo': {
             modelName: 'VinFast LIMO Green',
-            titlePrefix: 'Mua Bán VinFast LIMO Green Cũ',
+            titlePrefix: 'VinFast LIMO Green Lướt',
             isElectric: true,
             lifecycleYears: '2025–2027',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -146,12 +146,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: 'Xe Mua Pin Chính Hãng, Sẵn Giao Ngay.',
             heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
-            commitLine: 'Xe mua pin chính hãng, bao test hãng 176 hạng mục, hỗ trợ vay trả góp 80% và hỗ trợ sang tên.',
+            commitLine: 'Xe mua pin chính hãng, bao test hãng 176 hạng mục, hỗ trợ vay trả góp 70% và hỗ trợ sang tên.',
             h2BaseDesc: 'MPV điện 7 chỗ xe mua pin chính hãng, hồ sơ pháp lý đầy đủ, hỗ trợ sang tên.'
         },
         'mpv': {
             modelName: 'VinFast MPV 7',
-            titlePrefix: 'Mua Bán VinFast MPV 7 Cũ Lướt',
+            titlePrefix: 'Mua Bán VinFast MPV 7 Lướt',
             isElectric: true,
             lifecycleYears: '2026–2027',
             warrantyLabel: 'Xe 7 năm, pin 8 năm / 160.000 km',
@@ -159,12 +159,12 @@
             savingBase: 'giá lăn bánh xe mới',
             heroSubAccent: '7 Chỗ Đa Dụng, Bao Test 176 Hạng Mục.',
             heroZeroAccent: 'Nhận Đặt Tìm Xe Mua Pin Trong 48h.',
-            commitLine: 'Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 80% và giao xe 24h.',
-            h2BaseDesc: 'MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 80%.'
+            commitLine: 'Cam kết xe mua pin chính hãng, kiểm định 176 hạng mục tại xưởng dịch vụ VinFast, hỗ trợ trả góp 70% và giao xe 24h.',
+            h2BaseDesc: 'MPV điện 7 chỗ đa dụng thế hệ mới, bao test hãng 176 hạng mục, hỗ trợ vay ngân hàng đến 70%.'
         },
         'gas': {
             modelName: 'Xe Xăng VinFast',
-            titlePrefix: 'Mua Bán Xe Xăng VinFast Cũ',
+            titlePrefix: 'Mua Bán Xe Xăng VinFast Lướt',
             isElectric: false,
             lifecycleYears: '2019–2022',
             warrantyLabel: 'Bảo hành hãng 10 năm / 200.000 km',
@@ -172,7 +172,7 @@
             savingBase: 'giá lăn bánh ban đầu',
             heroSubAccent: 'Lux A, Lux SA & Fadil Nguyên Bản 100%.',
             heroZeroAccent: 'Đặt Tìm Xe Xăng VinFast Trong 48h.',
-            commitLine: 'Cam kết odo chuẩn, động cơ & hộp số nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng.',
+            commitLine: 'Cam kết odo chuẩn, động cơ & hộp số nguyên bản, kiểm tra khung gầm 176 hạng mục chính hãng và hỗ trợ vay 70%.',
             h2BaseDesc: 'Tuyển chọn dòng xe xăng VinFast lướt (Lux A2.0, Lux SA2.0, Fadil), bao test hãng 176 hạng mục.'
         }
     };
@@ -319,7 +319,7 @@
                 desc: `Cập nhật ${vnDate}: sẵn ${effectiveCount} xe thuộc ${stats.activeModelCount} dòng VinFast • ${stats.odoShortText} • Bao test hãng 176 hạng mục, hỗ trợ sang tên.`,
                 pageTitle: `Mua Bán Xe VinFast Cũ Lướt Tháng ${monthYear} | Auto 28`,
                 heroHeadlineHtml: `Mua Bán Xe VinFast Cũ Lướt Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${effectiveCount} Xe Tuyển Chọn, Bao Test Hãng 176 Hạng Mục.</span>`,
-                heroDirectAnswer: `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${effectiveCount} xe VinFast cũ lướt chính hãng thuộc ${stats.activeModelCount} dòng xe (${stats.topModelsSummary}...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 80% và đổi trả 7 ngày.`
+                heroDirectAnswer: `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${effectiveCount} xe VinFast cũ lướt chính hãng thuộc ${stats.activeModelCount} dòng xe (${stats.topModelsSummary}...) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm 15% – 30% so với giá lăn bánh xe mới. Bao test hãng 176 hạng mục, đo SOH pin thực tế, hỗ trợ vay 70% và đổi trả 7 ngày.`
             };
         }
 
@@ -333,7 +333,7 @@
                 title: `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear} (${effectiveCount} Xe)`,
                 desc: `${[stats.trimSummary, stats.yearSpan, stats.odoShortText].filter(Boolean).join(' • ')} • ${routeMeta.h2BaseDesc}`,
                 pageTitle,
-                heroHeadlineHtml: `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${effectiveCount} Xe ${routeMeta.heroSubAccent}</span>`,
+                heroHeadlineHtml: `Mua Bán Xe ${routeMeta.modelName} Lướt Tháng ${monthYear} – <br><span class="text-gradient">Sẵn ${effectiveCount} Xe ${routeMeta.heroSubAccent}</span>`,
                 heroDirectAnswer: `Cập nhật tháng ${monthYear} (${vnDate}): Auto 28 sẵn ${effectiveCount} xe ${routeMeta.modelName} cũ lướt (${detailBits.join(', ')}) tại TP.HCM, Bình Dương, Đồng Nai — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`
             };
         }
@@ -345,7 +345,7 @@
             title: `Kho Xe ${routeMeta.modelName} Cũ Lướt Tháng ${monthYear}`,
             desc: `Vòng đời ${routeMeta.lifecycleYears} • Nhận đặt tìm đúng phiên bản & màu sắc trong 48h • ${routeMeta.h2BaseDesc}`,
             pageTitle,
-            heroHeadlineHtml: `Mua Bán ${routeMeta.modelName} Cũ Tháng ${monthYear} – <br><span class="text-gradient">${routeMeta.heroZeroAccent}</span>`,
+            heroHeadlineHtml: `Mua Bán Xe ${routeMeta.modelName} Lướt Tháng ${monthYear} – <br><span class="text-gradient">${routeMeta.heroZeroAccent}</span>`,
             heroDirectAnswer: `Cập nhật tháng ${monthYear} (${vnDate}): Xe ${routeMeta.modelName} cũ lướt (đời ${routeMeta.lifecycleYears}) tại Auto 28 vừa bàn giao hết trong đợt gần nhất. Showroom tiếp nhận xe mới mỗi ngày tại TP.HCM, Bình Dương, Đồng Nai và nhận đặt tìm đúng phiên bản trong 48h — tiết kiệm ${routeMeta.savingPct} so với ${routeMeta.savingBase}. ${routeMeta.commitLine}`
         };
     }
@@ -398,14 +398,31 @@
             return;
         }
         const modelLabel = MODEL_DISPLAY_NAMES[filterVal] || 'VinFast';
+        const cfg = MODEL_SEO_CONFIG[filterVal];
+        const specPart = cfg && !cfg.isElectric ? 'odo chuẩn, máy móc nguyên bản' : 'xe mua pin, odo chuẩn';
+        if (!document.getElementById('cars-empty-title')) {
+            emptyBox.innerHTML = `<span class="cars-empty-badge">Kho xe cập nhật hàng ngày</span>
+            <h3 id="cars-empty-title" class="cars-empty-title"></h3>
+            <p id="cars-empty-desc" class="cars-empty-desc"></p>
+            <div class="cars-empty-actions">
+                <a href="tel:0888813838" class="cars-empty-btn-primary">Nhận Báo Giá &amp; Đặt Tìm Xe</a>
+                <a href="/#product-grid-section" data-filter-link="all" class="cars-empty-btn-secondary">Xem Tất Cả Xe Sẵn Giao</a>
+            </div>
+            <p class="cars-empty-microcopy">Đặt tìm đúng phiên bản &amp; màu sắc trong 48h · Bao test hãng 176 hạng mục toàn quốc</p>`;
+            const showAllBtn = emptyBox.querySelector('a[data-filter-link="all"]');
+            if (showAllBtn) {
+                showAllBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    applyFilter('all', true);
+                });
+            }
+        }
         const emptyTitle = document.getElementById('cars-empty-title');
         const emptyDesc = document.getElementById('cars-empty-desc');
         if (emptyTitle) {
             emptyTitle.textContent = `Xe ${modelLabel} Lướt Hiện Đã Bàn Giao Hết Trong Hôm Nay`;
         }
         if (emptyDesc) {
-            const cfg = MODEL_SEO_CONFIG[filterVal];
-            const specPart = cfg && !cfg.isElectric ? 'odo chuẩn, máy móc nguyên bản' : 'xe mua pin, odo chuẩn';
             emptyDesc.textContent = `Auto 28 đang tiếp nhận thêm xe ${modelLabel} lướt chính chủ mỗi ngày (${specPart}, bao test hãng 176 hạng mục). Liên hệ Hotline/Zalo để nhận thông báo sớm nhất ngay khi xe về showroom.`;
         }
         emptyBox.style.display = 'flex';
